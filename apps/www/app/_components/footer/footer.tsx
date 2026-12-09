@@ -1,5 +1,6 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
 import type { ReactNode } from 'react';
+import { Logo } from '../logo/logo';
 import classes from './footer.module.css';
 
 type FooterLink = { text: string; url: string; icon?: ReactNode };
@@ -33,11 +34,7 @@ export const Footer = () => (
     <div className={classes.top}>
       <div className={classes.container}>
         <div className={classes.about}>
-          <span
-            className={classes.logo}
-            role='img'
-            aria-label='design.digdir.no'
-          />
+          <Logo />
           <Paragraph className={classes.description}>
             design.digdir.no samler de visuelle identitetene til
             Digitaliseringsdirektoratet, med profiler, komponenter og

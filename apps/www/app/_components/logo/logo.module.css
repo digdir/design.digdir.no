@@ -1,0 +1,24 @@
+/*
+ * The logo file is single-colour, so it is used as a mask to follow the text
+ * colour. The file has empty space around the logo, which is cropped away
+ * here: the numbers are positions in the file's viewBox (225.775 × 38.86).
+ */
+.logo {
+  /* One viewBox unit. The "D" is 24.7 units tall. */
+  --logo-unit: calc(var(--logo-height, 22px) / 24.7);
+  flex-shrink: 0;
+  display: block;
+  width: calc(211.46 * var(--logo-unit));
+  height: calc(26.29 * var(--logo-unit));
+  background-color: currentColor;
+  mask: url('/logo_design.digdir.no.svg') no-repeat;
+  mask-position: calc(-7.08 * var(--logo-unit)) calc(-7.05 * var(--logo-unit));
+  mask-size: calc(225.775 * var(--logo-unit)) auto;
+}
+
+/* Only the "D" on small screens. */
+.compact {
+  @media (max-width: 600px) {
+    width: calc(24.7 * var(--logo-unit));
+  }
+}

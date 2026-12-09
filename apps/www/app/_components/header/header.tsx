@@ -1,6 +1,7 @@
 import cl from 'clsx/lite';
 import { useCallback, useState } from 'react';
 import { Link as RRLink, useParams } from 'react-router';
+import { Logo } from '~/_components/logo/logo';
 import { ProfileSwitcher } from '~/_components/profile-switcher/profile-switcher';
 import { SearchDialog } from '~/_components/search-dialog/search-dialog';
 import { SearchTrigger } from '~/_components/search-dialog/search-trigger';
@@ -20,11 +21,7 @@ export function Header() {
       <header className={classes.header} data-color='neutral'>
         <div className={classes.inner}>
           <RRLink to='/' className={cl(classes.logo, 'ds-focus')}>
-            <span
-              className={classes.logoMark}
-              role='img'
-              aria-label='design.digdir.no'
-            />
+            <Logo compact />
           </RRLink>
           {profile && (
             <>

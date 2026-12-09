@@ -33,16 +33,6 @@
   gap: var(--ds-size-4);
 }
 
-.logo {
-  /* Single-colour logo used as a mask, so it follows the text colour. */
-  height: 24px;
-  aspect-ratio: 159 / 23;
-  display: block;
-  align-self: flex-start;
-  background-color: currentColor;
-  mask: url('/digdir-design-logo.svg') no-repeat center / contain;
-}
-
 .description {
   max-width: 45ch;
   color: var(--ds-color-neutral-text-subtle);
