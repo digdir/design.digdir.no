@@ -2,7 +2,7 @@ import { Paragraph } from '@digdir/designsystemet-react';
 import { useParams } from 'react-router';
 import { getProfile } from '~/_config/profiles';
 import { getThemeColors } from '~/_config/themes';
-import { CopyButton } from '../copy-button/copy-button';
+import { CodeBlock } from '../code-block/code-block';
 import classes from './component-preview.module.css';
 
 type ComponentPreviewProps = {
@@ -42,20 +42,9 @@ export const ComponentPreview = ({ html, hideCode }: ComponentPreviewProps) => {
         dangerouslySetInnerHTML={{ __html: code }}
       />
       {!hideCode && (
-        <div className={classes.code}>
-          <pre>
-            <code className='language-html'>{code}</code>
-          </pre>
-          <CopyButton
-            text={code}
-            variant='tertiary'
-            data-size='sm'
-            data-color='neutral'
-            className={classes.copy}
-          >
-            Kopier
-          </CopyButton>
-        </div>
+        <CodeBlock language='html' className={classes.code}>
+          {code}
+        </CodeBlock>
       )}
     </div>
   );

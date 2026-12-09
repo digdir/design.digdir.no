@@ -1,0 +1,40 @@
+.codeBlock {
+  --code-block-radius: var(--ds-border-radius-lg);
+  max-width: 100%;
+  margin-block: var(--ds-size-4);
+  border: 1px solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--code-block-radius);
+  overflow: hidden;
+  color: var(--ds-color-neutral-text-default);
+}
+
+/* The bar above the code, so the copy button never covers it. */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
+  background: var(--ds-color-neutral-background-tinted);
+}
+
+.copy {
+  border-radius: 0;
+  font-weight: var(--ds-font-weight-regular);
+
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--ds-border-width-focus));
+  }
+}
+
+/* The colours come from the syntax theme (see `root.tsx`). */
+.code {
+  margin: 0;
+  padding: var(--ds-size-4);
+  overflow-x: auto;
+  font-size: inherit;
+  line-height: 1.6;
+  scrollbar-color: var(--ds-color-neutral-border-default) transparent;
+
+  & code {
+    font-family: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+  }
+}

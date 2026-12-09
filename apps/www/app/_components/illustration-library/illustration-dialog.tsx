@@ -25,7 +25,7 @@ import { CheckmarkIcon, DownloadIcon, FilesIcon } from '@navikt/aksel-icons';
 import cl from 'clsx/lite';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { copyImageUrl } from '~/_utils/svg-export';
-import { CopyButton } from '../copy-button/copy-button';
+import { CodeBlock } from '../code-block/code-block';
 import {
   copyIllustrationImage,
   type DownloadFormat,
@@ -197,17 +197,12 @@ const RasterDialogContent = ({
       </Dialog.Block>
 
       <Dialog.Block>
-        <div className={classes.codeHeader}>
-          <Heading level={3} data-size='2xs'>
-            Bruk i kode
-          </Heading>
-          <CopyButton text={snippet} variant='tertiary' data-size='sm'>
-            Kopier
-          </CopyButton>
-        </div>
-        <pre className={classes.code}>
-          <code className='language-tsx'>{snippet}</code>
-        </pre>
+        <Heading level={3} data-size='2xs'>
+          Bruk i kode
+        </Heading>
+        <CodeBlock language='tsx' className={classes.code}>
+          {snippet}
+        </CodeBlock>
       </Dialog.Block>
     </>
   );
@@ -425,17 +420,12 @@ const VectorDialogContent = ({
       </Dialog.Block>
 
       <Dialog.Block>
-        <div className={classes.codeHeader}>
-          <Heading level={3} data-size='2xs'>
-            Bruk i React
-          </Heading>
-          <CopyButton text={reactSnippet} variant='tertiary' data-size='sm'>
-            Kopier
-          </CopyButton>
-        </div>
-        <pre className={classes.code}>
-          <code className='language-tsx'>{reactSnippet}</code>
-        </pre>
+        <Heading level={3} data-size='2xs'>
+          Bruk i React
+        </Heading>
+        <CodeBlock language='tsx' className={classes.code}>
+          {reactSnippet}
+        </CodeBlock>
       </Dialog.Block>
     </>
   );

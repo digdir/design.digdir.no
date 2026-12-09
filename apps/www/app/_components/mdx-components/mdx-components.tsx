@@ -34,6 +34,7 @@ import { Search } from '@digdir/digdir-design/digdir/react';
 import { getMDXComponent } from 'mdx-bundler/dist/client';
 import { type ComponentType, type JSX, useMemo } from 'react';
 import { Link as RRLink } from 'react-router';
+import { CodeBlock } from '../code-block/code-block';
 import { ColorCard, ColorCards } from '../color-card/color-card';
 import { ColorScale } from '../color-scale/color-scale';
 import {
@@ -131,11 +132,9 @@ const defaultComponents = {
         ?.props ?? {};
     const language = (codeProps.className ?? '').replace('language-', '');
     return (
-      <pre className={classes.pre} data-language={language || undefined}>
-        <code className={codeProps.className}>
-          {codeProps.children as React.ReactNode}
-        </code>
-      </pre>
+      <CodeBlock language={language || undefined}>
+        {String(codeProps.children ?? '')}
+      </CodeBlock>
     );
   },
   table: (props: TableProps) => (

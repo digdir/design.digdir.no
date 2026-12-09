@@ -229,20 +229,6 @@
   grid-column: 1 / -1;
 }
 
-.codeHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-size-4);
-  margin-bottom: var(--ds-size-2);
-}
-
 .code {
-  margin: 0;
-  padding: var(--ds-size-4);
-  border-radius: var(--ds-border-radius-md);
-  background: var(--ds-color-neutral-background-tinted);
-  border: 1px solid var(--ds-color-neutral-border-subtle);
-  line-height: 1.6;
-  overflow-x: auto;
+  margin-block: var(--ds-size-2) 0;
 }

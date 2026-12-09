@@ -37,18 +37,3 @@
   max-width: 100%;
   margin-block: var(--ds-size-4);
 }
-
-.pre {
-  overflow-x: auto;
-  padding: var(--ds-size-4);
-  border-radius: var(--ds-border-radius-md, 8px);
-  background: var(--ds-color-neutral-surface-tinted, #f3f4f6);
-  border: 1px solid var(--ds-color-neutral-border-subtle, #e5e7eb);
-  font-size: inherit;
-  line-height: 1.6;
-  margin-block: var(--ds-size-4);
-}
-
-.pre code {
-  font-family: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
-}
