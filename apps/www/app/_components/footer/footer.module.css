@@ -7,12 +7,10 @@
 
 .container {
   width: 100%;
-  max-width: calc(
-    var(--max-content-width, 1300px) +
-    (var(--content-inline-padding, 1rem) * 2)
-  );
+  /* Same width as the header, with the logo under the header's logo. */
+  max-width: var(--layout-max-width, 1920px);
   margin: 0 auto;
-  padding-inline: var(--content-inline-padding, 1rem);
+  padding-inline: var(--ds-size-5) var(--content-inline-padding, 1rem);
 }
 
 .top {
