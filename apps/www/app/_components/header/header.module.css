@@ -8,6 +8,8 @@
 
 .inner {
   width: 100%;
+  /* Same width as the sidebar + content below. */
+  max-width: var(--layout-max-width, 1920px);
   margin: 0 auto;
   padding-inline: var(--ds-size-5) var(--ds-size-3);
   /* The border is part of the header's height. */

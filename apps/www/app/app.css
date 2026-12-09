@@ -14,6 +14,8 @@
   --page-spacing-bottom: clamp(3rem, 2rem + 2vw, 3.5rem);
   --sidebar-left-width: 16rem;
   --sidebar-right-width: 15.5rem;
+  /* Widest the header and the sidebar layout get. */
+  --layout-max-width: 1920px;
   --max-content-width: 1300px;
   --long-content-width: 950px;
   --short-content-width: 700px;
@@ -71,7 +73,7 @@ body {
 
   /* Two-column layout when a left sidebar is present. */
   &:has(.l-sidebar-left) {
-    max-width: 1920px;
+    max-width: var(--layout-max-width);
     /* The sidebar sits against the edge of the page, with its own padding. */
     padding-inline-start: 0;
     grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr);

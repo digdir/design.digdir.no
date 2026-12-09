@@ -1,7 +1,11 @@
 import { Button, Link } from '@digdir/designsystemet-react';
-import { ChevronDownIcon } from '@navikt/aksel-icons';
+import {
+  ChevronDownIcon,
+  ChevronRightLastIcon,
+  XMarkIcon,
+} from '@navikt/aksel-icons';
 import cl from 'clsx/lite';
-import { useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import type { Profile } from '~/_config/profiles';
 import classes from './sidebar.module.css';
@@ -19,40 +23,86 @@ export type SidebarProps = {
   collapsed?: string[];
 };
 
+const MENU_ID = 'sidebar-nav';
+
 export const Sidebar = ({
   profile,
   groups,
   hideGroupTitle,
   collapsed,
-}: SidebarProps) => (
-  <aside className={cl(classes.sidebar, 'l-sidebar-left')}>
-    <nav aria-label={profile.name} data-color={profile.mainColor}>
-      {Object.entries(groups).map(([category, links]) =>
-        !hideGroupTitle && category ? (
-          <CollapsibleGroup
-            key={category}
-            title={category}
-            links={links}
-            defaultOpen={!collapsed?.includes(category)}
-          />
-        ) : (
-          <div key={category} className={classes.group}>
-            <LinkList links={links} />
-          </div>
-        ),
-      )}
-    </nav>
-  </aside>
-);
+}: SidebarProps) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  // On small screens the navigation is a popover, opened with a button.
+  const closeMenu = useCallback(() => closeButtonRef.current?.click(), []);
+
+  // Close the popover if the screen gets wide enough to show the sidebar.
+  useEffect(() => {
+    const wideScreen = window.matchMedia('(min-width: 959px)');
+    wideScreen.addEventListener('change', closeMenu);
+    return () => wideScreen.removeEventListener('change', closeMenu);
+  }, [closeMenu]);
+
+  return (
+    <aside className={cl(classes.sidebar, 'l-sidebar-left')}>
+      <Button
+        className={classes.openButton}
+        variant='secondary'
+        data-color='neutral'
+        popoverTarget={MENU_ID}
+        popoverTargetAction='show'
+      >
+        Vis sidemeny
+        <ChevronRightLastIcon aria-hidden />
+      </Button>
+      <nav
+        id={MENU_ID}
+        popover='auto'
+        className={classes.menu}
+        aria-label={profile.name}
+        data-color={profile.mainColor}
+      >
+        <Button
+          ref={closeButtonRef}
+          className={classes.closeButton}
+          icon
+          variant='secondary'
+          data-color='neutral'
+          popoverTarget={MENU_ID}
+          popoverTargetAction='hide'
+          aria-label='Lukk sidemeny'
+        >
+          <XMarkIcon aria-hidden />
+        </Button>
+        {Object.entries(groups).map(([category, links]) =>
+          !hideGroupTitle && category ? (
+            <CollapsibleGroup
+              key={category}
+              title={category}
+              links={links}
+              defaultOpen={!collapsed?.includes(category)}
+              onNavigate={closeMenu}
+            />
+          ) : (
+            <div key={category} className={classes.group}>
+              <LinkList links={links} onNavigate={closeMenu} />
+            </div>
+          ),
+        )}
+      </nav>
+    </aside>
+  );
+};
 
 const CollapsibleGroup = ({
   title,
   links,
   defaultOpen,
+  onNavigate,
 }: {
   title: string;
   links: SidebarLink[];
   defaultOpen: boolean;
+  onNavigate: () => void;
 }) => {
   const { pathname } = useLocation();
   const listId = useId();
@@ -81,7 +131,12 @@ const CollapsibleGroup = ({
           {title}
         </Button>
       </h3>
-      <LinkList id={listId} links={links} hidden={!open} />
+      <LinkList
+        id={listId}
+        links={links}
+        hidden={!open}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 };
@@ -90,16 +145,23 @@ const LinkList = ({
   links,
   id,
   hidden,
+  onNavigate,
 }: {
   links: SidebarLink[];
   id?: string;
   hidden?: boolean;
+  onNavigate: () => void;
 }) => (
   <ul id={id} hidden={hidden}>
     {links.map((link) => (
       <li key={link.url}>
         <Link asChild>
-          <NavLink to={link.url} end className={classes.link}>
+          <NavLink
+            to={link.url}
+            end
+            className={classes.link}
+            onClick={onNavigate}
+          >
             {link.title}
           </NavLink>
         </Link>

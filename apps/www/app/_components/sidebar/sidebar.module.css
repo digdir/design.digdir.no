@@ -10,22 +10,75 @@
   padding: var(--ds-size-4) var(--ds-size-6) 0;
   scrollbar-color: var(--ds-color-neutral-border-subtle) transparent;
 
-  > nav {
-    margin-bottom: var(--header-height, 60px);
-  }
-
   @media screen and (max-width: 958px) {
     position: static;
     max-height: none;
     overflow-y: visible;
     border-right: none;
-    border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
     padding-inline: 0;
-    padding-bottom: var(--ds-size-5);
+  }
+}
 
-    > nav {
-      margin-bottom: 0;
+/* The navigation is a popover, but only acts as one on small screens. */
+.menu {
+  /* Popover resets */
+  display: block;
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0 0 var(--header-height, 60px);
+  border: none;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+}
+
+.openButton,
+.closeButton {
+  display: none;
+}
+
+@media screen and (max-width: 958px) {
+  .openButton {
+    display: flex;
+    width: fit-content;
+  }
+
+  /* A drawer below the header, opened with the button above. */
+  .menu {
+    --menu-width: min(var(--sidebar-left-width), calc(100vw - 4.5rem));
+    display: none;
+    position: fixed;
+    inset: var(--header-height, 60px) auto 0 0;
+    width: var(--menu-width);
+    margin: 0;
+    border-right: 1px solid var(--ds-color-neutral-border-subtle);
+    padding: var(--ds-size-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ds-color-neutral-background-default);
+
+    &:popover-open {
+      display: block;
     }
+
+    &::backdrop {
+      background: linear-gradient(
+        to bottom,
+        transparent var(--header-height, 60px),
+        rgb(0 0 0 / 0.5) var(--header-height, 60px)
+      );
+    }
+  }
+
+  .closeButton {
+    display: flex;
+    position: fixed;
+    top: calc(var(--header-height, 60px) + var(--ds-size-3));
+    left: calc(var(--menu-width) + var(--ds-size-3));
+    background-color: var(--ds-color-neutral-background-default);
   }
 }
 
