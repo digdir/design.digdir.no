@@ -28,7 +28,7 @@ export const ColorCard = ({ name, hex, values, className }: ColorCardProps) => {
       </Heading>
       <dl className={classes.values}>
         {rows.map(([label, value]) => (
-          <Paragraph key={label} data-size='sm' asChild>
+          <Paragraph key={label} asChild>
             <div>
               <dt>{label}:</dt> <dd>{value}</dd>
             </div>

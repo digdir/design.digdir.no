@@ -224,7 +224,7 @@ export const EmailSignatureGenerator = () => {
             </ValidationMessage>
           )}
         </div>
-        <Paragraph data-size='sm' aria-live='polite' className={classes.srOnly}>
+        <Paragraph aria-live='polite' className={classes.srOnly}>
           {copyState === 'copied' ? 'Signaturen er kopiert.' : ''}
         </Paragraph>
       </section>

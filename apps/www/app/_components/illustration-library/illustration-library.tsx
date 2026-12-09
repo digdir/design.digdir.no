@@ -138,6 +138,7 @@ const Gallery = ({ profile }: { profile: IllustrationProfile }) => {
             <div className={classes.chips}>
               {colorOptions.map((color) => (
                 <Chip.Radio
+                  data-size='md'
                   key={color.name}
                   name='preferred-color'
                   value={color.name}
@@ -162,6 +163,7 @@ const Gallery = ({ profile }: { profile: IllustrationProfile }) => {
             <div className={classes.chips}>
               {[null, ...projects].map((name) => (
                 <Chip.Radio
+                  data-size='md'
                   key={name ?? STANDARD_LABEL}
                   name='project'
                   value={name ?? ''}
@@ -182,7 +184,6 @@ const Gallery = ({ profile }: { profile: IllustrationProfile }) => {
         data-color-scheme='light'
       >
         <Paragraph
-          data-size='sm'
           className={classes.count}
           aria-live='polite'
           aria-atomic='true'

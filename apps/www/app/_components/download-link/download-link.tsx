@@ -78,7 +78,7 @@ export const DownloadLink = ({
             <span>{title ?? fileName}</span>
           </Paragraph>
           {description && (
-            <Paragraph className={classes.description} data-size='sm' asChild>
+            <Paragraph className={classes.description} asChild>
               <span>{description}</span>
             </Paragraph>
           )}

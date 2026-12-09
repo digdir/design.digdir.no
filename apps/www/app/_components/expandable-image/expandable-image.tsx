@@ -73,7 +73,7 @@ const ExpandableImage = ({
       </dialog>
 
       {caption && (
-        <Paragraph className={classes.caption} data-size='sm' asChild>
+        <Paragraph className={classes.caption} asChild>
           <figcaption>{caption}</figcaption>
         </Paragraph>
       )}

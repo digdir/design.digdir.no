@@ -19,7 +19,7 @@
     padding: var(--ds-size-4);
     padding-inline-end: var(--ds-size-18);
     overflow-x: auto;
-    font-size: var(--ds-body-md-font-size);
+    font-size: inherit;
     line-height: 1.6;
   }
 

@@ -208,9 +208,7 @@ const CropEditor = ({
         <Heading id={headingId} level={2} data-size='xs'>
           Juster utsnitt
         </Heading>
-        <Paragraph data-size='sm' className={classes.subtle}>
-          {label}
-        </Paragraph>
+        <Paragraph className={classes.subtle}>{label}</Paragraph>
       </Dialog.Block>
       <Dialog.Block className={classes.body}>
         {/* biome-ignore lint/a11y/useSemanticElements: a focusable group is the target for the arrow and +/- keys */}
@@ -248,7 +246,7 @@ const CropEditor = ({
             {outline(classes.outline)}
           </svg>
         </div>
-        <Paragraph id={helpId} data-size='sm' className={classes.subtle}>
+        <Paragraph id={helpId} className={classes.subtle}>
           Dra i bildet for å flytte det, og zoom med hjulet eller to fingre. Med
           tastaturet flytter piltastene bildet, og + og − zoomer.
         </Paragraph>

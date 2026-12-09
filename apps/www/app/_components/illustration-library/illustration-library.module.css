@@ -133,7 +133,6 @@
 .tileTitle {
   display: block;
   padding: var(--ds-size-3) var(--ds-size-3);
-  font-size: var(--ds-body-md-font-size);
   font-weight: var(--ds-font-weight-medium);
   overflow-wrap: anywhere;
 }
@@ -244,7 +243,6 @@
   border-radius: var(--ds-border-radius-md);
   background: var(--ds-color-neutral-background-tinted);
   border: 1px solid var(--ds-color-neutral-border-subtle);
-  font-size: var(--ds-body-md-font-size);
   line-height: 1.6;
   overflow-x: auto;
 }

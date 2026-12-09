@@ -38,7 +38,7 @@ export const Footer = () => (
             role='img'
             aria-label='design.digdir.no'
           />
-          <Paragraph data-size='sm' className={classes.description}>
+          <Paragraph className={classes.description}>
             design.digdir.no samler de visuelle identitetene til
             Digitaliseringsdirektoratet, med profiler, komponenter og
             veiledning.
@@ -49,7 +49,7 @@ export const Footer = () => (
     </div>
     <div className={classes.bottom}>
       <div className={classes.container}>
-        <Paragraph data-size='sm'>
+        <Paragraph>
           © {new Date().getFullYear()} Digitaliseringsdirektoratet
         </Paragraph>
       </div>

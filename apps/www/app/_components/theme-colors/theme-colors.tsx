@@ -46,7 +46,7 @@ export const ThemeColors = () => {
           <tr>
             <td className={classes.name} />
             {Object.entries(TOKEN_GROUPS).map(([group, tokens]) => (
-              <Paragraph key={group} data-size='sm' asChild>
+              <Paragraph key={group} asChild>
                 <th
                   className={classes.group}
                   colSpan={tokens.length}

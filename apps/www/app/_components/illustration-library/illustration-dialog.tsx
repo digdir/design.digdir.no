@@ -97,7 +97,9 @@ const DialogHeader = ({ item }: { item: IllustrationMeta }) => (
       <ul className={classes.tagList} aria-label='Emner'>
         {item.tags.map((tag) => (
           <li key={tag}>
-            <Tag data-color='neutral'>{tag}</Tag>
+            <Tag data-size='md' data-color='neutral'>
+              {tag}
+            </Tag>
           </li>
         ))}
       </ul>

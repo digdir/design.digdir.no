@@ -88,7 +88,7 @@ export const ColorPreview = ({ html, colors }: ColorPreviewProps) => {
             // biome-ignore lint/security/noDangerouslySetInnerHtml: author-written docs examples
             dangerouslySetInnerHTML={{ __html: code }}
           />
-          <Paragraph asChild data-size='sm'>
+          <Paragraph asChild>
             <figcaption>
               <code>data-color="{color}"</code>
             </figcaption>

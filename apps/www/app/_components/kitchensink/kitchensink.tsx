@@ -110,7 +110,7 @@ export const Kitchensink = () => {
   return (
     <div className={classes.kitchensink} data-color={color}>
       <div className={classes.toolbar}>
-        <Paragraph data-size='sm' asChild>
+        <Paragraph asChild>
           <span id='kitchensink-color'>Farge</span>
         </Paragraph>
         <ToggleGroup

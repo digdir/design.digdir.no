@@ -34,12 +34,7 @@ export const ColorScale = ({ colors, className }: ColorScaleProps) => (
                 <span>{name}</span>
               </Paragraph>
               {rows.map(([label, value]) => (
-                <Paragraph
-                  key={label}
-                  className={classes.value}
-                  data-size='sm'
-                  asChild
-                >
+                <Paragraph key={label} className={classes.value} asChild>
                   <span>
                     {label}: <span className={classes.nowrap}>{value}</span>
                   </span>

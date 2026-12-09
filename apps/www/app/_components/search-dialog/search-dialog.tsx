@@ -198,7 +198,11 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
                           </RRLink>
                         </Link>
                       </h3>
-                      {tag && <Tag data-color='neutral'>{tag}</Tag>}
+                      {tag && (
+                        <Tag data-size='md' data-color='neutral'>
+                          {tag}
+                        </Tag>
+                      )}
                     </div>
                     <Paragraph className={classes.resultContent}>
                       {result.description}
@@ -222,6 +226,7 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
             <div className={classes.suggestionsList}>
               {SUGGESTIONS.map((suggestion) => (
                 <Chip.Button
+                  data-size='md'
                   key={suggestion}
                   onClick={() => searchFor(suggestion)}
                 >
