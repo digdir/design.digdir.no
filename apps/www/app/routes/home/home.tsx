@@ -1,5 +1,6 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
 import { PersonSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/react';
+import cl from 'clsx/lite';
 import type { CSSProperties, ReactNode } from 'react';
 import { Link as RRLink } from 'react-router';
 import { profiles } from '~/_config/profiles';
@@ -55,9 +56,9 @@ export default function Home() {
         {profiles.map((profile) => {
           const linkId = `profile-card-${profile.slug}`;
           return (
-            <li key={profile.slug}>
+            <li key={profile.slug} className='ds-focus--within'>
               <div
-                className={classes.card}
+                className={cl(classes.card)}
                 style={{ '--card-color': profile.card.color } as CSSProperties}
                 data-clickdelegatefor={linkId}
                 data-color-scheme='light'
