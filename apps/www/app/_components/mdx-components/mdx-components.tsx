@@ -104,19 +104,19 @@ const defaultComponents = {
     <Heading className={classes.heading} level={1} data-size='xl' {...props} />
   ),
   h2: (props: HeadingProps) => (
-    <Heading className={classes.heading} level={2} data-size='md' {...props} />
+    <Heading className={classes.heading} level={2} data-size='sm' {...props} />
   ),
   h3: (props: HeadingProps) => (
-    <Heading className={classes.heading} level={3} data-size='sm' {...props} />
+    <Heading className={classes.heading} level={3} data-size='xs' {...props} />
   ),
   h4: (props: HeadingProps) => (
-    <Heading className={classes.heading} level={4} data-size='xs' {...props} />
+    <Heading className={classes.heading} level={4} data-size='2xs' {...props} />
   ),
   h5: (props: HeadingProps) => (
-    <Heading className={classes.heading} level={5} data-size='xs' {...props} />
+    <Heading className={classes.heading} level={5} data-size='2xs' {...props} />
   ),
   h6: (props: HeadingProps) => (
-    <Heading className={classes.heading} level={6} data-size='xs' {...props} />
+    <Heading className={classes.heading} level={6} data-size='2xs' {...props} />
   ),
   p: (props: ParagraphProps) => <Paragraph {...props} />,
   ol: (props: ListOrderedProps) => <ListOrdered {...props} />,

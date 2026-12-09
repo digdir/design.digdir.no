@@ -1,8 +1,8 @@
-import { Button, Divider, Link, Paragraph } from '@digdir/designsystemet-react';
+import { Button, Link, Paragraph } from '@digdir/designsystemet-react';
 import { PencilLineIcon } from '@navikt/aksel-icons';
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useRouteLoaderData } from 'react-router';
 import type { TableOfContentsItem } from '~/_utils/extract-toc';
 import classes from './toc.module.css';
@@ -20,6 +20,7 @@ export const TableOfContents = ({
   ...props
 }: TableOfContentsProps) => {
   const [activeItem, setActiveItem] = useState<string>('');
+  const headingId = useId();
 
   const filteredItems = items.filter((item) => item.level <= level);
 
@@ -56,21 +57,17 @@ export const TableOfContents = ({
   return (
     <aside
       data-color='neutral'
-      data-size='md'
       data-toc
       className={cl(classes['table-of-contents'], className)}
       {...props}
     >
       {filteredItems.length > 1 && (
-        <>
-          <Paragraph data-size='sm' asChild>
-            <h2>På denne siden</h2>
-          </Paragraph>
+        <nav aria-labelledby={headingId}>
+          <h2 id={headingId}>På denne siden</h2>
           <ol>
             {filteredItems.map((item) => (
               <li key={item.id}>
                 <Link
-                  data-size='sm'
                   href={`#${item.id}`}
                   data-level={item.level}
                   aria-current={activeItem === item.id}
@@ -80,13 +77,15 @@ export const TableOfContents = ({
               </li>
             ))}
           </ol>
-        </>
+        </nav>
       )}
-      <Divider />
       <div className={classes.feedback} data-color={profile?.mainColor}>
-        <Paragraph>Har du inspill?</Paragraph>
-        <Paragraph>Gi oss tilbakemelding på Github.</Paragraph>
-        <Button asChild variant='secondary'>
+        <Paragraph>
+          Har du innspill?
+          <br />
+          Gi oss tilbakemelding på Github.
+        </Paragraph>
+        <Button asChild variant='secondary' data-color='neutral'>
           <Link
             href={`https://github.com/digdir/varde/issues/new?title=Tilbakemelding%20på%20${profile?.name}%20-%20${frontmatter.title}`}
             target='_blank'

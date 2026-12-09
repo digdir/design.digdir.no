@@ -1,0 +1,94 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
+  background: var(--ds-color-neutral-background-default);
+}
+
+.inner {
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: var(--ds-size-5) var(--ds-size-3);
+  /* The border is part of the header's height. */
+  min-height: calc(var(--header-height, 60px) - 1px);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-3);
+
+  @media (max-width: 600px) {
+    gap: var(--ds-size-2);
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ds-color-neutral-text-default);
+}
+
+.logoMark {
+  /* The logo file is single-colour; use it as a mask so it follows the text colour in dark mode. */
+  height: 24px;
+  aspect-ratio: 159 / 23;
+  display: block;
+  background-color: currentColor;
+  mask: url('/digdir-design-logo.svg') no-repeat center / contain;
+
+  /* Only the "D" on small screens, to make room for the rest of the header. */
+  @media (max-width: 600px) {
+    aspect-ratio: 21 / 23;
+    mask-position: left;
+    mask-size: auto 100%;
+  }
+}
+
+.separator {
+  color: var(--ds-color-text-subtle);
+}
+
+/* The current profile – links to its front page. */
+.profile {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration: none;
+  color: var(--ds-color-text-default);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.actions {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-1);
+
+  & > button {
+    --dsc-button-color: var(--ds-color-neutral-text-default);
+  }
+
+  /* Only the icon on small screens; the label stays for screen readers. */
+  @media (max-width: 600px) {
+    & > button {
+      padding-inline: 0;
+    }
+
+    & > button > span:not([aria-hidden]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

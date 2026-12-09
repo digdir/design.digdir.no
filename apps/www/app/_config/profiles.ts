@@ -18,7 +18,7 @@ export type Profile = {
   slug: string;
   /** Display name shown in the chooser and sidebar. */
   name: string;
-  /** Short blurb for the identity card. */
+  /** Short blurb, shown on the card and on the profile's front page. */
   description: string;
   /** Brand colour, shown as a dot next to the name in the profile switcher. */
   color: string;
@@ -46,58 +46,62 @@ export const profiles: Profile[] = [
     slug: 'digdir',
     name: 'Digdir',
     description:
-      'Profilbibliotek og dokumentasjon for Digitaliseringsdirektoratet sine tjenester.',
+      'Hovedprofilen for Digdir, brukt på alt direktoratet selv står bak.',
     color: '#E2444E',
-    card: { color: '#FCE8E4' },
+    card: { color: '#FFDDDD' },
     mainColor: 'brand1',
     theme: 'digdir',
   },
   {
     slug: 'uutilsynet',
     name: 'uutilsynet',
-    description: 'Profil og komponenter for uutilsynet.',
+    description:
+      'Tilsynet som passer på at digitale løsninger kan brukes av alle.',
     color: '#C33DA7',
-    card: { color: '#F6E8F5' },
+    card: { color: '#FFE3F7' },
     mainColor: 'brand1',
     theme: 'uutilsynet',
   },
   {
-    slug: 'ki-norge',
-    name: 'KI Norge',
+    slug: 'norge-no',
+    name: 'Norge.no',
     description:
-      'Visuell identitet for KI Norge – forumet for kunstig intelligens i offentlig sektor.',
-    color: '#C55D6B',
-    card: { color: '#FBE8ED' },
+      'Veiviseren til digitale tjenester fra stat og kommune i Norge.',
+    color: '#00914C',
+    card: { color: '#D1F0D3' },
     mainColor: 'brand1',
-    theme: 'ki-norge',
-    darkMode: false,
+    theme: 'norge-no-private',
   },
   {
     slug: 'dodsfall-og-arv',
     name: 'Dødsfall og arv',
-    description: 'Profil og komponenter for Dødsfall og arv.',
+    description:
+      'Tjenester som gjør det praktiske enklere for etterlatte etter et dødsfall.',
     color: '#C88B50',
-    card: { color: '#F8EADE' },
+    card: { color: '#FEE7D2' },
     mainColor: 'brand1',
     theme: 'dodsfall-og-arv',
   },
   {
     slug: 'altinn',
     name: 'Altinn',
-    description: 'Profil og komponenter for Altinn.',
+    description:
+      'Plattformen der innbyggere og virksomheter løser oppgaver med det offentlige digitalt.',
     color: '#2B7FDA',
-    card: { color: '#E0EEFA' },
+    card: { color: '#E2E8FF' },
     mainColor: 'brand1',
     theme: 'altinn',
   },
   {
-    slug: 'norge-no',
-    name: 'Norge.no',
-    description: 'Profil og komponenter for Norge.no.',
-    color: '#00914C',
-    card: { color: '#E1F1E5' },
+    slug: 'ki-norge',
+    name: 'KI Norge',
+    description:
+      'Nasjonal satsing som hjelper virksomheter å ta i bruk kunstig intelligens trygt og ansvarlig.',
+    color: '#C55D6B',
+    card: { color: '#FFDFE6' },
     mainColor: 'brand1',
-    theme: 'norge-no-private',
+    theme: 'ki-norge',
+    darkMode: false,
   },
 ];
 

@@ -13,16 +13,11 @@ import { getThemeStylesheet } from '~/_config/themes';
 import { useSyntaxHighlight } from '~/_utils/use-syntax-highlight';
 import type { Route } from './+types/root';
 // Designsystemet base styles. The active theme's design tokens and the
-// profile's own component styles are loaded per-profile in `Layout` below
+// profile's own component styles are loaded per-profile in `Layout`
 // (see `_config/themes` and `_config/component-styles`).
 import '@digdir/designsystemet-css';
-// Designsystemet web components (`<ds-tabs>` etc.), so component previews can
-// be written as plain HTML.
 import '@digdir/designsystemet-web';
-// Colour variables for the illustration library (all profiles; tiny).
 import '@digdir/digdir-design/illustrations.css';
-// MicroLighter's github theme for code blocks, switched on with
-// `data-syntax-theme` on `<body>` below.
 import 'microlighter/themes/github.css';
 import './app.css';
 

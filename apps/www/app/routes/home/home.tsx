@@ -1,7 +1,5 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
 import { PersonSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/react';
-import { ArrowRightIcon } from '@navikt/aksel-icons';
-import cl from 'clsx/lite';
 import type { CSSProperties, ReactNode } from 'react';
 import { Link as RRLink } from 'react-router';
 import { profiles } from '~/_config/profiles';
@@ -13,14 +11,14 @@ import { Laptop } from '~package/illustrations/ki-norge/react/index.js';
 import { dameHolderNettbrett } from '~package/illustrations/uutilsynet/images.js';
 import classes from './home.module.css';
 
+const description =
+  'Her finner du logo, farger, typografi, komponenter og maler for Digdir og merkevarene våre.';
+
 export const meta = () =>
-  generateMetadata({
-    title: 'Velg identitet',
-    description: 'Velg hvilken identitet du vil se dokumentasjonen for.',
-  });
+  generateMetadata({ title: 'Designprofilene til Digdir', description });
 
 /**
- * Artwork for an identity's card, keyed by profile slug.
+ * Artwork for a profile's card, keyed by profile slug.
  */
 const cardIllustrations: Partial<
   Record<string, (className: string) => ReactNode>
@@ -31,11 +29,9 @@ const cardIllustrations: Partial<
   uutilsynet: (className) => (
     <img src={dameHolderNettbrett} alt='' className={className} />
   ),
-  'ki-norge': (className) => (
-    <Laptop aria-hidden className={cl(className, classes.rounded)} />
-  ),
+  'ki-norge': (className) => <Laptop aria-hidden className={className} />,
   'dodsfall-og-arv': (className) => (
-    <PersonSomTroster aria-hidden className={cl(className, classes.portrait)} />
+    <PersonSomTroster aria-hidden className={className} />
   ),
   altinn: (className) => (
     <ToPersonerVedDatamaskin aria-hidden className={className} />
@@ -47,65 +43,45 @@ export default function Home() {
     <div className={classes.page}>
       <div className={classes.intro}>
         <Heading level={1} data-size='lg'>
-          Velg identitet
+          Designprofilene <span className={classes.titleRest}>til Digdir</span>
         </Heading>
-        <Paragraph data-size='lg' className={classes.lead}>
-          Velg hvilken identitet du vil se dokumentasjonen for. Hver identitet
-          har egne profiler, komponenter og veiledning.
-        </Paragraph>
+        <Paragraph data-size='lg'>{description}</Paragraph>
       </div>
 
+      <Heading level={2} data-size='sm' className={classes.gridHeading}>
+        Velg profil
+      </Heading>
       <ul className={classes.grid}>
         {profiles.map((profile) => {
-          const randId = Math.random().toString(36).slice(2, 7);
-          const illustration = cardIllustrations[profile.slug];
+          const linkId = `profile-card-${profile.slug}`;
           return (
             <li key={profile.slug}>
               <div
                 className={classes.card}
-                style={
-                  {
-                    '--card-color': profile.card.color,
-                  } as CSSProperties
-                }
-                data-clickdelegatefor={randId}
+                style={{ '--card-color': profile.card.color } as CSSProperties}
+                data-clickdelegatefor={linkId}
                 data-color-scheme='light'
-                suppressHydrationWarning
               >
-                <div className={classes.cardBody}>
-                  <div className={classes.cardText}>
-                    <Heading level={2} data-size='sm'>
-                      <RRLink
-                        to={`/${profile.slug}`}
-                        id={randId}
-                        suppressHydrationWarning
-                      >
-                        {profile.name}
-                      </RRLink>
-                    </Heading>
-                    <Paragraph className={classes.cardDescription}>
-                      {profile.description}
-                    </Paragraph>
-                  </div>
-                  <span className={classes.cta}>
-                    Velg identiteten
-                    <ArrowRightIcon aria-hidden='true' fontSize='1.5em' />
-                  </span>
-                </div>
-                {illustration?.(classes.illustration)}
+                <Heading level={3} data-size='xs'>
+                  <RRLink to={`/${profile.slug}`} id={linkId}>
+                    {profile.name}
+                  </RRLink>
+                </Heading>
+                <Paragraph>{profile.description}</Paragraph>
+                {cardIllustrations[profile.slug]?.(classes.illustration)}
               </div>
             </li>
           );
         })}
       </ul>
 
-      <div className={classes.help}>
+      <Paragraph className={classes.help}>
         <Link asChild>
           <RRLink to='#' data-tooltip='Denne lenka funker ikke enda'>
             Usikker på hvilken du skal velge?
           </RRLink>
         </Link>
-      </div>
+      </Paragraph>
     </div>
   );
 }

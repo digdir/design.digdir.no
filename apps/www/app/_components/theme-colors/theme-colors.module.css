@@ -25,6 +25,8 @@
 }
 
 .group {
+  /* The narrowest group spans two swatches – leave the label all of it. */
+  padding-inline-end: 0;
   color: var(--ds-color-neutral-text-subtle);
 }
 

@@ -84,8 +84,8 @@
     "exports": "node scripts/write-exports.ts"
   },
   "dependencies": {
-    "@digdir/designsystemet-react": "1.24.1",
-    "@digdir/designsystemet-web": "1.24.1"
+    "@digdir/designsystemet-react": "1.25.0",
+    "@digdir/designsystemet-web": "1.25.0"
   },
   "peerDependencies": {
     "react": ">=19.3.1",
@@ -100,7 +100,7 @@
     }
   },
   "devDependencies": {
-    "@digdir/designsystemet-css": "1.24.1",
+    "@digdir/designsystemet-css": "1.25.0",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@types/node": "^24.19.4",

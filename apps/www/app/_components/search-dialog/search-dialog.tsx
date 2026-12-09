@@ -198,16 +198,12 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
                           </RRLink>
                         </Link>
                       </h3>
-                      {tag && (
-                        <Tag data-size='sm' data-color='neutral'>
-                          {tag}
-                        </Tag>
-                      )}
+                      {tag && <Tag data-color='neutral'>{tag}</Tag>}
                     </div>
                     <Paragraph className={classes.resultContent}>
                       {result.description}
                     </Paragraph>
-                    <Paragraph className={classes.resultUrl} data-size='xs'>
+                    <Paragraph className={classes.resultUrl}>
                       https://{SITE_NAME}
                       {result.url}
                     </Paragraph>

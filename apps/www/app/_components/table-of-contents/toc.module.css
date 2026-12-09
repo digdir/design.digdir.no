@@ -1,42 +1,54 @@
 .table-of-contents {
-  --padding-left: 14px;
   position: sticky;
-  top: calc(var(--header-height, 75px) + var(--ds-size-6));
+  top: calc(var(--header-height, 60px) + var(--ds-size-6));
   align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-6);
+  font-size: var(--ds-body-md-font-size);
+  line-height: var(--ds-body-md-line-height);
 
-  > h2 {
-    font-weight: 600;
+  & h2 {
     margin: 0 0 var(--ds-size-2);
-    padding-inline-start: var(--padding-left);
-    color: var(--ds-color-neutral-text-subtle);
+    font-size: inherit;
+    font-weight: var(--ds-font-weight-semibold);
   }
 
-  > ol {
+  & .feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-size-3);
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    color: var(--ds-color-neutral-text-default);
+    background-color: var(--ds-color-background-tinted);
+  }
+
+  & ol {
     margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--ds-size-1);
 
     > li {
       margin: 0;
 
       > a {
-        color: inherit;
+        color: var(--ds-color-neutral-text-subtle);
         display: block;
         position: relative;
         text-decoration: none;
-        padding-inline-start: var(--padding-left);
         padding-block: 3px;
         border-radius: var(--ds-border-radius-sm);
 
         &[data-level='3'] {
-          padding-inline-start: 22px;
+          padding-inline-start: var(--ds-size-2);
         }
 
         &:hover {
-          background-color: var(--ds-color-neutral-surface-tinted);
+          color: var(--ds-color-neutral-text-default);
         }
 
         &:focus-visible {
@@ -46,31 +58,20 @@
         &[aria-current='true'] {
           font-weight: 500;
           margin-inline-end: -2px; /* prevents wrap from the bolder text */
-          background-color: var(--ds-color-neutral-background-tinted);
+          color: var(--ds-color-neutral-text-default);
 
           &::before {
             content: '';
             position: absolute;
-            top: 0;
-            bottom: 0;
-            left: -2px;
+            top: 2px;
+            bottom: 2px;
+            left: -14px;
             width: 3px;
             background-color: var(--ds-color-neutral-border-default);
             border-radius: 3px;
           }
         }
       }
-    }
-  }
-
-  & .feedback {
-    background-color: var(--ds-color-surface-tinted);
-    padding: var(--ds-size-4);
-    border-radius: var(--ds-border-radius-lg);
-    margin-top: var(--ds-size-4);
-
-    & a {
-      margin-top: var(--ds-size-4);
     }
   }
 }

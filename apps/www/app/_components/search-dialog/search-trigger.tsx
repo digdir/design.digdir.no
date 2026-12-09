@@ -20,13 +20,12 @@ export function SearchTrigger({ onClick }: { onClick: () => void }) {
     <Button
       type='button'
       onClick={onClick}
-      aria-label='Søk'
       data-variant='tertiary'
       aria-keyshortcuts='Control+k'
       aria-haspopup='dialog'
-      data-icon
     >
       <MagnifyingGlassIcon aria-hidden='true' />
+      <span>Søk</span>
     </Button>
   );
 }

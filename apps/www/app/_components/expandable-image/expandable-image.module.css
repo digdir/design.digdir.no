@@ -89,7 +89,6 @@ body:has(.imageDialog:modal) {
   color: white;
   padding: 0.5rem 1rem;
   border-radius: var(--ds-border-radius-sm);
-  font-size: 0.9rem;
 }
 
 .closeButton {

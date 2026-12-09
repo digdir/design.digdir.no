@@ -46,7 +46,7 @@ export const ThemeColors = () => {
           <tr>
             <td className={classes.name} />
             {Object.entries(TOKEN_GROUPS).map(([group, tokens]) => (
-              <Paragraph key={group} data-size='xs' asChild>
+              <Paragraph key={group} data-size='sm' asChild>
                 <th
                   className={classes.group}
                   colSpan={tokens.length}
@@ -61,7 +61,7 @@ export const ThemeColors = () => {
         <tbody>
           {colors.map((color) => (
             <tr key={color} focusgroup='toolbar'>
-              <Paragraph data-size='sm' asChild>
+              <Paragraph asChild>
                 <th className={classes.name} scope='row'>
                   <code>{color}</code>
                 </th>

@@ -97,9 +97,7 @@ const DialogHeader = ({ item }: { item: IllustrationMeta }) => (
       <ul className={classes.tagList} aria-label='Emner'>
         {item.tags.map((tag) => (
           <li key={tag}>
-            <Tag data-size='sm' data-color='neutral'>
-              {tag}
-            </Tag>
+            <Tag data-color='neutral'>{tag}</Tag>
           </li>
         ))}
       </ul>
@@ -393,11 +391,7 @@ const VectorDialogContent = ({
             aria-label={bothSchemes ? label : item.title}
           >
             {bothSchemes && (
-              <Paragraph
-                data-size='xs'
-                className={classes.previewLabel}
-                asChild
-              >
+              <Paragraph className={classes.previewLabel} asChild>
                 <span>{label}</span>
               </Paragraph>
             )}

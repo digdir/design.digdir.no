@@ -19,7 +19,7 @@ export const ProfileSwitcher = ({ profile }: ProfileSwitcherProps) => {
   return (
     <Dropdown.TriggerContext>
       <Dropdown.Trigger
-        variant='secondary'
+        variant='tertiary'
         data-color='neutral'
         className={classes.switcher}
       >
@@ -39,7 +39,7 @@ export const ProfileSwitcher = ({ profile }: ProfileSwitcherProps) => {
         open={open}
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
-        placement='bottom-start'
+        placement='bottom-end'
         data-color='neutral'
       >
         <Dropdown.List>

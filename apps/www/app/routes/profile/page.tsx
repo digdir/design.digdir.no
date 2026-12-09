@@ -59,13 +59,11 @@ export default function Page({
         <Paragraph className={classes.category} data-color={profile.mainColor}>
           {frontmatter.category}
         </Paragraph>
-        <Heading level={1} data-size='lg'>
+        <Heading level={1} data-size='md'>
           {frontmatter.title}
         </Heading>
         {frontmatter.description && (
-          <Paragraph data-size='lg' className={classes.ingress}>
-            {frontmatter.description}
-          </Paragraph>
+          <Paragraph data-size='lg'>{frontmatter.description}</Paragraph>
         )}
       </header>
       {showToc && <TableOfContents items={toc} className={classes.toc} />}

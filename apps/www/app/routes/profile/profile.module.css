@@ -39,3 +39,52 @@
 .card:hover {
   border-color: var(--ds-color-border-strong, currentColor);
 }
+
+/* Front page with featured pages: equal boxes, one per category. */
+.boxes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: var(--ds-size-6);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-5);
+  padding: var(--ds-size-6);
+  border-radius: 0.75rem;
+  color: var(--ds-color-neutral-text-default);
+  background: var(--ds-color-surface-tinted);
+}
+
+.boxLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-4);
+
+  & > li {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-3);
+  }
+
+  & a {
+    color: inherit;
+    font-weight: var(--ds-font-weight-medium);
+  }
+}
+
+/* Keeps the links aligned when a page has no icon. */
+.boxIcon {
+  flex-shrink: 0;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
+}

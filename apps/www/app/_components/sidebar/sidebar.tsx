@@ -26,7 +26,7 @@ export const Sidebar = ({
   collapsed,
 }: SidebarProps) => (
   <aside className={cl(classes.sidebar, 'l-sidebar-left')}>
-    <nav aria-label={profile.name} data-color='neutral'>
+    <nav aria-label={profile.name} data-color={profile.mainColor}>
       {Object.entries(groups).map(([category, links]) =>
         !hideGroupTitle && category ? (
           <CollapsibleGroup
@@ -71,17 +71,13 @@ const CollapsibleGroup = ({
       <h3 className={classes.groupHeading}>
         <Button
           className={classes.groupToggle}
-          data-size='sm'
           data-variant='tertiary'
+          data-color='neutral'
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          <ChevronDownIcon
-            className={classes.groupChevron}
-            fontSize='1.25rem'
-            aria-hidden
-          />
+          <ChevronDownIcon className={classes.groupChevron} aria-hidden />
           {title}
         </Button>
       </h3>

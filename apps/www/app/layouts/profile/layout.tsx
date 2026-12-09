@@ -1,13 +1,8 @@
-import { join } from 'node:path';
 import { Heading, Paragraph } from '@digdir/designsystemet-react';
 import { isRouteErrorResponse, Outlet } from 'react-router';
 import { Sidebar, type SidebarGroups } from '~/_components/sidebar/sidebar';
 import { getProfile } from '~/_config/profiles';
-import {
-  getFileFromContentDir,
-  getProfileContentFiles,
-} from '~/_utils/files.server';
-import { generateFromMdx } from '~/_utils/generate-from-mdx';
+import { getProfilePages } from '~/_utils/profile-pages.server';
 import type { Route } from './+types/layout';
 import classes from './layout.module.css';
 
@@ -23,33 +18,20 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
     throw new Response('Not Found', { status: 404, statusText: 'Not Found' });
   }
 
-  const mdxFiles = getProfileContentFiles(profile.slug);
-
   type NavItem = { title: string; url: string; order: number };
   const grouped: Record<string, NavItem[]> = {};
 
-  // Read each file's frontmatter to build the sidebar navigation.
-  for (const file of mdxFiles) {
-    const fileContent = getFileFromContentDir(
-      join(file.dir, file.relativePath),
-    );
-    const { frontmatter } = await generateFromMdx(fileContent);
-
-    if (frontmatter.published === false) continue;
+  // Build the sidebar navigation from each page's frontmatter.
+  for (const { url, frontmatter } of await getProfilePages(profile.slug)) {
     if (frontmatter.sidebar === false) continue;
 
-    const slug = file.relativePath.replace(/\.mdx$/, '').replace(/\\/g, '/');
-    const title = frontmatter.sidebar_title || frontmatter.title || slug;
+    const title = frontmatter.sidebar_title || frontmatter.title || url;
     const category = frontmatter.category || '';
 
     if (!grouped[category]) {
       grouped[category] = [];
     }
-    grouped[category].push({
-      title,
-      url: `/${profile.slug}/${slug}`,
-      order: frontmatter.order ?? 0,
-    });
+    grouped[category].push({ title, url, order: frontmatter.order ?? 0 });
   }
 
   // Sort each category by the `order` frontmatter field.

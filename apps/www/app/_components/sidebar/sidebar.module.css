@@ -2,17 +2,18 @@
   display: flex;
   flex-direction: column;
   position: sticky;
-  top: var(--header-height, 75px);
-  max-height: calc(100vh - var(--header-height, 75px));
+  top: var(--header-height, 60px);
+  max-height: calc(100vh - var(--header-height, 60px));
   overflow-y: auto;
   overscroll-behavior: contain;
   border-right: 1px solid var(--ds-color-neutral-border-subtle);
-  padding-top: var(--ds-size-7);
-  padding-inline-end: var(--ds-size-5);
+  padding: var(--ds-size-4) var(--ds-size-6) 0;
+  font-size: var(--ds-body-md-font-size);
+  line-height: var(--ds-body-md-line-height);
   scrollbar-color: var(--ds-color-neutral-border-subtle) transparent;
 
   > nav {
-    margin-bottom: var(--header-height, 75px);
+    margin-bottom: var(--header-height, 60px);
   }
 
   @media screen and (max-width: 958px) {
@@ -21,8 +22,7 @@
     overflow-y: visible;
     border-right: none;
     border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
-    margin-left: 0;
-    padding-inline-end: 0;
+    padding-inline: 0;
     padding-bottom: var(--ds-size-5);
 
     > nav {
@@ -32,25 +32,29 @@
 }
 
 .group {
-  margin-bottom: var(--ds-size-5);
+  margin-bottom: var(--ds-size-4);
 }
 
 .groupHeading {
-  margin: 0 0 var(--ds-size-1);
+  margin: 0;
   font-size: inherit;
 }
 
-.groupToggle {
+.sidebar .groupToggle {
+  --dsc-button-size: 2.25rem;
+  --dsc-button-padding: 0 var(--ds-size-2) 0 0;
+  --dsc-button-gap: var(--ds-size-1);
+  --dsc-button-color: var(--ds-color-neutral-text-default);
   justify-content: flex-start;
   width: 100%;
+  font-weight: var(--ds-font-weight-semibold);
 
   &:focus-visible {
     outline-offset: calc(-1 * var(--ds-border-width-focus));
   }
 }
 
-.groupChevron {
-  flex-shrink: 0;
+.groupToggle .groupChevron {
   transition: rotate 150ms ease;
 
   [aria-expanded='false'] > & {
@@ -72,7 +76,6 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .sidebar li {
@@ -80,13 +83,12 @@
 }
 
 .link {
-  color: inherit;
+  color: var(--ds-color-neutral-text-default);
   text-decoration: none;
   display: block;
   position: relative;
-  padding: var(--ds-size-1) var(--ds-size-4);
-  line-height: 1.3em;
-  border-radius: var(--ds-border-radius-md);
+  padding: var(--ds-size-1) var(--ds-size-2) var(--ds-size-1) var(--ds-size-7);
+  border-radius: var(--ds-border-radius-sm);
   text-wrap: balance;
 
   &:hover {
@@ -99,8 +101,8 @@
 
   &[aria-current='page'] {
     font-weight: 500;
+    /* The profile's main colour, from `data-color` on the nav. */
     background-color: var(--ds-color-surface-tinted);
-    color: var(--ds-color-text-default);
 
     &::before {
       content: '';
@@ -108,7 +110,7 @@
       top: 0;
       bottom: 0;
       left: 0;
-      width: 4px;
+      width: 3px;
       background-color: var(--ds-color-base-default);
       border-top-left-radius: var(--ds-border-radius-sm);
       border-bottom-left-radius: var(--ds-border-radius-sm);
