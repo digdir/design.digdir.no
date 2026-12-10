@@ -18,9 +18,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.27.0",
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@digdir/designsystemet": "1.25.0"
   }
 }
