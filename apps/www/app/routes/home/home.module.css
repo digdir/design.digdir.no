@@ -69,6 +69,13 @@
   position: absolute;
   bottom: calc(var(--ds-size-6) * -1);
   right: calc(var(--ds-size-2) * -1);
+
+  /* An inlined SVG sits in a wrapper with the class. */
+  & > svg {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
 }
 
 .help {

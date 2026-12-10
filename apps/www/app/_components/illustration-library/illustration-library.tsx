@@ -25,7 +25,7 @@ import classes from './illustration-library.module.css';
 import {
   preferredSlotValues,
   selectableColors,
-  slotStyle,
+  slotAttributes,
 } from './preferred-color';
 
 interface IllustrationLibraryProps {
@@ -73,7 +73,7 @@ const matchesQuery = (item: IllustrationMeta, query: string) => {
   const haystack = [
     item.title,
     item.name,
-    item.format === 'svg' ? item.componentName : '',
+    item.exportName,
     item.description ?? '',
     ...item.tags,
   ]
@@ -210,8 +210,7 @@ const Gallery = ({ profile }: { profile: IllustrationProfile }) => {
                       className={classes.tilePreview}
                       // Fixed-colour illustrations are drawn for light backgrounds.
                       data-color-scheme={library.darkMode ? undefined : 'light'}
-                      style={slotStyle(
-                        library,
+                      {...slotAttributes(
                         item,
                         preferredSlotValues(item, preferred),
                       )}

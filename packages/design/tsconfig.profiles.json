@@ -3,7 +3,6 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "jsx": "react-jsx",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "strict": true,
     "declaration": true,
@@ -13,5 +12,5 @@
     "rootDir": "./profiles",
     "outDir": "./dist"
   },
-  "include": ["profiles/**/*.ts", "profiles/**/*.tsx"]
+  "include": ["profiles/**/*.ts"]
 }

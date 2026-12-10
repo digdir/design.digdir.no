@@ -14,18 +14,13 @@ Klikk på en illustrasjon for å se detaljer, kopiere den eller laste den ned.
 
 ## Bruk i kode
 
-Illustrasjonene finnes i pakken `@digdir/digdir-design`, både som React-komponenter og som SVG-tekst.
+Illustrasjonene finnes i pakken `@digdir/digdir-design`, som SVG-tekst.
 
-```tsx
-import { ToPersonerVedDatamaskin } from '@digdir/digdir-design/altinn/illustrations/react';
-
-<ToPersonerVedDatamaskin aria-hidden />
-```
-
-```ts
+```js
 import { toPersonerVedDatamaskin } from '@digdir/digdir-design/altinn/illustrations/svg';
 
 element.innerHTML = toPersonerVedDatamaskin;
 ```
 
-Bruk `aria-hidden` når illustrasjonen er dekorativ, og `title="…"` når den gir informasjon.
+Bruk `aria-hidden="true"` når illustrasjonen er dekorativ.
+Gir den informasjon, setter du `role="img"` og `aria-label` på elementet rundt.

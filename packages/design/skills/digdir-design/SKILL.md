@@ -6,7 +6,9 @@ description: Use when writing or reviewing UI code in a project that depends on 
 # @digdir/digdir-design
 
 Components, themes and illustrations for Digdir's visual profiles. The package
-re-exports Designsystemet and adds what each profile needs on top.
+re-exports Designsystemet's CSS and web components and adds what each profile
+needs on top. It is HTML, CSS and web components. There are no React
+components.
 
 The package changes between versions, so this file holds the rules, not the
 contents. Read the installed files for names and values. Do not invent import
@@ -21,9 +23,9 @@ in `package.json`: it lists every import path and the file behind it.
 | ---------------------------------------- | ---------------------------------------------------------------- |
 | Import paths, profiles and scopes        | `exports` in `package.json`                                      |
 | Colour names and `--ds-*` variables      | The file behind `<profile>/theme`                                |
-| Components, props and examples           | The `types` file behind `<profile>/react`, and what it re-exports |
+| Web components                           | The `types` file behind `<profile>/web`, and what it re-exports  |
 | Classes of the profile's own components  | The files behind `<profile>/css/*.css`                           |
-| Illustrations, their tags and colours    | The files behind `<profile>/illustrations/meta` and `/react`     |
+| Illustrations, their tags and attributes | The file behind `<profile>/illustrations/meta`                   |
 | Designsystemet's components and patterns | https://designsystemet.no/llms.txt                               |
 | Examples and guidance for the profiles   | https://design.digdir.no                                         |
 
@@ -36,23 +38,15 @@ project already imports from. If there is none, ask.
 // Once, at the root of the app.
 import '@digdir/digdir-design/<profile>/theme';
 import '@digdir/digdir-design/<profile>/css';
-```
-
-```tsx
-import { Button } from '@digdir/digdir-design/<profile>/react';
-```
-
-```ts
-// Without React: registers the web components.
+// Registers the web components, such as <ds-tabs>.
 import '@digdir/digdir-design/<profile>/web';
 ```
 
 - `css` contains Designsystemet's CSS. Do not also import
   `@digdir/designsystemet-css`.
-- Import components from the profile's entry, not from
-  `@digdir/designsystemet-react`. The profile has everything Designsystemet
-  exports and may replace some of it.
-- Do not install Designsystemet's packages. They come with this package.
+- `web` contains Designsystemet's web components. Do not also import
+  `@digdir/designsystemet-web`.
+- There is no `react` scope. Do not import React components from this package.
 - If the profile lacks a scope in `exports`, say so. Do not guess a path.
 
 ## Styling
@@ -90,26 +84,40 @@ https://designsystemet.no/en/fundamentals/code/css.md
 
 ## Components
 
-- Components from Designsystemet are documented by Designsystemet. Append
-  `.md` to a documentation URL to get it as Markdown.
-- A profile can add components, or replace one from Designsystemet under the
-  same name. The profile's `react` types show which, with examples in the
-  comments.
-- The profile's own components also work without React. Their classes are in
-  the profile's `css` files, and https://design.digdir.no has the markup.
+Components are HTML with classes and data attributes:
+
+```html
+<button class="ds-button" data-variant="secondary">Lagre</button>
+```
+
+- Components from Designsystemet are documented by Designsystemet. Use the
+  HTML examples, not the React ones. Append `.md` to a documentation URL to
+  get it as Markdown.
+- A profile can add components. Their classes are in the profile's `css`
+  files, and https://design.digdir.no has the markup.
+- In a framework, write the same markup in its templates.
 
 ## Illustrations
 
-```tsx
-import { SomeIllustration } from '@digdir/digdir-design/<profile>/illustrations/react';
+```ts
 import '@digdir/digdir-design/<profile>/illustrations/css';
+import { someIllustration } from '@digdir/digdir-design/<profile>/illustrations/svg';
 
-<SomeIllustration aria-hidden />;
+element.innerHTML = someIllustration;
+```
+
+```html
+<span data-dd-ill="some-illustration" data-some-part="red" aria-hidden="true"></span>
 ```
 
 - Pick an illustration that exists. `illustrations/meta` lists them with
   titles and tags.
-- Illustrations are decorative by default. Add `aria-hidden`, or pass `title`
-  when the illustration carries information.
-- The `illustrations/css` import makes them follow dark mode.
-- Some have props for recolouring a part. Use only the values in the types.
+- Put the SVG inline. In an `<img>` it does not follow dark mode or colour
+  choices.
+- The `illustrations/css` import gives dark mode and the colour attributes.
+- Some have parts that can change colour. `slots` and `groups` in
+  `illustrations/meta` give the `attribute` and the `colors` it takes. Set
+  them on the SVG or the element around it, together with
+  `data-dd-ill="<name>"`.
+- Illustrations are decorative by default. Add `aria-hidden="true"`, or
+  `role="img"` and `aria-label` when the illustration carries information.

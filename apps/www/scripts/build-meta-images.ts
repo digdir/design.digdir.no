@@ -1,15 +1,17 @@
 import { mkdir, readFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { colors as digdirColors } from '@digdir/digdir-design/digdir/illustrations/meta';
-import { PersonSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/react';
+import {
+  colors as digdirColors,
+  illustrations as digdirIllustrations,
+} from '@digdir/digdir-design/digdir/illustrations/meta';
+import { personSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/svg';
 import {
   illustrationLoaders,
   resolveColorScheme,
 } from '@digdir/digdir-design/illustrations';
 import matter from 'gray-matter';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import satori from 'satori';
 import sharp from 'sharp';
 import { type Profile, profiles } from '../app/_config/profiles';
@@ -53,15 +55,18 @@ async function getArtwork(profile: Profile): Promise<string | undefined> {
     const { svgs } = await illustrationLoaders['ki-norge']();
     source = Buffer.from(svgs.laptop);
   } else if (profile.slug === 'digdir') {
+    const meta = digdirIllustrations.find(
+      (item) => item.name === 'person-som-gar-med-sirkel',
+    );
+    const sirkel =
+      meta?.format === 'svg' &&
+      meta.slots.find((slot) => slot.name === 'sirkel');
+    if (!sirkel) throw new Error('Fant ikke sirkelen i illustrasjonen.');
     const svg = resolveColorScheme(
-      renderToStaticMarkup(
-        createElement(PersonSomGarMedSirkel, { sirkel: 'red' }),
-      ),
+      personSomGarMedSirkel,
       digdirColors,
       'light',
-      {
-        '--design-illustration-digdir-person-som-gar-med-sirkel-sirkel': 'red',
-      },
+      { [sirkel.variable]: 'red' },
     );
     source = Buffer.from(svg);
   } else {

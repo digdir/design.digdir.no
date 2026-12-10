@@ -1,0 +1,224 @@
+/**
+ * The built package: the real illustrations, their CSS and the exports in
+ * `package.json` must agree with each other. Run `pnpm build` first.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { buildExports, packageRoot } from '../scripts/exports.ts';
+import {
+  type IllustrationProfileMeta,
+  illustrationAttribute,
+  slotColorInFamily,
+  type VectorIllustrationMeta,
+} from '../src/illustrations/index.ts';
+import { findRule, readRules } from './css.ts';
+
+const distDir = path.join(packageRoot, 'dist');
+const illustrationsDir = path.join(distDir, 'illustrations');
+
+assert.ok(
+  fs.existsSync(illustrationsDir),
+  'There is no dist/ folder. Run `pnpm build` before the tests.',
+);
+
+const read = (...segments: string[]) =>
+  fs.readFileSync(path.join(packageRoot, ...segments), 'utf8');
+
+const packageJson = JSON.parse(read('package.json')) as {
+  exports: Record<string, string | Record<string, string>>;
+  dependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
+
+/** Profiles with built illustration modules. */
+const profiles = fs
+  .readdirSync(illustrationsDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+
+const isVector = (
+  item: IllustrationProfileMeta['illustrations'][number],
+): item is VectorIllustrationMeta => item.format === 'svg';
+
+for (const profile of profiles) {
+  describe(`illustrations for ${profile}`, async () => {
+    const meta: IllustrationProfileMeta = await import(
+      path.join(illustrationsDir, profile, 'meta.js')
+    );
+    const svgs: Record<string, string> = await import(
+      path.join(illustrationsDir, profile, 'svg.js')
+    );
+    const rules = readRules(read('dist', 'illustrations', `${profile}.css`));
+    const vectors = meta.illustrations.filter(isVector);
+    const paletteVariable = (name: string) =>
+      meta.colors.find((color) => color.name === name)?.variable;
+
+    it('defines every palette colour in the CSS', () => {
+      const root = findRule(rules, ':root') ?? {};
+      for (const color of meta.colors) {
+        assert.equal(root[color.variable], color.light, color.name);
+        if (color.dark !== color.light) {
+          assert.equal(
+            findRule(rules, '[data-color-scheme=dark]')?.[color.variable],
+            color.dark,
+            color.name,
+          );
+        }
+      }
+    });
+
+    it('has every SVG as a string and as a file, named on the root', () => {
+      for (const item of vectors) {
+        const svg = svgs[item.exportName];
+        assert.ok(svg, `${item.name} is missing from svg.js`);
+        assert.match(
+          svg,
+          new RegExp(`^<svg[^>]* ${illustrationAttribute}="${item.name}"`),
+        );
+        assert.equal(
+          read('dist', 'illustrations', profile, 'svg', `${item.name}.svg`),
+          `${svg}\n`,
+        );
+      }
+    });
+
+    it('only uses variables that the CSS or the slots define', () => {
+      const palette = new Set(meta.colors.map((color) => color.variable));
+      for (const item of vectors) {
+        const svg = svgs[item.exportName];
+        const used = new Set(
+          [...svg.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]),
+        );
+        const slotVariables = new Set(item.slots.map((slot) => slot.variable));
+        for (const name of used) {
+          assert.ok(
+            palette.has(name) || slotVariables.has(name),
+            `${item.name} uses ${name}`,
+          );
+        }
+        for (const name of slotVariables) {
+          assert.ok(used.has(name), `${item.name} never uses ${name}`);
+        }
+      }
+    });
+
+    it('has one CSS rule for every colour choice, and no others', () => {
+      let expected = 0;
+      for (const item of vectors) {
+        const selector = (attribute: string, value: string) =>
+          `[${illustrationAttribute}=${item.name}][${attribute}=${value}]`;
+        const colorValue = (name: string | undefined) => {
+          const variable = name && paletteVariable(name);
+          assert.ok(variable, `${item.name}: no palette colour "${name}"`);
+          return `var(${variable})`;
+        };
+
+        for (const slot of item.slots) {
+          if (slot.group) {
+            assert.equal(
+              slot.attribute,
+              undefined,
+              `${item.name}/${slot.name}`,
+            );
+            continue;
+          }
+          assert.ok(slot.attribute, `${item.name}/${slot.name}`);
+          for (const color of slot.colors) {
+            expected++;
+            assert.deepEqual(
+              findRule(rules, selector(slot.attribute, color)),
+              { [slot.variable]: colorValue(color) },
+              selector(slot.attribute, color),
+            );
+          }
+        }
+
+        for (const group of item.groups) {
+          const members = item.slots.filter(
+            (slot) => slot.group === group.name,
+          );
+          assert.ok(members.length > 0, `${item.name}/${group.name}`);
+          for (const family of group.colors) {
+            expected++;
+            assert.deepEqual(
+              findRule(rules, selector(group.attribute, family)),
+              Object.fromEntries(
+                members.map((slot) => [
+                  slot.variable,
+                  colorValue(slotColorInFamily(slot, family)),
+                ]),
+              ),
+              selector(group.attribute, family),
+            );
+          }
+        }
+      }
+
+      const slotRules = rules.filter((rule) =>
+        rule.selector.includes(illustrationAttribute),
+      );
+      assert.equal(slotRules.length, expected);
+    });
+  });
+}
+
+describe('package', () => {
+  it('has the exports that scripts/exports.ts builds', () => {
+    assert.deepEqual(
+      packageJson.exports,
+      buildExports(),
+      'Run `pnpm run exports`.',
+    );
+  });
+
+  it('has a built file behind every export', () => {
+    for (const [key, target] of Object.entries(packageJson.exports)) {
+      const files =
+        typeof target === 'string' ? [target] : Object.values(target);
+      for (const file of files) {
+        // `./x/*.css` – check the folder the pattern points into.
+        const checked = file.includes('*') ? path.dirname(file) : file;
+        assert.ok(
+          fs.existsSync(path.join(packageRoot, checked)),
+          `${key} points to ${file}, which is not built`,
+        );
+      }
+    }
+  });
+
+  it('has nothing to do with React', () => {
+    const names = [
+      ...Object.keys(packageJson.exports),
+      ...Object.keys(packageJson.dependencies ?? {}),
+      ...Object.keys(packageJson.peerDependencies ?? {}),
+    ];
+    assert.deepEqual(
+      names.filter((name) => /react/i.test(name)),
+      [],
+    );
+
+    const scripts = fs
+      .readdirSync(distDir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.js'));
+    assert.ok(scripts.length > 0);
+    for (const file of scripts) {
+      assert.doesNotMatch(
+        read('dist', file),
+        /from\s*['"](react|react-dom|@digdir\/designsystemet-react)[/'"]/,
+        file,
+      );
+    }
+  });
+
+  it('uses the current attribute name in the docs', () => {
+    for (const file of ['README.md', 'skills/digdir-design/SKILL.md']) {
+      assert.ok(
+        read(file).includes(`${illustrationAttribute}="`),
+        `${file} does not show ${illustrationAttribute}`,
+      );
+      assert.doesNotMatch(read(file), /data-illustration/, file);
+    }
+  });
+});

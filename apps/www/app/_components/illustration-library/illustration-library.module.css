@@ -232,3 +232,7 @@
 .code {
   margin-block: var(--ds-size-2) 0;
 }
+
+.codeNote {
+  margin-block-start: var(--ds-size-4);
+}

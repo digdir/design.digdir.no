@@ -33,7 +33,7 @@ import {
   downloadIllustration,
 } from './download-illustration';
 import classes from './illustration-library.module.css';
-import { preferredSlotValues } from './preferred-color';
+import { preferredSlotValues, slotAttributes } from './preferred-color';
 
 const schemes: { scheme: ColorScheme; label: string }[] = [
   { scheme: 'light', label: 'Lys modus' },
@@ -50,8 +50,8 @@ interface IllustrationDialogProps {
 
 /**
  * Details for one illustration: colour choices for its slots, light/dark
- * previews with copy (SVG markup or PNG image) and download, plus the React
- * import snippet. The dark preview is opt-in, and profiles without dark mode
+ * previews with copy (SVG markup or PNG image) and download, plus the code
+ * snippets. The dark preview is opt-in, and profiles without dark mode
  * have no toggle for it.
  */
 export const IllustrationDialog = ({
@@ -136,7 +136,7 @@ const RasterDialogContent = ({
   const snippet = [
     `import { ${item.exportName} } from '@digdir/digdir-design/${library.profile}/illustrations/images';`,
     '',
-    `<img src={${item.exportName}} alt="" />`,
+    `image.src = ${item.exportName};`,
   ].join('\n');
 
   const copy = async () => {
@@ -200,7 +200,7 @@ const RasterDialogContent = ({
         <Heading level={3} data-size='2xs'>
           Bruk i kode
         </Heading>
-        <CodeBlock language='tsx' className={classes.code}>
+        <CodeBlock language='js' className={classes.code}>
           {snippet}
         </CodeBlock>
       </Dialog.Block>
@@ -253,8 +253,7 @@ const VectorDialogContent = ({
         {
           key: slot.name,
           label: `Farge på ${slot.label.toLowerCase()}`,
-          prop: slot.prop,
-          default: slot.default,
+
           colors: slot.colors,
           value: slotValues[slot.variable],
           onChange: (color: string) =>
@@ -274,8 +273,7 @@ const VectorDialogContent = ({
       {
         key: `group-${group.name}`,
         label: group.label,
-        prop: group.prop,
-        default: group.default,
+
         colors: group.colors,
         value: colorFamily(slotValues[slot.variable] ?? slot.default),
         onChange: (family: string) =>
@@ -292,16 +290,15 @@ const VectorDialogContent = ({
     ];
   });
 
-  // Controls set to something other than the drawn colour become props.
-  const slotProps = controls
-    .filter((control) => control.value !== control.default)
-    .map((control) => ` ${control.prop}="${control.value}"`)
-    .join('');
-  const reactSnippet = [
-    `import { ${item.componentName} } from '@digdir/digdir-design/${library.profile}/illustrations/react';`,
+  const importSnippet = [
+    `import { ${item.exportName} } from '@digdir/digdir-design/${library.profile}/illustrations/svg';`,
     '',
-    `<${item.componentName}${slotProps} aria-hidden />`,
+    `element.innerHTML = ${item.exportName};`,
   ].join('\n');
+  // The chosen colours, as attributes on the element the SVG is put in.
+  const colorSnippet = `<span${Object.entries(slotAttributes(item, slotValues))
+    .map(([attribute, value]) => `\n  ${attribute}="${value}"`)
+    .join('')}\n></span>`;
 
   const colorLabel = (name: string) =>
     library.colors.find((color) => color.name === name)?.label ?? name;
@@ -421,11 +418,21 @@ const VectorDialogContent = ({
 
       <Dialog.Block>
         <Heading level={3} data-size='2xs'>
-          Bruk i React
+          Bruk i kode
         </Heading>
-        <CodeBlock language='tsx' className={classes.code}>
-          {reactSnippet}
+        <CodeBlock language='js' className={classes.code}>
+          {importSnippet}
         </CodeBlock>
+        {controls.length > 0 && (
+          <>
+            <Paragraph className={classes.codeNote}>
+              Fargene velger du med attributter på SVG-en eller elementet rundt:
+            </Paragraph>
+            <CodeBlock language='html' className={classes.code}>
+              {colorSnippet}
+            </CodeBlock>
+          </>
+        )}
       </Dialog.Block>
     </>
   );

@@ -1,10 +1,10 @@
 import {
   colorFamily,
   type IllustrationLibrary,
+  illustrationAttribute,
   slotColorInFamily,
   type VectorIllustrationMeta,
 } from '@digdir/digdir-design/illustrations';
-import type { CSSProperties } from 'react';
 
 /**
  * Slot values for showing `item` in the user's preferred colour: every slot
@@ -29,24 +29,26 @@ export const preferredSlotValues = (
   );
 
 /**
- * Inline style that applies slot values to an inlined SVG string: each slot
- * variable is pointed at the palette variable, so dark mode keeps working.
- * Slots left at their drawn colour are omitted (the SVG's fallback shows).
+ * The `data-*` attributes that apply slot values to an illustration, for the
+ * SVG or an element around it. A grouped slot sets its group's attribute, to
+ * the colour family of the slot's value.
  */
-export const slotStyle = (
-  library: IllustrationLibrary,
+export const slotAttributes = (
   item: VectorIllustrationMeta,
   values: Record<string, string>,
-): CSSProperties | undefined => {
-  const style: Record<string, string> = {};
+): Record<string, string> => {
+  const attributes: Record<string, string> = {
+    [illustrationAttribute]: item.name,
+  };
   for (const slot of item.slots) {
-    const value = values[slot.variable];
-    const color = library.colors.find((candidate) => candidate.name === value);
-    if (color && value !== slot.default) {
-      style[slot.variable] = `var(${color.variable})`;
-    }
+    const value = values[slot.variable] ?? slot.default;
+    const group = item.groups.find(
+      (candidate) => candidate.name === slot.group,
+    );
+    if (group) attributes[group.attribute] = colorFamily(value);
+    else if (slot.attribute) attributes[slot.attribute] = value;
   }
-  return Object.keys(style).length > 0 ? style : undefined;
+  return attributes;
 };
 
 /** Colours offered in the gallery filter. Tints and neutrals are left out. */

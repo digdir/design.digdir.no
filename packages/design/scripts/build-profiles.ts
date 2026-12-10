@@ -26,7 +26,7 @@ const themesDir = path.resolve(
 );
 
 /** Scopes compiled from `index.<scope>.ts`. */
-const CODE_SCOPES = ['react', 'web'];
+const CODE_SCOPES = ['web'];
 /** `dist/` folders used by other parts of the package. */
 const RESERVED_PROFILES = new Set(['illustrations']);
 /** `dist/<profile>/` folders written by this script. */
@@ -56,8 +56,8 @@ const listDirectories = (dir: string) =>
 
 /**
  * Designsystemet's CSS, to put in front of each profile's components. It is
- * copied in at build time, so its version must be the one the React and web
- * components are pinned to.
+ * copied in at build time, so its version must be the one the web components
+ * are pinned to.
  */
 const readDesignsystemetCss = () => {
   const file = fileURLToPath(import.meta.resolve('@digdir/designsystemet-css'));
@@ -69,18 +69,14 @@ const readDesignsystemetCss = () => {
     ),
   ) as { version: string };
 
-  for (const name of [
-    '@digdir/designsystemet-react',
-    '@digdir/designsystemet-web',
-  ]) {
-    if (packageJson.dependencies[name] !== version) {
-      throw new Error(
-        `@digdir/designsystemet-css is ${version}, but ${name} is "${packageJson.dependencies[name]}" in package.json. Pin all three to the same version.`,
-      );
-    }
+  const name = '@digdir/designsystemet-web';
+  if (packageJson.dependencies[name] !== version) {
+    throw new Error(
+      `@digdir/designsystemet-css is ${version}, but ${name} is "${packageJson.dependencies[name]}" in package.json. Pin both to the same version.`,
+    );
   }
 
-  return [fs.readFileSync(file, 'utf8').trimEnd()].join('\n');
+  return fs.readFileSync(file, 'utf8').trimEnd();
 };
 
 /** The `.css` files in a profile's component folders, by file name. */

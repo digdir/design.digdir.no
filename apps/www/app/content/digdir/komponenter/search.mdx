@@ -28,21 +28,15 @@ Dette er vår egen Search, men er lik slik den var.
 - Bruk søkeknapp når søket sendes inn og viser en resultatside.
 - Dropp søkeknappen når resultatene oppdateres mens brukeren skriver.
 
-## React
+## Kode
 
-```jsx
-import { Search } from '@digdir/digdir-design/digdir/react';
-
-<form>
-  <Search>
-    <Search.Input aria-label='Søk' />
-    <Search.Clear />
-    <Search.Button />
-  </Search>
+```html
+<form class="dd-search">
+  <input class="ds-input" type="search" placeholder=" " aria-label="Søk" />
+  <button type="reset" aria-label="Tøm"></button>
+  <button class="ds-button" type="submit">Søk</button>
 </form>
 ```
-
-## Uten rammeverk
 
 Legg klassen `dd-search` på en `<form>` eller `<div>` rundt søkefeltet og knappene.
 

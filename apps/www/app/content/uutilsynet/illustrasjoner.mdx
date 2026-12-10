@@ -17,10 +17,10 @@ Klikk på en illustrasjon for å se detaljer, kopiere den eller laste den ned.
 Illustrasjonene er PNG-bilder i pakken `@digdir/digdir-design`.
 Du importerer adressen til bildet og bruker den i et `img`-element:
 
-```tsx
+```js
 import { mangeMennesker } from '@digdir/digdir-design/uutilsynet/illustrations/images';
 
-<img src={mangeMennesker} alt="" />
+image.src = mangeMennesker;
 ```
 
 Bruk `alt=""` når illustrasjonen er dekorativ, og en beskrivende tekst når den gir informasjon.

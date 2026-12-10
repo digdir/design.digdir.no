@@ -5,8 +5,17 @@
  * `@digdir/digdir-design/illustrations`.
  */
 
+/**
+ * Attribute that holds the illustration's name. The SVGs have it on the root.
+ * Set it on an element around the SVG to choose colours from there.
+ */
+export const illustrationAttribute = 'data-dd-ill';
+
 type IllustrationMetaBase = {
-  /** Folder name, kebab-case. Also the file name for downloads. */
+  /**
+   * Folder name, kebab-case. Also the file name for downloads, and the value
+   * of the `illustrationAttribute` on the SVG.
+   */
   name: string;
   /**
    * Named export in `@digdir/digdir-design/<profile>/illustrations/svg` (vector) or
@@ -23,8 +32,6 @@ type IllustrationMetaBase = {
 /** An SVG illustration, from its `meta.json` and layer names. */
 export type VectorIllustrationMeta = IllustrationMetaBase & {
   format: 'svg';
-  /** Named export in `@digdir/digdir-design/<profile>/illustrations/react`. */
-  componentName: string;
   viewBox?: string;
   /** Recolourable parts, from layers named `Name [colour,…]`. */
   slots: IllustrationSlot[];
@@ -50,7 +57,7 @@ export type IllustrationColor = {
   name: string;
   /** Human-readable name, e.g. "Rød". Falls back to `name`. */
   label: string;
-  /** CSS custom property the illustrations reference, e.g. `--design-illustration-digdir-figure`. */
+  /** CSS custom property the illustrations reference, e.g. `--_dd-illustration-digdir-figure`. */
   variable: string;
   light: string;
   dark: string;
@@ -62,18 +69,18 @@ export type IllustrationSlot = {
   name: string;
   /** Layer name as written by the designer, e.g. "Former". */
   label: string;
-  /** Prop on the React component, e.g. `former`. */
-  prop: string;
-  /** CSS custom property to set to a palette colour, e.g. `var(--design-illustration-digdir-brand1)`. */
+  /**
+   * Attribute that sets the colour, e.g. `data-former`. Takes a name from
+   * `colors`. A grouped slot has none – it follows its group's attribute.
+   */
+  attribute?: string;
+  /** CSS custom property the attribute sets, e.g. `--_dd-illustration-digdir-person-med-jojo-jojo`. */
   variable: string;
   /** Palette colour the part is drawn in. */
   default: string;
   /** Palette colours the part may be changed to. */
   colors: string[];
-  /**
-   * The group the slot belongs to (`IllustrationSlotGroup.name`). Grouped
-   * slots have no prop of their own – they follow their group.
-   */
+  /** The group the slot belongs to (`IllustrationSlotGroup.name`). */
   group?: string;
 };
 
@@ -87,8 +94,8 @@ export type IllustrationSlotGroup = {
   name: string;
   /** Group name as written by the designer, e.g. "Farger". */
   label: string;
-  /** Prop on the React component, e.g. `farger`. */
-  prop: string;
+  /** Attribute that sets the colour family, e.g. `data-farger`. */
+  attribute: string;
   /** Colour family the slots are drawn in. */
   default: string;
   /** Colour families the group may be changed to, e.g. `red`. */
@@ -125,23 +132,6 @@ export type IllustrationLibrary = IllustrationProfileMeta & {
 };
 
 export type ColorScheme = 'light' | 'dark';
-
-/**
- * Merge slot colour choices into a `style` object as CSS variables. Used by
- * the generated React components; handy for other frameworks too.
- */
-export const applySlots = <T extends object>(
-  style: T | undefined,
-  palettePrefix: string,
-  slots: Record<string, string | undefined>,
-): T | undefined => {
-  const variables: Record<string, string> = {};
-  for (const [variable, color] of Object.entries(slots)) {
-    if (color) variables[variable] = `var(${palettePrefix}-${color})`;
-  }
-  if (Object.keys(variables).length === 0) return style;
-  return { ...variables, ...style } as T;
-};
 
 /**
  * Resolve the `var(--…, fallback)` colours in an SVG string to plain hex

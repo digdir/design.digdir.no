@@ -20,25 +20,44 @@ Klikk på en illustrasjon for å se detaljer, kopiere SVG-koden eller laste den 
 
 ## Bruk i kode
 
-Illustrasjonene er tilgjengelige som React-komponenter og som rene SVG-strenger i pakken `@digdir/digdir-design`.
+Illustrasjonene ligger i pakken `@digdir/digdir-design`, som SVG-tekst og som SVG-filer.
 
 ```bash
 npm install @digdir/digdir-design
 ```
 
-```tsx
-import { PersonMedJojo } from '@digdir/digdir-design/digdir/illustrations/react';
+Last inn stilarket én gang. Det gir mørk modus og fargevalg:
 
-<PersonMedJojo aria-hidden />
-```
-
-For at illustrasjonene skal følge mørk modus, må du også laste inn stilarket:
-
-```ts
+```js
 import '@digdir/digdir-design/digdir/illustrations/css';
 ```
 
-Illustrasjonene er dekorative. Legg på `aria-hidden` når de ikke gir informasjon, eller gi dem en `title` når de gjør det.
+Sett SVG-en rett inn i siden, så følger den fargene på siden:
+
+```js
+import { personMedJojo } from '@digdir/digdir-design/digdir/illustrations/svg';
+
+element.innerHTML = personMedJojo;
+```
+
+Hver illustrasjon finnes også som fil, for eksempel `@digdir/digdir-design/digdir/illustrations/person-med-jojo.svg`.
+I et `img`-element får den ikke mørk modus eller fargevalg.
+
+### Velg farge
+
+Noen illustrasjoner har deler som kan bytte farge.
+Fargen velger du med `data`-attributter på SVG-en eller elementet rundt:
+
+```html
+<span data-dd-ill="person-med-jojo" data-jojo="red"></span>
+```
+
+Klikk på en illustrasjon i biblioteket for å se attributtene den har.
+
+### Tilgjengelighet
+
+Illustrasjonene er dekorative. Legg på `aria-hidden="true"` når de ikke gir informasjon.
+Gir illustrasjonen informasjon, setter du `role="img"` og `aria-label` på elementet rundt.
 
 ## Trenger du en ny illustrasjon?
 

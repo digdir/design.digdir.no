@@ -127,7 +127,7 @@ export const getProfileContentFiles = (
  *
  * `{{profile}}` in the page is replaced with the profile's slug, so shared
  * pages can show the right import path for whichever profile they're shown
- * in, e.g. `@digdir/digdir-design/{{profile}}/react`.
+ * in, e.g. `@digdir/digdir-design/{{profile}}/css`.
  */
 export const getProfilePage = (profile: string, relativePath: string) => {
   for (const dir of [profile, SHARED_CONTENT_DIR]) {

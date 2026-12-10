@@ -5,7 +5,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "pnpm build:packages && pnpm --filter @digdir/digdir-design test",
     "tokens": "designsystemet --config designsystemet/designsystemet.config.json && designsystemet --config designsystemet/designsystemet.config.ki-norge.json",
     "tokens-midlertidig": "cd _midlertidig && designsystemet tokens create --config './designsystemet.config.midlertidig.json' && designsystemet tokens build",
     "lint": "biome lint",

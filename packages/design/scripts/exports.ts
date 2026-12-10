@@ -42,20 +42,17 @@ const themeExports = (profile: string) => ({
 });
 
 const profileExports = (profile: string) => ({
-  [`./${profile}/react`]: code(`${profile}/index.react`),
   [`./${profile}/web`]: code(`${profile}/index.web`),
   [`./${profile}/css`]: `./dist/${profile}/css/index.css`,
   [`./${profile}/css/*.css`]: `./dist/${profile}/css/*.css`,
   ...themeExports(profile),
-  [`./${profile}/illustrations/react`]: code(
-    `illustrations/${profile}/react/index`,
-  ),
   [`./${profile}/illustrations/svg`]: code(`illustrations/${profile}/svg`),
   [`./${profile}/illustrations/meta`]: code(`illustrations/${profile}/meta`),
   [`./${profile}/illustrations/images`]: code(
     `illustrations/${profile}/images`,
   ),
   [`./${profile}/illustrations/css`]: `./dist/illustrations/${profile}.css`,
+  [`./${profile}/illustrations/*.svg`]: `./dist/illustrations/${profile}/svg/*.svg`,
 });
 
 /** Not tied to one profile: shared types and helpers, and every palette. */

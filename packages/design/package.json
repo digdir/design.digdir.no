@@ -11,12 +11,6 @@
     "directory": "packages/design"
   },
   "keywords": [
-    "designsystemet",
-    "components",
-    "svg",
-    "illustrations",
-    "dark-mode",
-    "react",
     "digdir"
   ],
   "sideEffects": [
@@ -29,10 +23,6 @@
     "README.md"
   ],
   "exports": {
-    "./digdir/react": {
-      "types": "./dist/digdir/index.react.d.ts",
-      "default": "./dist/digdir/index.react.js"
-    },
     "./digdir/web": {
       "types": "./dist/digdir/index.web.d.ts",
       "default": "./dist/digdir/index.web.js"
@@ -41,10 +31,6 @@
     "./digdir/css/*.css": "./dist/digdir/css/*.css",
     "./digdir/theme": "./dist/digdir/theme/index.css",
     "./digdir/theme/*.css": "./dist/digdir/theme/*.css",
-    "./digdir/illustrations/react": {
-      "types": "./dist/illustrations/digdir/react/index.d.ts",
-      "default": "./dist/illustrations/digdir/react/index.js"
-    },
     "./digdir/illustrations/svg": {
       "types": "./dist/illustrations/digdir/svg.d.ts",
       "default": "./dist/illustrations/digdir/svg.js"
@@ -58,6 +44,7 @@
       "default": "./dist/illustrations/digdir/images.js"
     },
     "./digdir/illustrations/css": "./dist/illustrations/digdir.css",
+    "./digdir/illustrations/*.svg": "./dist/illustrations/digdir/svg/*.svg",
     "./altinn/theme": "./dist/altinn/theme/index.css",
     "./altinn/theme/*.css": "./dist/altinn/theme/*.css",
     "./dodsfall-og-arv/theme": "./dist/dodsfall-og-arv/theme/index.css",
@@ -81,36 +68,19 @@
     "build": "pnpm clean && node scripts/build-illustrations.ts && node scripts/build-profiles.ts && tsc -p tsconfig.build.json && tsc -p tsconfig.profiles.json",
     "clean": "rm -rf dist generated",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.profiles.json --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
     "exports": "node scripts/write-exports.ts"
   },
   "dependencies": {
-    "@digdir/designsystemet-react": "1.25.0",
     "@digdir/designsystemet-web": "1.25.0"
-  },
-  "peerDependencies": {
-    "react": ">=19.3.1",
-    "react-dom": ">=19.3.1"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@digdir/designsystemet-css": "1.25.0",
-    "@svgr/core": "^8.1.0",
-    "@svgr/plugin-jsx": "^8.1.0",
     "@types/node": "^24.19.4",
-    "@types/react": "^19.3.3",
     "autoprefixer": "^10.7.1",
     "cssnano": "^9.9.0",
     "postcss": "^8.5.34",
     "postcss-nesting": "^14.0.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "svgo": "^4.1.0",
     "typescript": "^5.9.3"
   },

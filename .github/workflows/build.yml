@@ -17,3 +17,5 @@ jobs:
       - uses: ./.github/actions/gh-setup
       - name: Build all workspaces
         run: pnpm -r build
+      - name: Test the package
+        run: pnpm --filter @digdir/digdir-design test
