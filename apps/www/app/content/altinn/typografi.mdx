@@ -21,19 +21,6 @@ font-feature-settings: "cv05" 1;
 | Regular 400 | Vanlig tekst |
 | Medium 500 | Titler og ledetekster (label) over innhold |
 
-## Font i produktene
-
-Inter er fonten for alle Altinn-produktene, men det finnes fortsatt eldre fonter i deler av koden.
-
-| Produkt | Font i dag | Hvor det står |
-| --- | --- | --- |
-| Altinn Studio | Inter i Studio-komponentene. Sidegrunnlaget (`body`) har fortsatt Roboto som standard, og både Inter og Roboto lastes fra altinncdn.no. | [app-development/layout/App.css (github.com)](https://github.com/Altinn/altinn-studio/blob/main/src/Designer/frontend/app-development/layout/App.css) |
-| Skjemaer og tjenester | Inter. Altinn DIN kan prøves ut i utviklerverktøyet, men er ikke standard. | [devtools/utils/devFont.ts (github.com)](https://github.com/Altinn/altinn-studio/blob/main/src/App/frontend/src/features/devtools/utils/devFont.ts) |
-| Innboks | Inter, satt i temaet (`--ds-font-family: Inter`). | [theme.css i altinn-components (github.com)](https://github.com/Altinn/altinn-components/blob/main/lib/css/tokens/design-tokens-build/theme.css) |
-| Infoportal | Inter fra altinncdn.no. Eldre sider bruker fortsatt DIN. | [legacy-pages.scss (github.com)](https://github.com/Altinn/info.altinn.no/blob/main/astro-infoportal/src/styles/legacy-pages.scss) |
-
-Roboto i Studio og DIN på de eldre sidene i Infoportal er rester fra tidligere profiler. Nye flater skal bruke Inter.
-
 ## Størrelsesmodus
 
 All typografi i Studio-verktøyet bruker small (`data-size="sm"`): konfigurasjon, innstillinger, paneler, knapper og hjelpetekster. Oversiktssider på organisasjonsnivå bruker medium (`data-size="md"`), fordi de fungerer mer som en forside enn som et arbeidsverktøy.
