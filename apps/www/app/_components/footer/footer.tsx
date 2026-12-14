@@ -34,7 +34,7 @@ export const Footer = () => (
     <div className={classes.top}>
       <div className={classes.container}>
         <div className={classes.about}>
-          <Logo />
+          <Logo className={classes.logo} />
           <Paragraph className={classes.description}>
             design.digdir.no samler de visuelle identitetene til
             Digitaliseringsdirektoratet, med profiler, komponenter og

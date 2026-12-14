@@ -9,10 +9,14 @@
   flex-shrink: 0;
   display: block;
   width: calc(211.46 * var(--logo-unit));
-  height: calc(26.29 * var(--logo-unit));
+  /* The "g" hangs 1.59 units below the "D". The same space is added above, so
+     the "D" is in the middle of the box and centres along with it. */
+  --logo-overhang: calc(1.59 * var(--logo-unit));
+  height: calc(24.7 * var(--logo-unit) + var(--logo-overhang) * 2);
   background-color: currentColor;
   mask: url('/logo_design.digdir.no.svg') no-repeat;
-  mask-position: calc(-7.08 * var(--logo-unit)) calc(-7.05 * var(--logo-unit));
+  mask-position: calc(-7.08 * var(--logo-unit))
+    calc(var(--logo-overhang) - 7.05 * var(--logo-unit));
   mask-size: calc(225.775 * var(--logo-unit)) auto;
 }
 

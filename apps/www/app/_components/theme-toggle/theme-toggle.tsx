@@ -24,7 +24,16 @@ export function ThemeToggle() {
   const toggle = () => {
     const next: Scheme = scheme === 'dark' ? 'light' : 'dark';
     setScheme(next);
-    document.documentElement.setAttribute('data-color-scheme', next);
+    const root = document.documentElement;
+    // The whole page changes colour at once. Hover fades are switched off
+    // meanwhile, or links and buttons would lag behind the rest.
+    root.setAttribute('data-switching-scheme', '');
+    root.setAttribute('data-color-scheme', next);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        root.removeAttribute('data-switching-scheme'),
+      ),
+    );
     try {
       localStorage.setItem('color-scheme', next);
     } catch {
@@ -38,12 +47,14 @@ export function ThemeToggle() {
 
   return (
     <Tooltip content='Bytt fargemodus'>
-      <Button type='button' variant='tertiary' icon onClick={toggle}>
+      <Button type='button' variant='tertiary' onClick={toggle}>
         {isDark ? (
           <MoonIcon aria-hidden='true' />
         ) : (
           <SunIcon aria-hidden='true' />
         )}
+        {/* The current mode. The header hides the text on small screens. */}
+        <span>{isDark ? 'Mørk' : 'Lys'}</span>
       </Button>
     </Tooltip>
   );

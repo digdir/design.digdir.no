@@ -9,3 +9,12 @@
     line-height: inherit;
   }
 }
+
+/* A profile without pages has no sidebar. Its front page then sits in the same
+   centred column as the site's front page (see `home.module.css`). */
+.noSidebar {
+  width: 100%;
+  max-width: 67rem;
+  justify-self: center;
+  padding-block-start: 5rem;
+}

@@ -1,4 +1,5 @@
 import { Heading, Paragraph } from '@digdir/designsystemet-react';
+import cl from 'clsx/lite';
 import { isRouteErrorResponse, Outlet } from 'react-router';
 import { Sidebar, type SidebarGroups } from '~/_components/sidebar/sidebar';
 import { getProfile } from '~/_config/profiles';
@@ -58,16 +59,23 @@ export default function ProfileLayout({
   loaderData: { profile, groups },
 }: Route.ComponentProps) {
   const hasCategories = Object.keys(groups).some((category) => category !== '');
+  const hasPages = Object.keys(groups).length > 0;
 
   return (
     <div className='l-content-container' data-profile={profile.slug}>
-      <Sidebar
-        profile={profile}
-        groups={groups}
-        hideGroupTitle={!hasCategories}
-        collapsed={COLLAPSED_CATEGORIES}
-      />
-      <div className={classes.content} id='content'>
+      {/* A profile without pages has nothing to list in a sidebar. */}
+      {hasPages && (
+        <Sidebar
+          profile={profile}
+          groups={groups}
+          hideGroupTitle={!hasCategories}
+          collapsed={COLLAPSED_CATEGORIES}
+        />
+      )}
+      <div
+        className={cl(classes.content, !hasPages && classes.noSidebar)}
+        id='content'
+      >
         <Outlet />
       </div>
     </div>

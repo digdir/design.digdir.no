@@ -1,4 +1,15 @@
+/*
+ * The navigation lines up with the logo in the header above it: the chevrons
+ * and the line on the current page are centred under the "D", and the text
+ * starts where the logo's text starts.
+ */
 .sidebar {
+  /* Measured on the header's logo, from where it starts. */
+  --logo-mark-width: 22px;
+  --logo-text-start: 30px;
+  --current-line-width: 3px;
+  /* From the logo's start to the links' left edge, where the line is. */
+  --link-inset: calc((var(--logo-mark-width) - var(--current-line-width)) / 2);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -8,6 +19,7 @@
   overscroll-behavior: contain;
   border-right: 1px solid var(--ds-color-neutral-border-subtle);
   padding: var(--ds-size-4) var(--ds-size-6) 0;
+  padding-inline-start: calc(var(--header-padding-start) + var(--link-inset));
   scrollbar-color: var(--ds-color-neutral-border-subtle) transparent;
 
   @media screen and (max-width: 958px) {
@@ -56,6 +68,7 @@
     margin: 0;
     border-right: 1px solid var(--ds-color-neutral-border-subtle);
     padding: var(--ds-size-4);
+    padding-inline-start: calc(var(--header-padding-start) + var(--link-inset));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--ds-color-neutral-background-default);
@@ -93,11 +106,24 @@
 
 .sidebar .groupToggle {
   --dsc-button-size: 2.25rem;
-  --dsc-button-padding: 0 var(--ds-size-2) 0 0;
-  --dsc-button-gap: var(--ds-size-1);
+  --toggle-padding: var(--ds-size-2);
+  --dsc-button-padding: 0 var(--toggle-padding);
+  --dsc-button-gap: calc(var(--logo-text-start) - var(--logo-mark-width));
   --dsc-button-color: var(--ds-color-neutral-text-default);
   justify-content: flex-start;
-  width: 100%;
+  /* Designsystemet's small body text, one step below the links. */
+  font-size: var(--ds-body-sm-font-size);
+  letter-spacing: var(--ds-body-sm-letter-spacing);
+  /* The chevron starts where the logo starts, to the left of the links. The
+     button's padding and border go further out, so the hover background has
+     room around the chevron without moving it. */
+  --toggle-outdent: calc(
+    var(--link-inset) +
+    var(--toggle-padding) +
+    var(--dsc-button-border-width)
+  );
+  width: calc(100% + var(--toggle-outdent));
+  margin-inline-start: calc(var(--toggle-outdent) * -1);
   font-weight: var(--ds-font-weight-semibold);
 
   &:focus-visible {
@@ -106,6 +132,9 @@
 }
 
 .groupToggle .groupChevron {
+  /* As wide as the "D", so it is centred under it. */
+  width: var(--logo-mark-width);
+  height: var(--logo-mark-width);
   transition: rotate 150ms ease;
 
   [aria-expanded='false'] > & {
@@ -138,8 +167,9 @@
   text-decoration: none;
   display: block;
   position: relative;
-  padding: var(--ds-size-1) var(--ds-size-2) var(--ds-size-1) var(--ds-size-7);
-  border-radius: var(--ds-border-radius-sm);
+  padding: var(--ds-size-1) var(--ds-size-2) var(--ds-size-1)
+    calc(var(--logo-text-start) - var(--link-inset));
+  border-radius: var(--ds-border-radius-md);
   text-wrap: balance;
 
   &:hover {
@@ -161,10 +191,10 @@
       top: 0;
       bottom: 0;
       left: 0;
-      width: 3px;
+      width: var(--current-line-width);
       background-color: var(--ds-color-base-default);
-      border-top-left-radius: var(--ds-border-radius-sm);
-      border-bottom-left-radius: var(--ds-border-radius-sm);
+      border-top-left-radius: var(--ds-border-radius-md);
+      border-bottom-left-radius: var(--ds-border-radius-md);
     }
   }
 }

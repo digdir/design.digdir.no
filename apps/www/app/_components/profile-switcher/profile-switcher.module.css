@@ -10,6 +10,13 @@
   overflow: hidden;
   font-weight: 500;
   text-align: start;
+
+  /* Only the dot and the chevron show on small screens. The dot is set in as
+     far as the icons in the buttons beside it, and the chevron ends where the
+     page content ends. */
+  @media (max-width: 600px) {
+    padding-inline: var(--ds-size-3) var(--ds-size-1);
+  }
 }
 
 .name {

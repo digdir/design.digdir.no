@@ -1,16 +1,10 @@
 import { Heading, Paragraph } from '@digdir/designsystemet-react';
-import { personSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/svg';
-import { illustrationAttribute } from '@digdir/digdir-design/illustrations';
 import cl from 'clsx/lite';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { Link as RRLink } from 'react-router';
+import { ProfileIllustration } from '~/_components/profile-illustration/profile-illustration';
 import { profiles } from '~/_config/profiles';
 import { generateMetadata } from '~/_utils/metadata';
-// Profiles the package does not export yet – read from its build output.
-import { toPersonerVedDatamaskin } from '~package/illustrations/altinn/svg.js';
-import { personSomTroster } from '~package/illustrations/dodsfall-og-arv/svg.js';
-import { laptop } from '~package/illustrations/ki-norge/svg.js';
-import { dameHolderNettbrett } from '~package/illustrations/uutilsynet/images.js';
 import classes from './home.module.css';
 
 const description =
@@ -18,40 +12,6 @@ const description =
 
 export const meta = () =>
   generateMetadata({ title: 'Designprofilene til Digdir', description });
-
-/** An SVG string from the package, with colour choices as `data-*` attributes. */
-const inlineSvg = (
-  svg: string,
-  className: string,
-  attributes?: Record<`data-${string}`, string>,
-) => (
-  <span
-    className={className}
-    aria-hidden='true'
-    {...attributes}
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: SVG strings are generated from our own repo at build time
-    dangerouslySetInnerHTML={{ __html: svg }}
-  />
-);
-
-/**
- * Artwork for a profile's card, keyed by profile slug.
- */
-const cardIllustrations: Partial<
-  Record<string, (className: string) => ReactNode>
-> = {
-  digdir: (className) =>
-    inlineSvg(personSomGarMedSirkel, className, {
-      [illustrationAttribute]: 'person-som-gar-med-sirkel',
-      'data-sirkel': 'red',
-    }),
-  uutilsynet: (className) => (
-    <img src={dameHolderNettbrett} alt='' className={className} />
-  ),
-  'ki-norge': (className) => inlineSvg(laptop, className),
-  'dodsfall-og-arv': (className) => inlineSvg(personSomTroster, className),
-  altinn: (className) => inlineSvg(toPersonerVedDatamaskin, className),
-};
 
 export default function Home() {
   return (
@@ -83,7 +43,10 @@ export default function Home() {
                   </RRLink>
                 </Heading>
                 <Paragraph>{profile.description}</Paragraph>
-                {cardIllustrations[profile.slug]?.(classes.illustration)}
+                <ProfileIllustration
+                  slug={profile.slug}
+                  className={classes.illustration}
+                />
               </div>
             </li>
           );

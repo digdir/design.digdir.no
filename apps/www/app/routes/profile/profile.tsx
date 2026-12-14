@@ -1,7 +1,9 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
 import cl from 'clsx/lite';
+import type { CSSProperties } from 'react';
 import { Link as RRLink, useRouteLoaderData } from 'react-router';
-import { getProfile } from '~/_config/profiles';
+import { ProfileIllustration } from '~/_components/profile-illustration/profile-illustration';
+import { getProfile, type Profile } from '~/_config/profiles';
 import { getThemeColors } from '~/_config/themes';
 import { renderIcon } from '~/_utils/icon.server';
 import { generateMetadata } from '~/_utils/metadata';
@@ -57,9 +59,7 @@ export default function ProfileIndex({
         </Heading>
         <Paragraph data-size='lg'>{profile.description}</Paragraph>
       </div>
-      {!hasPages && (
-        <Paragraph>Ingen profilinformasjon tilgjengelig ennå.</Paragraph>
-      )}
+      {!hasPages && <EmptyProfile profile={profile} />}
       {hasFeatured ? (
         <FeaturedBoxes
           groups={groups}
@@ -98,6 +98,40 @@ export default function ProfileIndex({
     </>
   );
 }
+
+/**
+ * Shown for a profile that has no pages yet: a panel that looks like the
+ * profile's card on the front page.
+ */
+const EmptyProfile = ({ profile }: { profile: Profile }) => (
+  <div
+    className={classes.empty}
+    style={{ '--card-color': profile.card.color } as CSSProperties}
+    data-color-scheme='light'
+  >
+    <div className={classes.emptyText}>
+      <Heading level={2} data-size='xs'>
+        Denne profilen er under arbeid
+      </Heading>
+      <Paragraph>
+        Vi har ikke lagt ut retningslinjer for {profile.name} ennå. I
+        mellomtiden kan du se{' '}
+        <Link asChild data-color='neutral'>
+          <RRLink to='/digdir'>profilen til Digdir</RRLink>
+        </Link>{' '}
+        eller gå tilbake til{' '}
+        <Link asChild data-color='neutral'>
+          <RRLink to='/'>alle profilene</RRLink>
+        </Link>
+        .
+      </Paragraph>
+    </div>
+    <ProfileIllustration
+      slug={profile.slug}
+      className={classes.emptyIllustration}
+    />
+  </div>
+);
 
 /** The theme's own colours, one per box in turn. */
 const getBoxColors = (theme: string, mainColor: string) => {

@@ -8,12 +8,15 @@
   --font-sans:
     'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --header-height: 60px;
+  --header-height: 72px;
   --content-inline-padding: clamp(1rem, 0.27rem + 2.4vw, 1.75rem);
+  /* Where the logo starts in the header: with the page content on small
+     screens, and no further in than 24px. */
+  --header-padding-start: min(var(--content-inline-padding), 1.5rem);
   /* These grow with the screen, from 1500px to 1920px wide. */
   --page-spacing-top: clamp(2rem, -4.25rem + 6.667vi, 3.75rem);
   --page-spacing-bottom: clamp(3rem, 2rem + 2vw, 3.5rem);
-  --sidebar-left-width: clamp(240px, 25.714px + 14.286vi, 300px);
+  --sidebar-left-width: clamp(260px, 117.143px + 9.524vi, 300px);
   --sidebar-right-width: clamp(240px, 97.143px + 9.524vi, 280px);
   --sidebar-left-gap: clamp(48px, -102px + 10vi, 90px);
   --sidebar-right-gap: clamp(48px, -66.286px + 7.619vi, 80px);
@@ -22,6 +25,25 @@
   --max-content-width: 1300px;
   --long-content-width: 950px;
   --short-content-width: 700px;
+
+  /* How hover effects fade. See "Hover effects" below. */
+  --hover-duration: 150ms;
+  --hover-easing: ease-out;
+
+  /* No fade for those who have asked for less motion, or while the colour
+     scheme is switched (see the theme toggle). */
+  @media (prefers-reduced-motion: reduce) {
+    --hover-duration: 0s;
+  }
+
+  &[data-switching-scheme] {
+    --hover-duration: 0s;
+  }
+
+  /* Less of a small screen goes to the sticky header. */
+  @media (max-width: 600px) {
+    --header-height: 60px;
+  }
 
   /* Keep the page from shifting when the search dialog locks scrolling. */
   &:has(.search-dialog:open) {
@@ -61,6 +83,23 @@ body {
 
 * {
   quotes: '«' '»' '‹' '›';
+}
+
+/*
+ * Hover effects: links and buttons fade between their states instead of
+ * switching. The selector has no specificity, so a `transition` set anywhere
+ * else replaces this one. Use the two variables there, to keep the same pace:
+ *
+ *   transition: transform var(--hover-duration) var(--hover-easing);
+ *
+ * The focus outline is left out on purpose, so it shows at once.
+ */
+:where(a, button, summary, [role='button']) {
+  transition-property:
+    color, background-color, border-color, text-decoration-color,
+    text-decoration-thickness, opacity, fill, stroke;
+  transition-duration: var(--hover-duration);
+  transition-timing-function: var(--hover-easing);
 }
 
 /* Outer content layout used on all pages. */
