@@ -1,0 +1,60 @@
+/* The rest of the styling is shared with the illustration library. */
+
+/*
+ * As tall as its content, up to `max-height`. The `1fr` row is what lets the
+ * row shrink to that height, so the logos scroll instead of being clipped.
+ */
+.library {
+  margin-block: var(--ds-size-8);
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-background-default);
+  overflow: clip;
+  max-height: 70dvh;
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--ds-size-4);
+}
+
+/*
+ * `data-color-scheme` on the preview gives a white logo a dark background.
+ * The logos are shown at one scale, so the emblems are the same size, and
+ * only the longest ones shrink to fit.
+ */
+.tilePreview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  padding: var(--ds-size-5);
+  background: var(--ds-color-neutral-background-tinted);
+
+  & svg {
+    display: block;
+    width: calc(var(--logo-width, 200) * 0.06rem);
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.fill {
+  max-width: 20rem;
+}
+
+.previewImage svg {
+  width: calc(var(--logo-width, 200) * 0.12rem);
+  max-width: 100%;
+}

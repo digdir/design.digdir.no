@@ -1,6 +1,6 @@
 /**
- * The built package: the real illustrations, their CSS and the exports in
- * `package.json` must agree with each other. Run `pnpm build` first.
+ * The built package: the real illustrations, their CSS, the logos and the
+ * exports in `package.json` must agree with each other. Run `pnpm build` first.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,6 +13,11 @@ import {
   slotColorInFamily,
   type VectorIllustrationMeta,
 } from '../src/illustrations/index.ts';
+import {
+  type LogoProfileMeta,
+  logoFillVariable,
+  resolveLogoFill,
+} from '../src/logos/index.ts';
 import { findRule, readRules } from './css.ts';
 
 const distDir = path.join(packageRoot, 'dist');
@@ -163,6 +168,47 @@ for (const profile of profiles) {
     });
   });
 }
+
+describe('logos for digdir', async () => {
+  const logosDir = path.join(distDir, 'logos', 'digdir');
+  const meta: LogoProfileMeta = await import(path.join(logosDir, 'meta.js'));
+  const svgs: Record<string, string> = await import(
+    path.join(logosDir, 'svg.js')
+  );
+
+  it('has every logo as a string and as a file', () => {
+    assert.ok(meta.logos.length > 0);
+    assert.deepEqual(
+      Object.keys(svgs).sort(),
+      meta.logos.map((logo) => logo.exportName).sort(),
+    );
+    for (const logo of meta.logos) {
+      assert.ok(
+        fs.existsSync(path.join(logosDir, 'svg', `${logo.name}.svg`)),
+        `${logo.name}.svg is not built`,
+      );
+    }
+  });
+
+  it('can fill every logo with one colour', () => {
+    for (const logo of meta.logos) {
+      const svg = svgs[logo.exportName];
+      assert.ok(svg.includes(`var(${logoFillVariable},`), logo.name);
+      assert.doesNotMatch(resolveLogoFill(svg), /var\(/, logo.name);
+      assert.deepEqual(
+        [...new Set(resolveLogoFill(svg, '#fff').match(/fill="[^"]*"/g))],
+        ['fill="#fff"'],
+        logo.name,
+      );
+      // The files work outside browsers too, so they have plain colours.
+      assert.doesNotMatch(
+        read('dist', 'logos', 'digdir', 'svg', `${logo.name}.svg`),
+        /var\(/,
+        logo.name,
+      );
+    }
+  });
+});
 
 describe('package', () => {
   it('has the exports that scripts/exports.ts builds', () => {

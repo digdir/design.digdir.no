@@ -111,7 +111,7 @@ type Meta = {
 type VectorIllustration = VectorIllustrationMeta & { svg: string };
 type RasterIllustration = RasterIllustrationMeta & { source: string };
 
-const SLUG_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+export const SLUG_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const ILLUSTRATION_FILE = /\.(svg|png|webp|jpe?g)$/i;
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const ANY_HEX_COLOR = /#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/gi;
@@ -123,7 +123,7 @@ const COLOR_ATTRIBUTES = [
   'lighting-color',
 ];
 /** Keep full, lower-case-insensitive hex values so palette lookups are exact. */
-const CONVERT_COLORS = {
+export const CONVERT_COLORS = {
   currentColor: false,
   names2hex: true,
   rgb2hex: true,
@@ -148,13 +148,13 @@ const toPascalCase = (slug: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 
-const toCamelCase = (slug: string) => {
+export const toCamelCase = (slug: string) => {
   const pascal = toPascalCase(slug);
   return pascal.charAt(0).toLowerCase() + pascal.slice(1);
 };
 
 /** "Former og figurer" → "former-og-figurer" (æøå folded to ASCII). */
-const slugify = (text: string) =>
+export const slugify = (text: string) =>
   text
     .toLowerCase()
     .replace(/æ/g, 'ae')
@@ -165,10 +165,10 @@ const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-const readJson = <T>(file: string): T =>
+export const readJson = <T>(file: string): T =>
   JSON.parse(fs.readFileSync(file, 'utf8')) as T;
 
-const listDirectories = (dir: string) =>
+export const listDirectories = (dir: string) =>
   fs
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -176,7 +176,7 @@ const listDirectories = (dir: string) =>
     .sort();
 
 /** Expand `#abc` to `#aabbcc` and lower-case, so palette lookups are stable. */
-const normalizeHex = (hex: string) => {
+export const normalizeHex = (hex: string) => {
   const value = hex.toLowerCase();
   if (value.length === 4) {
     return `#${value[1]}${value[1]}${value[2]}${value[2]}${value[3]}${value[3]}`;

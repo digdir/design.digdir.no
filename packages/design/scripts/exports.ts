@@ -53,12 +53,16 @@ const profileExports = (profile: string) => ({
   ),
   [`./${profile}/illustrations/css`]: `./dist/illustrations/${profile}.css`,
   [`./${profile}/illustrations/*.svg`]: `./dist/illustrations/${profile}/svg/*.svg`,
+  [`./${profile}/logos/svg`]: code(`logos/${profile}/svg`),
+  [`./${profile}/logos/meta`]: code(`logos/${profile}/meta`),
+  [`./${profile}/logos/*.svg`]: `./dist/logos/${profile}/svg/*.svg`,
 });
 
 /** Not tied to one profile: shared types and helpers, and every palette. */
 const sharedExports = {
   './illustrations': code('illustrations/index'),
   './illustrations.css': './dist/illustrations/index.css',
+  './logos': code('logos/index'),
 };
 
 export const buildExports = (): Record<string, unknown> => {

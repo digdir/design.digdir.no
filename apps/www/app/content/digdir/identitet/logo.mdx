@@ -96,3 +96,30 @@ KI skal ikke benyttes for å utarbeide nye logoer.
 ## Trenger du hjelp?
 
 Er du usikker på hvilken logo du skal bruke, eller trenger du hjelper med å utarbeide en ny logo? Ta kontakt med KOM.
+
+## Alle logoer
+
+Her finner du logoene i logosystemet til Digdir.
+Velg hvit eller blåsvart når logoen skal være i én farge, for eksempel hvit på mørk bakgrunn.
+
+Klikk på en logo for å kopiere eller laste den ned.
+
+<LogoLibrary />
+
+### Bruk i kode
+
+Logoene ligger i pakken `@digdir/digdir-design`, som SVG-tekst og som SVG-filer.
+
+```js
+import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
+
+element.innerHTML = digdir;
+```
+
+Sett `--dd-logo-fill` på SVG-en eller elementet rundt for å gi hele logoen én farge:
+
+```html
+<span style="--dd-logo-fill: #ffffff"></span>
+```
+
+Hver logo finnes også som fil, for eksempel `@digdir/digdir-design/digdir/logos/digdir.svg`.

@@ -46,6 +46,7 @@ import ExpandableImage from '../expandable-image/expandable-image';
 import { IllustrationLibrary } from '../illustration-library/illustration-library';
 import { ImageGenerator } from '../image-generator/image-generator';
 import { Kitchensink } from '../kitchensink/kitchensink';
+import { LogoLibrary } from '../logo-library/logo-library';
 import SvgEmbed from '../svg-embed/svg-embed';
 import { ThemeColors } from '../theme-colors/theme-colors';
 import classes from './mdx-components.module.css';
@@ -92,6 +93,7 @@ const defaultComponents = {
   IllustrationLibrary,
   ImageGenerator,
   Kitchensink,
+  LogoLibrary,
   Tabs,
   TabsList,
   TabsTab,

@@ -38,6 +38,9 @@ There are no React components.
 | `illustrations/meta`   | Titles, tags, colours and attributes              |
 | `illustrations/images` | URLs of raster illustrations                      |
 | `illustrations/css`    | Dark mode and colour choices                      |
+| `logos/svg`            | Logos as SVG strings                              |
+| `logos/*.svg`          | Logos as SVG files                                |
+| `logos/meta`           | Names, titles and fill colours                    |
 
 ### Illustrations
 
@@ -58,6 +61,23 @@ attributes on the SVG or an element around it:
 ```
 
 `illustrations/meta` lists the attributes and colours of each illustration.
+
+### Logos
+
+```ts
+import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
+
+element.innerHTML = digdir;
+```
+
+Set `--dd-logo-fill` on the SVG or an element around it to fill the whole logo
+with one colour, for example white on a dark background:
+
+```html
+<span style="--dd-logo-fill: #ffffff"></span>
+```
+
+`logos/meta` lists the logos and the fill colours they may have.
 
 Only `digdir` has every scope for now. `altinn`, `dodsfall-og-arv`, `ki-norge`,
 `norge-no` and `uutilsynet` export `theme`.
@@ -91,6 +111,8 @@ The tests are in `tests/`. They check the built package, so build first.
 - **Illustrations** live in `illustrations/<profile>/<name>/`, with one image
   and a `meta.json`. Layer names for colours are described in
   [the guide for designers](https://design.digdir.no/digdir/illustrasjoner/for-designeren).
+- **Logos** live in `logos/<profile>/`, one SVG each. The file name is the
+  logo's name. `fills.json` lists the colours a whole logo may be filled with.
 - **Themes** are built with `pnpm tokens` in the repository root. A profile
   with more than one lists them in `profiles/<profile>/themes.json`.
 - **Exports** in `package.json` are written by `pnpm run exports`. To publish

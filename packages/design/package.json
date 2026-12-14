@@ -45,6 +45,15 @@
     },
     "./digdir/illustrations/css": "./dist/illustrations/digdir.css",
     "./digdir/illustrations/*.svg": "./dist/illustrations/digdir/svg/*.svg",
+    "./digdir/logos/svg": {
+      "types": "./dist/logos/digdir/svg.d.ts",
+      "default": "./dist/logos/digdir/svg.js"
+    },
+    "./digdir/logos/meta": {
+      "types": "./dist/logos/digdir/meta.d.ts",
+      "default": "./dist/logos/digdir/meta.js"
+    },
+    "./digdir/logos/*.svg": "./dist/logos/digdir/svg/*.svg",
     "./altinn/theme": "./dist/altinn/theme/index.css",
     "./altinn/theme/*.css": "./dist/altinn/theme/*.css",
     "./dodsfall-og-arv/theme": "./dist/dodsfall-og-arv/theme/index.css",
@@ -59,13 +68,17 @@
       "types": "./dist/illustrations/index.d.ts",
       "default": "./dist/illustrations/index.js"
     },
-    "./illustrations.css": "./dist/illustrations/index.css"
+    "./illustrations.css": "./dist/illustrations/index.css",
+    "./logos": {
+      "types": "./dist/logos/index.d.ts",
+      "default": "./dist/logos/index.js"
+    }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm clean && node scripts/build-illustrations.ts && node scripts/build-profiles.ts && tsc -p tsconfig.build.json && tsc -p tsconfig.profiles.json",
+    "build": "pnpm clean && node scripts/build-illustrations.ts && node scripts/build-logos.ts && node scripts/build-profiles.ts && tsc -p tsconfig.build.json && tsc -p tsconfig.profiles.json",
     "clean": "rm -rf dist generated",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.profiles.json --noEmit",
     "test": "node --test \"tests/**/*.test.ts\"",

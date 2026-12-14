@@ -108,7 +108,7 @@ const DialogHeader = ({ item }: { item: IllustrationMeta }) => (
 );
 
 /** "Kopiert" feedback that resets itself after two seconds. */
-const useCopiedFlag = <T,>() => {
+export const useCopiedFlag = <T,>() => {
   const [copied, setCopied] = useState<T | null>(null);
   useEffect(() => {
     if (copied === null) return;
@@ -438,7 +438,7 @@ const VectorDialogContent = ({
   );
 };
 
-type CopyFormat = 'svg' | 'image';
+export type CopyFormat = 'svg' | 'image';
 
 const copyFormats: { format: CopyFormat; label: string }[] = [
   { format: 'svg', label: 'SVG-kode' },
@@ -446,7 +446,7 @@ const copyFormats: { format: CopyFormat; label: string }[] = [
 ];
 
 /** "Kopier" menu: SVG markup (Illustrator, code) or a PNG image (Office apps). */
-const CopyMenu = ({
+export const CopyMenu = ({
   onSelect,
   copied,
 }: {
@@ -475,7 +475,7 @@ const CopyMenu = ({
 );
 
 /** "Last ned" menu: SVG, PNG or WebP file. */
-const DownloadMenu = ({
+export const DownloadMenu = ({
   onSelect,
 }: {
   onSelect: (format: DownloadFormat) => void;

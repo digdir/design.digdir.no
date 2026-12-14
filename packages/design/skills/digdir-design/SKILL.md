@@ -26,6 +26,7 @@ in `package.json`: it lists every import path and the file behind it.
 | Web components                           | The `types` file behind `<profile>/web`, and what it re-exports  |
 | Classes of the profile's own components  | The files behind `<profile>/css/*.css`                           |
 | Illustrations, their tags and attributes | The file behind `<profile>/illustrations/meta`                   |
+| Logos and their fill colours             | The file behind `<profile>/logos/meta`                           |
 | Designsystemet's components and patterns | https://designsystemet.no/llms.txt                               |
 | Examples and guidance for the profiles   | https://design.digdir.no                                         |
 
@@ -121,3 +122,20 @@ element.innerHTML = someIllustration;
   `data-dd-ill="<name>"`.
 - Illustrations are decorative by default. Add `aria-hidden="true"`, or
   `role="img"` and `aria-label` when the illustration carries information.
+
+## Logos
+
+```ts
+import { someLogo } from '@digdir/digdir-design/<profile>/logos/svg';
+
+element.innerHTML = someLogo;
+```
+
+```html
+<span style="--dd-logo-fill: #ffffff" role="img" aria-label="Some logo"></span>
+```
+
+- Pick a logo that exists. `logos/meta` lists them.
+- Do not redraw, recolour or stretch a logo. The only change allowed is
+  `--dd-logo-fill`, set to one of the `fills` in `logos/meta`.
+- Use the white fill on dark backgrounds.
