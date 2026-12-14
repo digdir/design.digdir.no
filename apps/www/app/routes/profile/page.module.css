@@ -5,7 +5,7 @@
   grid-template-areas:
     'header aside'
     'content aside';
-  column-gap: var(--ds-size-12);
+  column-gap: var(--sidebar-right-gap);
   align-items: start;
 }
 

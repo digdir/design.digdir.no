@@ -34,6 +34,6 @@
 
 .tableWrapper {
   overflow-x: auto;
-  max-width: 100%;
+  max-width: var(--long-content-width);
   margin-block: var(--ds-size-4);
 }

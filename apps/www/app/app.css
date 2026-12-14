@@ -10,10 +10,13 @@
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --header-height: 60px;
   --content-inline-padding: clamp(1rem, 0.27rem + 2.4vw, 1.75rem);
-  --page-spacing-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  /* These grow with the screen, from 1500px to 1920px wide. */
+  --page-spacing-top: clamp(2rem, -4.25rem + 6.667vi, 3.75rem);
   --page-spacing-bottom: clamp(3rem, 2rem + 2vw, 3.5rem);
-  --sidebar-left-width: 16rem;
-  --sidebar-right-width: 15.5rem;
+  --sidebar-left-width: clamp(240px, 25.714px + 14.286vi, 300px);
+  --sidebar-right-width: clamp(240px, 97.143px + 9.524vi, 280px);
+  --sidebar-left-gap: clamp(48px, -102px + 10vi, 90px);
+  --sidebar-right-gap: clamp(48px, -66.286px + 7.619vi, 80px);
   /* Widest the header and the sidebar layout get. */
   --layout-max-width: 1920px;
   --max-content-width: 1300px;
@@ -77,7 +80,7 @@ body {
     /* The sidebar sits against the edge of the page, with its own padding. */
     padding-inline-start: 0;
     grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 5vw, 5rem);
+    column-gap: var(--sidebar-left-gap);
 
     @media screen and (max-width: 958px) {
       display: block;
@@ -100,12 +103,7 @@ body {
     margin-bottom: 0;
   }
 
-  /* Constrain prose to a comfortable measure; let media/blocks run wider. */
   & > * {
-    max-width: var(--short-content-width);
-  }
-
-  & > :where(div, figure, table, img, video, pre, iframe) {
     max-width: var(--short-content-width);
   }
 

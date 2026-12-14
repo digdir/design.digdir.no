@@ -1,5 +1,6 @@
 .content {
   min-width: 0;
+  max-width: var(--max-content-width);
   padding-block: var(--page-spacing-top, 2rem) var(--page-spacing-bottom, 3rem);
 
   & summary :is(.ds-heading, h2, h3, h4, h5, h6) {

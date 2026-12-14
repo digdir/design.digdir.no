@@ -1,6 +1,5 @@
 .codeBlock {
   --code-block-radius: var(--ds-border-radius-lg);
-  max-width: 100%;
   margin-block: var(--ds-size-4);
   border: 1px solid var(--ds-color-neutral-border-subtle);
   border-radius: var(--code-block-radius);
