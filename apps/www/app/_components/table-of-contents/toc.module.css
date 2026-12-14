@@ -17,7 +17,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--ds-size-3);
-    padding: var(--ds-size-4);
+    padding: var(--ds-size-5);
     border-radius: var(--ds-border-radius-lg);
     color: var(--ds-color-neutral-text-default);
     background-color: var(--ds-color-background-tinted);
