@@ -47,6 +47,7 @@ export default function ProfileIndex({
 
   const { profile, groups } = data;
   const hasFeatured = Object.keys(featured).length > 0;
+  const hasPages = Object.keys(groups).length > 0;
 
   return (
     <>
@@ -56,6 +57,9 @@ export default function ProfileIndex({
         </Heading>
         <Paragraph data-size='lg'>{profile.description}</Paragraph>
       </div>
+      {!hasPages && (
+        <Paragraph>Ingen profilinformasjon tilgjengelig ennå.</Paragraph>
+      )}
       {hasFeatured ? (
         <FeaturedBoxes
           groups={groups}

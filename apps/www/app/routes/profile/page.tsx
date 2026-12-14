@@ -59,7 +59,7 @@ export default function Page({
         <Paragraph className={classes.category} data-color={profile.mainColor}>
           {frontmatter.category}
         </Paragraph>
-        <Heading level={1} data-size='md'>
+        <Heading level={1} data-size='lg'>
           {frontmatter.title}
         </Heading>
         {frontmatter.description && (

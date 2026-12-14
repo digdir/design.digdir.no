@@ -1,4 +1,4 @@
-import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
+import { Heading, Paragraph } from '@digdir/designsystemet-react';
 import { personSomGarMedSirkel } from '@digdir/digdir-design/digdir/illustrations/svg';
 import { illustrationAttribute } from '@digdir/digdir-design/illustrations';
 import cl from 'clsx/lite';
@@ -58,7 +58,7 @@ export default function Home() {
     <div className={classes.page}>
       <div className={classes.intro}>
         <Heading level={1} data-size='lg'>
-          Designprofilene <span className={classes.titleRest}>til Digdir</span>
+          Profilene <span className={classes.titleRest}>til Digdir</span>
         </Heading>
         <Paragraph data-size='lg'>{description}</Paragraph>
       </div>
@@ -91,11 +91,7 @@ export default function Home() {
       </ul>
 
       <Paragraph className={classes.help}>
-        <Link asChild>
-          <RRLink to='#' data-tooltip='Denne lenka funker ikke enda'>
-            Usikker på hvilken du skal velge?
-          </RRLink>
-        </Link>
+        Usikker på hvilken profil du skal velge? Vi også ¯\_(ツ)_/¯
       </Paragraph>
     </div>
   );

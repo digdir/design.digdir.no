@@ -44,6 +44,7 @@
   font-weight: var(--ds-font-weight-medium);
   text-decoration: none;
   color: var(--ds-color-text-default);
+  margin-block-start: 3px; /* Visually align to logo */
 
   &:hover {
     text-decoration: underline;

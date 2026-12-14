@@ -81,9 +81,9 @@ export const TableOfContents = ({
       )}
       <div className={classes.feedback} data-color={profile?.mainColor}>
         <Paragraph>
-          Har du innspill?
+          Har du spørsmål eller tilbakemeldinger?
           <br />
-          Gi oss tilbakemelding på Github.
+          Ta kontakt via Microsoft Forms.
         </Paragraph>
         <Button asChild variant='secondary' data-color='neutral'>
           <Link
@@ -91,7 +91,7 @@ export const TableOfContents = ({
             target='_blank'
           >
             <PencilLineIcon aria-hidden='true' />
-            Send innspill
+            Ta kontakt
           </Link>
         </Button>
       </div>

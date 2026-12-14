@@ -38,17 +38,10 @@ export const Footer = () => (
           <Paragraph className={classes.description}>
             design.digdir.no samler de visuelle identitetene til
             Digitaliseringsdirektoratet, med profiler, komponenter og
-            veiledning.
+            veiledning. Levert av Digitaliseringsdirektoratet.
           </Paragraph>
         </div>
         <LinkColumn title='Kom i kontakt med oss' links={contactLinks} />
-      </div>
-    </div>
-    <div className={classes.bottom}>
-      <div className={classes.container}>
-        <Paragraph>
-          © {new Date().getFullYear()} Digitaliseringsdirektoratet
-        </Paragraph>
       </div>
     </div>
   </footer>

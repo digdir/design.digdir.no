@@ -58,7 +58,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Apply the saved colour scheme before paint to avoid a flash. */}
       </head>
       <body lang='no' data-size='sm' data-syntax-theme='github'>
-        <div className='dev-warning'>Denne nettsiden er under utvikling.</div>
         {children}
         <ScrollRestoration />
         <Scripts />

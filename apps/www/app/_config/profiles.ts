@@ -46,7 +46,7 @@ export const profiles: Profile[] = [
     slug: 'digdir',
     name: 'Digdir',
     description:
-      'Hovedprofilen for Digdir, brukt på alt direktoratet selv står bak.',
+      'Brukes når Digdir er avsender, og det ikke er naturlig å bruke en av de andre profilene.',
     color: '#E2444E',
     card: { color: '#FFDDDD' },
     mainColor: 'brand1',
@@ -56,7 +56,7 @@ export const profiles: Profile[] = [
     slug: 'uutilsynet',
     name: 'uutilsynet',
     description:
-      'Tilsynet som passer på at digitale løsninger kan brukes av alle.',
+      'Brukes i tjenester og kommunikasjon der Tilsynet for universell utforming av ikt er avsender.',
     color: '#C33DA7',
     card: { color: '#FFE3F7' },
     mainColor: 'brand1',
@@ -65,8 +65,7 @@ export const profiles: Profile[] = [
   {
     slug: 'norge-no',
     name: 'Norge.no',
-    description:
-      'Veiviseren til digitale tjenester fra stat og kommune i Norge.',
+    description: 'Brukes i tjenester og kommunikasjon som tilhører Norge.no.',
     color: '#00914C',
     card: { color: '#D1F0D3' },
     mainColor: 'brand1',
@@ -76,7 +75,7 @@ export const profiles: Profile[] = [
     slug: 'dodsfall-og-arv',
     name: 'Dødsfall og arv',
     description:
-      'Tjenester som gjør det praktiske enklere for etterlatte etter et dødsfall.',
+      'Brukes i tjenester og kommunikasjon knyttet til livshendelsen Dødsfall og arv.',
     color: '#C88B50',
     card: { color: '#FEE7D2' },
     mainColor: 'brand1',
@@ -85,8 +84,7 @@ export const profiles: Profile[] = [
   {
     slug: 'altinn',
     name: 'Altinn',
-    description:
-      'Plattformen der innbyggere og virksomheter løser oppgaver med det offentlige digitalt.',
+    description: 'Brukes i tjenester og kommunikasjon der Altinn er avsender.',
     color: '#2B7FDA',
     card: { color: '#E2E8FF' },
     mainColor: 'brand1',
@@ -96,7 +94,7 @@ export const profiles: Profile[] = [
     slug: 'ki-norge',
     name: 'KI Norge',
     description:
-      'Nasjonal satsing som hjelper virksomheter å ta i bruk kunstig intelligens trygt og ansvarlig.',
+      'Brukes i tjenester og kommunikasjon der KI Norge er avsender.',
     color: '#C55D6B',
     card: { color: '#FFDFE6' },
     mainColor: 'brand1',
