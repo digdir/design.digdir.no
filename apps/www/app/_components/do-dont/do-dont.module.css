@@ -1,0 +1,72 @@
+.dodont {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: var(--ds-size-6) 0;
+  border: 1px solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-background-default);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-3) var(--ds-size-4);
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
+  background: var(--ds-color-surface-tinted);
+  color: var(--ds-color-text-default);
+
+  & p {
+    margin: 0;
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  & svg {
+    flex-shrink: 0;
+    font-size: var(--ds-size-8);
+    color: var(--ds-color-base-default);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Grows so the cards in a row end at the same height. */
+.footer {
+  flex: 1;
+  padding: var(--ds-size-4);
+  border-top: 1px solid var(--ds-color-neutral-border-subtle);
+  color: var(--ds-color-neutral-text-subtle);
+
+  & > * {
+    margin-block: 0;
+  }
+
+  & > * + * {
+    margin-top: var(--ds-size-2);
+  }
+
+  & > p {
+    text-wrap: pretty;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ds-size-5);
+  margin-block: var(--ds-size-6);
+
+  &[data-direction='column'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  & > .dodont {
+    margin: 0;
+  }
+}

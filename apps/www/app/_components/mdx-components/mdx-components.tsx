@@ -40,6 +40,7 @@ import {
   ColorPreview,
   ComponentPreview,
 } from '../component-preview/component-preview';
+import { DoDont, DoDontRow } from '../do-dont/do-dont';
 import { DownloadLink } from '../download-link/download-link';
 import { EmailSignatureGenerator } from '../email-signature-generator/email-signatur-generator';
 import ExpandableImage from '../expandable-image/expandable-image';
@@ -88,6 +89,8 @@ const defaultComponents = {
   DetailsContent,
   DetailsSummary,
   Divider,
+  DoDont,
+  DoDontRow,
   DownloadLink,
   EmailSignatureGenerator,
   IllustrationLibrary,
