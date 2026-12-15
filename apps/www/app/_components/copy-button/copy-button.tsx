@@ -13,7 +13,8 @@ interface CopyButtonProps extends Omit<ButtonProps, 'onClick' | 'children'> {
 
 /**
  * Button that copies `text` to the clipboard, swaps to a checkmark for a
- * moment and announces the result to screen readers.
+ * moment and announces the result to screen readers. With `icon`, the label
+ * is only read by screen readers.
  */
 export const CopyButton = ({
   text,
@@ -38,11 +39,13 @@ export const CopyButton = ({
     }
   };
 
+  const label = copied ? copiedLabel : children;
+
   return (
     <>
       <Button {...props} onClick={copy}>
         {copied ? <CheckmarkIcon aria-hidden /> : <FilesIcon aria-hidden />}
-        {copied ? copiedLabel : children}
+        {props.icon ? <span className='ds-sr-only'>{label}</span> : label}
       </Button>
       <span className='ds-sr-only' aria-live='polite' aria-atomic='true'>
         {copied ? 'Kopiert til utklippstavlen' : ''}
