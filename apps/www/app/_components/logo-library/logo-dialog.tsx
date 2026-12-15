@@ -10,7 +10,7 @@ import {
 import {
   type LogoLibrary,
   type LogoMeta,
-  logoFillVariable,
+  logoFillAttribute,
   resolveLogoFill,
 } from '@digdir/digdir-design/logos';
 import cl from 'clsx/lite';
@@ -28,7 +28,7 @@ import {
   useCopiedFlag,
 } from '../illustration-library/illustration-dialog';
 import shared from '../illustration-library/illustration-library.module.css';
-import { logoStyle, previewScheme } from './logo-fill';
+import { logoProps, previewScheme } from './logo-fill';
 import classes from './logo-library.module.css';
 
 interface LogoDialogProps {
@@ -87,11 +87,15 @@ const LogoDialogContent = ({
   const exported = resolveLogoFill(svg, fill?.value);
 
   const importSnippet = [
+    // The CSS is only needed for the fill attribute.
+    ...(fill
+      ? [`import '@digdir/digdir-design/${library.profile}/logos/css';`]
+      : []),
     `import { ${item.exportName} } from '@digdir/digdir-design/${library.profile}/logos/svg';`,
     '',
     `element.innerHTML = ${item.exportName};`,
   ].join('\n');
-  const fillSnippet = `<span style="${logoFillVariable}: ${fill?.value}"></span>`;
+  const fillSnippet = `<span ${logoFillAttribute}="${fill?.name}"></span>`;
 
   const copy = async (format: CopyFormat) => {
     setExportError(null);
@@ -166,7 +170,7 @@ const LogoDialogContent = ({
         >
           <div
             className={cl(shared.previewImage, classes.previewImage)}
-            style={logoStyle(item, fill)}
+            {...logoProps(item, fill)}
             role='img'
             aria-label={
               fill ? `${item.title}, ${fill.label.toLowerCase()}` : item.title
@@ -196,8 +200,7 @@ const LogoDialogContent = ({
         {fill && (
           <>
             <Paragraph className={shared.codeNote}>
-              Fargen velger du med en CSS-variabel på SVG-en eller elementet
-              rundt:
+              Fargen velger du med et attributt på SVG-en eller elementet rundt:
             </Paragraph>
             <CodeBlock language='html' className={shared.code}>
               {fillSnippet}

@@ -41,6 +41,7 @@ There are no React components.
 | `logos/svg`            | Logos as SVG strings                              |
 | `logos/*.svg`          | Logos as SVG files                                |
 | `logos/meta`           | Names, titles and fill colours                    |
+| `logos/css`            | The fill colours                                  |
 
 ### Illustrations
 
@@ -65,19 +66,22 @@ attributes on the SVG or an element around it:
 ### Logos
 
 ```ts
+import '@digdir/digdir-design/digdir/logos/css';
 import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
 
 element.innerHTML = digdir;
 ```
 
-Set `--dd-logo-fill` on the SVG or an element around it to fill the whole logo
-with one colour, for example white on a dark background:
+A logo has its own colours. Set `data-dd-logo-fill` on the SVG or an element
+around it to fill the whole logo with one colour, for example white on a dark
+background:
 
 ```html
-<span style="--dd-logo-fill: #ffffff"></span>
+<span data-dd-logo-fill="white"></span>
 ```
 
-`logos/meta` lists the logos and the fill colours they may have.
+`logos/meta` lists the logos and the fills they may have. A logo cannot have
+other colours.
 
 Only `digdir` has every scope for now. `altinn`, `dodsfall-og-arv`, `ki-norge`,
 `norge-no` and `uutilsynet` export `theme`.
@@ -112,7 +116,8 @@ The tests are in `tests/`. They check the built package, so build first.
   and a `meta.json`. Layer names for colours are described in
   [the guide for designers](https://design.digdir.no/digdir/illustrasjoner/for-designeren).
 - **Logos** live in `logos/<profile>/`, one SVG each. The file name is the
-  logo's name. `fills.json` lists the colours a whole logo may be filled with.
+  logo's name. `fills.json` lists the colours a whole logo may be filled with,
+  and `fills.css` has a rule for each.
 - **Themes** are built with `pnpm tokens` in the repository root. A profile
   with more than one lists them in `profiles/<profile>/themes.json`.
 - **Exports** in `package.json` are written by `pnpm run exports`. To publish

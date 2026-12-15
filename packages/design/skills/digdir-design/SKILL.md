@@ -126,16 +126,18 @@ element.innerHTML = someIllustration;
 ## Logos
 
 ```ts
+import '@digdir/digdir-design/<profile>/logos/css';
 import { someLogo } from '@digdir/digdir-design/<profile>/logos/svg';
 
 element.innerHTML = someLogo;
 ```
 
 ```html
-<span style="--dd-logo-fill: #ffffff" role="img" aria-label="Some logo"></span>
+<span data-dd-logo-fill="white" role="img" aria-label="Some logo"></span>
 ```
 
 - Pick a logo that exists. `logos/meta` lists them.
 - Do not redraw, recolour or stretch a logo. The only change allowed is
-  `--dd-logo-fill`, set to one of the `fills` in `logos/meta`.
+  `data-dd-logo-fill`, set to the name of one of the `fills` in `logos/meta`.
+  The `logos/css` import makes it work.
 - Use the white fill on dark backgrounds.

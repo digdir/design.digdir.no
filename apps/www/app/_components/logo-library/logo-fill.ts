@@ -1,21 +1,19 @@
 import {
   type LogoFill,
   type LogoMeta,
-  logoFillVariable,
+  logoFillAttribute,
 } from '@digdir/digdir-design/logos';
 import type { CSSProperties } from 'react';
 import { viewBoxSize } from '~/_utils/svg-export';
 
 /**
- * Inline style for the element around a logo: its width in viewBox units, so
- * the CSS can show every logo at the same scale, and the fill when one is
- * chosen.
+ * Props for the element around a logo: its width in viewBox units, so the CSS
+ * can show every logo at the same scale, and the fill when one is chosen.
  */
-export const logoStyle = (logo: LogoMeta, fill: LogoFill | null) =>
-  ({
-    '--logo-width': viewBoxSize(logo.viewBox)?.width,
-    ...(fill && { [logoFillVariable]: fill.value }),
-  }) as CSSProperties;
+export const logoProps = (logo: LogoMeta, fill: LogoFill | null) => ({
+  style: { '--logo-width': viewBoxSize(logo.viewBox)?.width } as CSSProperties,
+  [logoFillAttribute]: fill?.name,
+});
 
 /**
  * The colour scheme to show a logo on. Logos are drawn for light backgrounds,

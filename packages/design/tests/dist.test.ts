@@ -15,7 +15,7 @@ import {
 } from '../src/illustrations/index.ts';
 import {
   type LogoProfileMeta,
-  logoFillVariable,
+  logoFillAttribute,
   resolveLogoFill,
 } from '../src/logos/index.ts';
 import { findRule, readRules } from './css.ts';
@@ -190,10 +190,28 @@ describe('logos for digdir', async () => {
     }
   });
 
+  const rules = readRules(read('dist', 'logos', 'digdir.css'));
+  const fillRule = (name: string) =>
+    findRule(rules, `[${logoFillAttribute}=${name}]`) ?? {};
+
+  it('has one CSS rule for every fill, and no others', () => {
+    assert.ok(meta.fills.length > 0);
+    assert.equal(rules.length, meta.fills.length);
+    for (const fill of meta.fills) {
+      assert.deepEqual(Object.values(fillRule(fill.name)), [fill.value]);
+    }
+  });
+
   it('can fill every logo with one colour', () => {
+    const [variable] = Object.keys(fillRule(meta.fills[0].name));
     for (const logo of meta.logos) {
       const svg = svgs[logo.exportName];
-      assert.ok(svg.includes(`var(${logoFillVariable},`), logo.name);
+      // Every colour follows the variable that the attribute sets.
+      assert.deepEqual(
+        [...new Set(svg.match(/(?:fill|stroke)="(?!none)[^",]*/g))],
+        [`fill="var(${variable}`],
+        logo.name,
+      );
       assert.doesNotMatch(resolveLogoFill(svg), /var\(/, logo.name);
       assert.deepEqual(
         [...new Set(resolveLogoFill(svg, '#fff').match(/fill="[^"]*"/g))],

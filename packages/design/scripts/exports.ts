@@ -55,6 +55,7 @@ const profileExports = (profile: string) => ({
   [`./${profile}/illustrations/*.svg`]: `./dist/illustrations/${profile}/svg/*.svg`,
   [`./${profile}/logos/svg`]: code(`logos/${profile}/svg`),
   [`./${profile}/logos/meta`]: code(`logos/${profile}/meta`),
+  [`./${profile}/logos/css`]: `./dist/logos/${profile}.css`,
   [`./${profile}/logos/*.svg`]: `./dist/logos/${profile}/svg/*.svg`,
 });
 

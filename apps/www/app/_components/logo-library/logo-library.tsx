@@ -19,7 +19,7 @@ import {
 } from '~/_config/logos';
 import shared from '../illustration-library/illustration-library.module.css';
 import { LogoDialog } from './logo-dialog';
-import { logoStyle, previewScheme } from './logo-fill';
+import { logoProps, previewScheme } from './logo-fill';
 import classes from './logo-library.module.css';
 
 interface LogoLibraryProps {
@@ -151,7 +151,7 @@ const Gallery = ({ profile }: { profile: LogoProfile }) => {
                   <span
                     className={classes.tilePreview}
                     data-color-scheme={previewScheme(fill)}
-                    style={logoStyle(logo, fill)}
+                    {...logoProps(logo, fill)}
                     aria-hidden='true'
                     // biome-ignore lint/security/noDangerouslySetInnerHtml: SVG strings are generated from our own repo at build time
                     dangerouslySetInnerHTML={{

@@ -5,10 +5,11 @@
  */
 
 /**
- * CSS custom property that fills the whole logo with one colour. Set it on
- * the SVG or an element around it. Without it the logo has its own colours.
+ * Attribute that fills the whole logo with one colour. Takes the name of one
+ * of the profile's `fills`, e.g. `white`. Set it on the SVG or an element
+ * around it. Without it the logo has its own colours. Needs the logo CSS.
  */
-export const logoFillVariable = '--dd-logo-fill';
+export const logoFillAttribute = 'data-dd-logo-fill';
 
 /** One logo, from its file in `logos/<profile>/`. */
 export type LogoMeta = {
@@ -23,6 +24,7 @@ export type LogoMeta = {
 
 /** A colour the whole logo may be filled with, from `fills.json`. */
 export type LogoFill = {
+  /** kebab-case id. The value of the `logoFillAttribute`. */
   name: string;
   /** Human-readable name, e.g. "Hvit". */
   label: string;
@@ -42,14 +44,13 @@ export type LogoLibrary = LogoProfileMeta & {
   svgs: Record<string, string>;
 };
 
-const FILL_REFERENCE = new RegExp(
-  `var\\(${logoFillVariable},\\s*([^()]*)\\)`,
-  'g',
-);
+/** The private variable the attribute sets, with the drawn colour as fallback. */
+const FILL_REFERENCE = /var\(--_dd-logo-fill,\s*([^()]*)\)/g;
 
 /**
- * Resolve the fill variable in an SVG string to plain colours, e.g. for
- * downloads: `fill` everywhere when given, otherwise the logo's own colours.
+ * Resolve the fill in an SVG string to plain colours, e.g. for downloads:
+ * the hex colour `fill` everywhere when given, otherwise the logo's own
+ * colours.
  */
 export const resolveLogoFill = (svg: string, fill?: string) =>
   svg.replace(FILL_REFERENCE, (_match, drawn: string) => fill ?? drawn.trim());

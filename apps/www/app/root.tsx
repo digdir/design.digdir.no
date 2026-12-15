@@ -18,6 +18,7 @@ import type { Route } from './+types/root';
 import '@digdir/designsystemet-css';
 import '@digdir/designsystemet-web';
 import '@digdir/digdir-design/illustrations.css';
+import '@digdir/digdir-design/digdir/logos/css';
 import 'microlighter/themes/github.css';
 import './app.css';
 

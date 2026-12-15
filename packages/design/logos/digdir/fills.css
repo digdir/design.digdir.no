@@ -1,0 +1,11 @@
+/*
+ * The fills in `fills.json`, as values of `data-dd-logo-fill`. Set it on the
+ * SVG or an element around it. The logos read the variable.
+ */
+[data-dd-logo-fill='white'] {
+  --_dd-logo-fill: #ffffff;
+}
+
+[data-dd-logo-fill='blue-black'] {
+  --_dd-logo-fill: #1e2b3c;
+}

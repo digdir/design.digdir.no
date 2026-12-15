@@ -53,6 +53,7 @@
       "types": "./dist/logos/digdir/meta.d.ts",
       "default": "./dist/logos/digdir/meta.js"
     },
+    "./digdir/logos/css": "./dist/logos/digdir.css",
     "./digdir/logos/*.svg": "./dist/logos/digdir/svg/*.svg",
     "./altinn/theme": "./dist/altinn/theme/index.css",
     "./altinn/theme/*.css": "./dist/altinn/theme/*.css",
