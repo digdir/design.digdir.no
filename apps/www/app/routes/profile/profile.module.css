@@ -77,10 +77,11 @@
   & a {
     color: inherit;
     font-weight: var(--ds-font-weight-medium);
+    display: flex;
+    gap: var(--ds-size-3);
   }
 }
 
-/* Keeps the links aligned when a page has no icon. */
 .boxIcon {
   flex-shrink: 0;
   display: flex;

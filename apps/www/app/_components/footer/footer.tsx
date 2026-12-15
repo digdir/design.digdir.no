@@ -1,4 +1,5 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
+import { PencilLineIcon } from '@navikt/aksel-icons';
 import type { ReactNode } from 'react';
 import { Logo } from '../logo/logo';
 import classes from './footer.module.css';
@@ -22,6 +23,11 @@ const contactLinks: FooterLink[] = [
     text: 'GitHub',
     url: 'https://github.com/digdir/design.digdir.no',
     icon: <GithubIcon />,
+  },
+  {
+    text: 'Kontaktskjema',
+    url: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=D1aOAK8I7EygVrNUR1A5kV6NT7-Kiu1NlAcA0rTQlOlUNE9FQ0FESlRDWVY1QU5UOEFWSVZEQlhCSy4u',
+    icon: <PencilLineIcon aria-hidden='true' />,
   },
 ];
 

@@ -17,6 +17,14 @@ Pakken er HTML, CSS og web-komponenter, og virker i alle rammeverk.
 Hver profil har sin egen inngang i pakken: `@digdir/digdir-design/{{profile}}/…`.
 Da får du bare med det profilen din bruker.
 
+<Alert data-color="info">
+Pakken er i 0.x.x, så det kan komme breaking changes.
+Har du behov me burde vite om så gjerne ta kontakt!
+
+Me treng innspel på korleis du forventa å bruka pakken.
+I første omgang setter me det opp som ein re-eksport av designsystemet.no, men dette vil endre seg.
+</Alert>
+
 ## 1. Installer
 
 ```bash
@@ -35,10 +43,8 @@ import '@digdir/digdir-design/{{profile}}/css';
 - `@digdir/digdir-design/{{profile}}/theme` gir temaet til profilen: farger, typografi og størrelser.
 - `@digdir/digdir-design/{{profile}}/css` gir stilene til komponentene fra Designsystemet og til profilens egne komponenter og varianter.
 
-<Alert data-color="info">
 Dersom du allerede har ditt eige tema kan du importere dette etter `@digdir/digdir-design/{{profile}}/theme`.
 Da overskriver du like farger, og nye farger vil eksistere.
-</Alert>
 
 ### Font og tekstskalering
 Legg i `<head>`:

@@ -24,7 +24,7 @@ export const TableOfContents = ({
 
   const filteredItems = items.filter((item) => item.level <= level);
 
-  const { profile, frontmatter } = useRouteLoaderData('profile-page');
+  const { profile } = useRouteLoaderData('profile-page');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -87,7 +87,7 @@ export const TableOfContents = ({
         </Paragraph>
         <Button asChild variant='secondary' data-color='neutral'>
           <Link
-            href={`https://github.com/digdir/varde/issues/new?title=Tilbakemelding%20på%20${profile?.name}%20-%20${frontmatter.title}`}
+            href='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=D1aOAK8I7EygVrNUR1A5kV6NT7-Kiu1NlAcA0rTQlOlUNE9FQ0FESlRDWVY1QU5UOEFWSVZEQlhCSy4u'
             target='_blank'
           >
             <PencilLineIcon aria-hidden='true' />

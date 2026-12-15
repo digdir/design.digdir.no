@@ -140,13 +140,17 @@ const FeaturedBoxes = ({
           <ul className={classes.boxLinks}>
             {links.map((link) => (
               <li key={link.url}>
-                <span
-                  className={classes.boxIcon}
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: icon markup rendered by us in the loader
-                  dangerouslySetInnerHTML={{ __html: featured[link.url] ?? '' }}
-                />
-                <Link asChild data-color='neutral'>
-                  <RRLink to={link.url}>{link.title}</RRLink>
+                <Link asChild data-color='neutral' className={classes.boxLink}>
+                  <RRLink to={link.url}>
+                    <span
+                      className={classes.boxIcon}
+                      // biome-ignore lint/security/noDangerouslySetInnerHtml: icon markup rendered by us in the loader
+                      dangerouslySetInnerHTML={{
+                        __html: featured[link.url] ?? '',
+                      }}
+                    />
+                    {link.title}
+                  </RRLink>
                 </Link>
               </li>
             ))}
