@@ -56,14 +56,20 @@ export default function Page({
   return (
     <div className={cl(classes.page, !showToc && classes.wide)}>
       <header className={classes.header}>
-        <Paragraph className={classes.category} data-color={profile.mainColor}>
+        <Paragraph
+          className={classes.category}
+          data-size='lg'
+          data-color={profile.mainColor}
+        >
           {frontmatter.category}
         </Paragraph>
         <Heading level={1} data-size='lg'>
           {frontmatter.title}
         </Heading>
         {frontmatter.description && (
-          <Paragraph data-size='lg'>{frontmatter.description}</Paragraph>
+          <Paragraph data-size='lg' variant='long'>
+            {frontmatter.description}
+          </Paragraph>
         )}
       </header>
       {showToc && <TableOfContents items={toc} className={classes.toc} />}

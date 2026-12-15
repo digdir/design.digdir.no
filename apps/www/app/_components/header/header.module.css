@@ -11,9 +11,13 @@
   /* Same width as the sidebar + content below. */
   max-width: var(--layout-max-width, 1920px);
   margin: 0 auto;
-  padding-inline: var(--ds-size-5) var(--ds-size-3);
-  /* The border is part of the header's height. */
-  min-height: calc(var(--header-height, 60px) - 1px);
+  /* The buttons at the end have their own padding, so they need less. */
+  padding-inline: var(--header-padding-start, 1rem)
+    calc(var(--content-inline-padding, 1rem) / 2);
+  /* The border is part of the header's height. The content is centred in the
+     full height, over the border, so it lands on whole pixels. */
+  min-height: var(--header-height, 72px);
+  margin-block-end: -1px;
   display: flex;
   align-items: center;
   gap: var(--ds-size-3);
@@ -42,13 +46,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: var(--ds-font-weight-medium);
-  text-decoration: none;
+  /* Underlined on hover. The line is always there, so its colour can fade. */
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
   color: var(--ds-color-text-default);
-  margin-block-start: 3px; /* Visually align to logo */
+  margin-block-start: 4.5px; /* Puts the text on the logo's baseline */
 
   &:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: currentColor;
   }
 }
 
@@ -66,7 +71,7 @@
   /* Only the icon on small screens; the label stays for screen readers. */
   @media (max-width: 600px) {
     & > button {
-      padding-inline: 0;
+      --dsc-button-padding: var(--ds-size-2) 0;
     }
 
     & > button > span:not([aria-hidden]) {

@@ -1,8 +1,8 @@
 .header {
-  margin-bottom: var(--ds-size-8);
+  margin-bottom: var(--ds-size-10);
   display: flex;
   flex-direction: column;
-  gap: var(--ds-size-2);
+  gap: var(--ds-size-3);
 }
 
 .section {
@@ -32,12 +32,55 @@
   color: var(--ds-color-text-default);
   text-decoration: none;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color var(--hover-duration) var(--hover-easing),
+    box-shadow var(--hover-duration) var(--hover-easing);
 }
 
 .card:hover {
   border-color: var(--ds-color-border-strong, currentColor);
+}
+
+/* A profile without pages yet: a panel that looks like the profile's card on
+   the site's front page, two cards wide. */
+.empty {
+  position: relative;
+  overflow: hidden;
+  max-width: 44rem;
+  min-height: 12rem;
+  padding: var(--ds-size-8);
+  border-radius: 0.75rem;
+  color: var(--ds-color-neutral-text-default);
+  background: var(--card-color);
+
+  /* Too narrow for the illustration next to the text: room for it below. */
+  @media (max-width: 800px) {
+    &:has(.emptyIllustration) {
+      padding-block-end: var(--ds-size-30);
+    }
+  }
+}
+
+.emptyText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-2);
+  max-width: 28rem;
+}
+
+/* Bottom right corner, out to the panel's edges. */
+.emptyIllustration {
+  position: absolute;
+  bottom: calc(var(--ds-size-6) * -1);
+  right: calc(var(--ds-size-2) * -1);
+  height: 8rem;
+  width: auto;
+
+  /* An inlined SVG sits in a wrapper with the class. */
+  & > svg {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
 }
 
 /* Front page with featured pages: equal boxes, one per category. */
@@ -54,7 +97,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ds-size-5);
-  padding: var(--ds-size-6);
+  padding: var(--ds-size-7);
   border-radius: 0.75rem;
   color: var(--ds-color-neutral-text-default);
   background: var(--ds-color-surface-tinted);
@@ -88,4 +131,6 @@
   width: 1.5rem;
   height: 1.5rem;
   font-size: 1.5rem;
+  /* In the box's own colour. */
+  color: var(--ds-color-text-subtle);
 }

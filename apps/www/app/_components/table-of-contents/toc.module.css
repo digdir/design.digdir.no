@@ -17,13 +17,14 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--ds-size-3);
-    padding: var(--ds-size-4);
+    padding: var(--ds-size-5);
     border-radius: var(--ds-border-radius-lg);
     color: var(--ds-color-neutral-text-default);
     background-color: var(--ds-color-background-tinted);
   }
 
   & ol {
+    --toc-item-padding: var(--ds-size-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -38,7 +39,10 @@
         display: block;
         position: relative;
         text-decoration: none;
-        padding-block: 3px;
+        /* Tight lines within an item and more space between items, so a
+           title on two lines reads as one item. */
+        line-height: var(--ds-line-height-sm);
+        padding-block: var(--toc-item-padding);
         border-radius: var(--ds-border-radius-sm);
 
         &[data-level='3'] {
@@ -61,8 +65,8 @@
           &::before {
             content: '';
             position: absolute;
-            top: 2px;
-            bottom: 2px;
+            top: calc(var(--toc-item-padding) / 2);
+            bottom: calc(var(--toc-item-padding) / 2);
             left: -14px;
             width: 3px;
             background-color: var(--ds-color-neutral-border-default);

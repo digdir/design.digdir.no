@@ -3,18 +3,21 @@
   background: var(--ds-color-neutral-background-tinted);
   color: var(--ds-color-neutral-text-default);
   border-block-start: 1px solid var(--ds-color-neutral-border-subtle);
+  /* The same space on all four sides of the content: 24px on a phone, up to
+     56px from about 1400px wide. */
+  --footer-padding: clamp(1.5rem, 0.75rem + 3.2vw, 3.5rem);
 }
 
 .container {
   width: 100%;
-  /* Same width as the header, with the logo under the header's logo. */
+  /* Same width as the header. */
   max-width: var(--layout-max-width, 1920px);
   margin: 0 auto;
-  padding-inline: var(--ds-size-5) var(--content-inline-padding, 1rem);
+  padding-inline: var(--footer-padding);
 }
 
 .top {
-  padding-block: var(--ds-size-12);
+  padding-block: var(--footer-padding);
 }
 
 .top > .container {
@@ -25,6 +28,12 @@
   @media (max-width: 800px) {
     grid-template-columns: 1fr;
   }
+}
+
+/* The top of the "D" is what should sit at the padding, not the space the
+   logo has above it. */
+.logo {
+  margin-block-start: calc(var(--logo-overhang) * -1);
 }
 
 .about {

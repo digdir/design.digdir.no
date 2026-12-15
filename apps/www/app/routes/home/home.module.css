@@ -2,15 +2,21 @@
   width: 100%;
   max-width: calc(67rem + (var(--content-inline-padding, 1rem) * 2));
   margin: 0 auto;
-  padding: var(--page-spacing-top, 2rem) var(--content-inline-padding, 1rem)
+  padding: var(--intro-spacing-above) var(--content-inline-padding, 1rem)
     var(--page-spacing-bottom, 3rem);
+
+  /* More room above the intro than below it. With equal values the intro looks
+     like it hangs from the header, as the gap below also gets the line spacing
+     of the paragraph and of the heading that follows. */
+  --intro-spacing-above: 5rem;
+  --intro-spacing-below: 4rem;
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   gap: var(--ds-size-6);
-  margin-bottom: 4rem;
+  margin-bottom: var(--intro-spacing-below);
 }
 
 .titleRest {
@@ -36,14 +42,14 @@
   gap: var(--ds-size-2);
   height: 100%;
   min-height: 12rem;
-  padding: var(--ds-size-6);
+  padding: var(--ds-size-8);
   padding-block-end: var(--ds-size-30);
   border-radius: 0.75rem;
   color: var(--ds-color-neutral-text-default);
   background: var(--card-color);
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    transform var(--hover-duration) var(--hover-easing),
+    box-shadow var(--hover-duration) var(--hover-easing);
   overflow: hidden;
   cursor: pointer;
   position: relative;

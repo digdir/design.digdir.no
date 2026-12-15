@@ -79,7 +79,7 @@
   },
   "scripts": {
     "build": "pnpm clean && node scripts/build-illustrations.ts && node scripts/build-logos.ts && node scripts/build-profiles.ts && tsc -p tsconfig.build.json && tsc -p tsconfig.profiles.json",
-    "clean": "rm -rf dist generated",
+    "clean": "node -e \"for (const dir of ['dist', 'generated']) fs.rmSync(dir, { recursive: true, force: true })\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.profiles.json --noEmit",
     "test": "node --test \"tests/**/*.test.ts\"",
     "exports": "node scripts/write-exports.ts"
