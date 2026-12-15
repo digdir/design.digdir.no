@@ -53,7 +53,7 @@
           outline-offset: calc(-1 * var(--ds-border-width-focus));
         }
 
-        &[aria-current='true'] {
+        &[data-visible='true'] {
           font-weight: 500;
           margin-inline-end: -2px; /* prevents wrap from the bolder text */
           color: var(--ds-color-neutral-text-default);

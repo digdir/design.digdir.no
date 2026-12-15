@@ -19,40 +19,65 @@ export const TableOfContents = ({
   className,
   ...props
 }: TableOfContentsProps) => {
-  const [activeItem, setActiveItem] = useState<string>('');
+  const [visibleIds, setVisibleIds] = useState<string[]>([]);
   const headingId = useId();
 
   const filteredItems = items.filter((item) => item.level <= level);
 
   const { profile } = useRouteLoaderData('profile-page');
 
+  // Like MDN: highlight every section that is on screen. A section runs from
+  // its heading to the next heading in the list, or to the end of the page.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveItem(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -60% 0px' },
-    );
+    const headings = items
+      .filter((item) => item.level <= level)
+      .map((item) => document.getElementById(item.id))
+      .filter((element) => element !== null);
+    if (!headings.length) return;
 
-    const headingElements = filteredItems.map((item) =>
-      document.getElementById(item.id),
-    );
+    const main = document.querySelector('main');
+    let frame = 0;
 
-    headingElements.forEach((element) => {
-      if (element) observer.observe(element);
-    });
+    const update = () => {
+      frame = 0;
+      // Where a heading lands when you jump to it, just below the header.
+      const top = parseFloat(getComputedStyle(headings[0]).scrollMarginTop);
+      const bottom = window.innerHeight;
+      const tops = headings.map(
+        (heading) => heading.getBoundingClientRect().top,
+      );
+      const end = main?.getBoundingClientRect().bottom ?? Infinity;
+
+      const visible = headings
+        .filter((_, index) => {
+          const sectionEnd = tops[index + 1] ?? end;
+          return tops[index] < bottom && sectionEnd > top + 1;
+        })
+        .map((heading) => heading.id);
+
+      setVisibleIds((previous) =>
+        previous.join() === visible.join() ? previous : visible,
+      );
+    };
+
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    // Images and tools that load late move the headings without a scroll.
+    const resizeObserver = new ResizeObserver(schedule);
+    resizeObserver.observe(document.body);
 
     return () => {
-      headingElements.forEach((element) => {
-        if (element) observer.unobserve(element);
-      });
-      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      resizeObserver.disconnect();
     };
-  }, [filteredItems]);
+  }, [items, level]);
 
   return (
     <aside
@@ -70,7 +95,7 @@ export const TableOfContents = ({
                 <Link
                   href={`#${item.id}`}
                   data-level={item.level}
-                  aria-current={activeItem === item.id}
+                  data-visible={visibleIds.includes(item.id)}
                 >
                   {item.title}
                 </Link>
