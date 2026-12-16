@@ -46,6 +46,17 @@ import '@digdir/digdir-design/{{profile}}/css';
 Dersom du allerede har ditt eige tema kan du importere dette etter `@digdir/digdir-design/{{profile}}/theme`.
 Da overskriver du like farger, og nye farger vil eksistere.
 
+### CSS Layers
+
+Stilene fra Designsystemet ligger i layeren `ds`, og profilens egne komponenter i layeren `dd`.
+Setter du din egen rekkefølge på lagene, må `dd` være med, etter `ds`:
+
+```css
+@layer ds, dd, mine-stiler;
+```
+
+Uten `dd` i lista havner layeren sist.
+
 ### Font og tekstskalering
 Legg i `<head>`:
 ```html
@@ -89,6 +100,7 @@ Se [illustrasjoner](/{{profile}}/identitet/illustrasjoner) for hvordan du bruker
 
 Pakken har ingen React-komponenter. Klassene og web-komponentene virker i React også.
 Vil du ha React-komponentene fra Designsystemet, installerer du `@digdir/designsystemet-react` selv, i samme versjon som `@digdir/designsystemet-web` har i pakken.
+Versjonen står også øverst i CSS-filen.
 
 ## Dokumentasjon
 

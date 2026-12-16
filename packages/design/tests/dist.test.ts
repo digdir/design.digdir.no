@@ -252,6 +252,18 @@ describe('package', () => {
     }
   });
 
+  it('says which Designsystemet version the CSS is', () => {
+    const version = packageJson.dependencies?.['@digdir/designsystemet-web'];
+    for (const file of ['index.css', 'designsystemet.css']) {
+      assert.ok(
+        read('dist', 'digdir', 'css', file).includes(
+          `Designsystemet's CSS ${version}`,
+        ),
+        file,
+      );
+    }
+  });
+
   it('has nothing to do with React', () => {
     const names = [
       ...Object.keys(packageJson.exports),

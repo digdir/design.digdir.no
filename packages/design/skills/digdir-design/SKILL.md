@@ -44,7 +44,11 @@ import '@digdir/digdir-design/<profile>/web';
 ```
 
 - `css` contains Designsystemet's CSS. Do not also import
-  `@digdir/designsystemet-css`.
+  `@digdir/designsystemet-css`. Its first lines say which version it is.
+- Designsystemet's CSS is in the `ds` layer, and the profile's components are
+  in `dd`. If the project sets its own layer order, `dd` must be in it, after
+  `ds`: `@layer ds, dd, app;`. Left out, `dd` comes last and beats the
+  project's own layers.
 - `web` contains Designsystemet's web components. Do not also import
   `@digdir/designsystemet-web`.
 - There is no `react` scope. Do not import React components from this package.
@@ -68,6 +72,7 @@ hard-code colours, spacing, radii, shadows or font sizes.
 - **`data-color-scheme`** is `light`, `dark` or `auto`. It resets `data-color`,
   so set `data-color` again on that element or inside it.
 - **`data-size`** scales sizes and fonts for the element and everything inside.
+  Body text is 18px, and 16px with `data-size="sm"` on `<body>`.
 
 ```css
 /* Follows data-color, data-color-scheme and data-size. */

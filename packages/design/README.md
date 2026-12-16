@@ -28,20 +28,22 @@ import '@digdir/digdir-design/digdir/web';
 The package is HTML, CSS and web components, and works in every framework.
 There are no React components.
 
-| Scope                  | Contents                                          |
-| ---------------------- | ------------------------------------------------- |
-| `theme`                | The profile's Designsystemet theme                |
-| `css`                  | Designsystemet's CSS and the profile's components |
-| `web`                  | Designsystemet's web components and the profile's |
-| `illustrations/svg`    | Illustrations as SVG strings                      |
-| `illustrations/*.svg`  | Illustrations as SVG files                        |
-| `illustrations/meta`   | Titles, tags, colours and attributes              |
-| `illustrations/images` | URLs of raster illustrations                      |
-| `illustrations/css`    | Dark mode and colour choices                      |
-| `logos/svg`            | Logos as SVG strings                              |
-| `logos/*.svg`          | Logos as SVG files                                |
-| `logos/meta`           | Names, titles and fill colours                    |
-| `logos/css`            | The fill colours                                  |
+| Scope                    | Contents                                          |
+| ------------------------ | ------------------------------------------------- |
+| `theme`                  | The profile's Designsystemet theme                |
+| `css`                    | Designsystemet's CSS and the profile's components |
+| `css/designsystemet.css` | Designsystemet's CSS alone                        |
+| `css/components.css`     | The profile's components alone                    |
+| `web`                    | Designsystemet's web components and the profile's |
+| `illustrations/svg`      | Illustrations as SVG strings                      |
+| `illustrations/*.svg`    | Illustrations as SVG files                        |
+| `illustrations/meta`     | Titles, tags, colours and attributes              |
+| `illustrations/images`   | URLs of raster illustrations                      |
+| `illustrations/css`      | Dark mode and colour choices                      |
+| `logos/svg`              | Logos as SVG strings                              |
+| `logos/*.svg`            | Logos as SVG files                                |
+| `logos/meta`             | Names, titles and fill colours                    |
+| `logos/css`              | The fill colours                                  |
 
 ### Illustrations
 
@@ -89,6 +91,22 @@ Only `digdir` has every scope for now. `altinn`, `dodsfall-og-arv`, `ki-norge`,
 The theme does not load the font. See
 [Designsystemet's setup](https://designsystemet.no/en/fundamentals/code/setup).
 
+Body text is 18px. Set `data-size="sm"` on `<body>` for 16px.
+
+### Layers
+
+Designsystemet's CSS is in the `ds` layer, and the profile's components are in
+`dd`. If you set your own layer order, put `dd` in it, after `ds`:
+
+```css
+@layer ds, dd, my-styles;
+```
+
+### Designsystemet version
+
+The first lines of `css` say which version of Designsystemet it contains, and
+the first lines of `theme` say which version built it.
+
 ## Documentation
 
 - Components from Designsystemet: [designsystemet.no](https://designsystemet.no/en/components)
@@ -96,8 +114,9 @@ The theme does not load the font. See
 
 ## AI assistants
 
-The package ships a skill in `skills/digdir-design/SKILL.md`. Copy the folder
-to where your assistant reads skills, for example `.claude/skills/`.
+The package ships a skill in `skills/digdir-design/SKILL.md`. With pnpm, link
+it with `pnpm approve @digdir/digdir-design`. Otherwise, copy the folder to
+where your assistant reads skills, for example `.claude/skills/`.
 
 ## Development
 
@@ -124,4 +143,5 @@ The tests are in `tests/`. They check the built package, so build first.
   more than the theme of a profile, add it to `PUBLISHED_PROFILES` in
   `scripts/exports.ts` first.
 - **Designsystemet** is pinned: `@digdir/designsystemet-web` and `-css` must
-  have the same version.
+  have the same version. Run `pnpm tokens` in the repository root after a new
+  version, so the themes are built with it too.
