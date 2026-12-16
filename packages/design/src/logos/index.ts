@@ -9,7 +9,7 @@
  * of the profile's `fills`, e.g. `white`. Set it on the SVG or an element
  * around it. Without it the logo has its own colours. Needs the logo CSS.
  */
-export const logoFillAttribute = 'data-dd-logo-fill';
+export const logoFillAttribute = 'data-dd-logo';
 
 /** One logo, from its file in `logos/<profile>/`. */
 export type LogoMeta = {
@@ -45,7 +45,7 @@ export type LogoLibrary = LogoProfileMeta & {
 };
 
 /** The private variable the attribute sets, with the drawn colour as fallback. */
-const FILL_REFERENCE = /var\(--_dd-logo-fill,\s*([^()]*)\)/g;
+const FILL_REFERENCE = /var\(--_data-dd-logo-fill,\s*([^()]*)\)/g;
 
 /**
  * Resolve the fill in an SVG string to plain colours, e.g. for downloads:

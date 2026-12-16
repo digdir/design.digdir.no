@@ -42,7 +42,7 @@
  *
  * Slot attributes: every SVG root gets the `illustrationAttribute` with the
  * illustration's name, and the CSS has one rule per slot colour, e.g.
- * `[data-dd-ill=person-med-jojo][data-jojo=red]`, that points the slot's
+ * `[data-dd-illu=person-med-jojo][data-jojo=red]`, that points the slot's
  * variable at the palette colour. The attributes also work on an element
  * around the SVG, since the variables are inherited.
  *

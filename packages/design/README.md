@@ -58,7 +58,7 @@ Some illustrations have parts that can change colour. Set it with data
 attributes on the SVG or an element around it:
 
 ```html
-<span data-dd-ill="person-med-jojo" data-jojo="red"></span>
+<span data-dd-illu="person-med-jojo" data-jojo="red"></span>
 ```
 
 `illustrations/meta` lists the attributes and colours of each illustration.
@@ -72,12 +72,12 @@ import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
 element.innerHTML = digdir;
 ```
 
-A logo has its own colours. Set `data-dd-logo-fill` on the SVG or an element
+A logo has its own colours. Set `data-dd-logo` on the SVG or an element
 around it to fill the whole logo with one colour, for example white on a dark
 background:
 
 ```html
-<span data-dd-logo-fill="white"></span>
+<span data-dd-logo="white"></span>
 ```
 
 `logos/meta` lists the logos and the fills they may have. A logo cannot have

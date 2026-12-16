@@ -9,7 +9,7 @@
  * Attribute that holds the illustration's name. The SVGs have it on the root.
  * Set it on an element around the SVG to choose colours from there.
  */
-export const illustrationAttribute = 'data-dd-ill';
+export const illustrationAttribute = 'data-dd-illu';
 
 type IllustrationMetaBase = {
   /**

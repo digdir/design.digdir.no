@@ -16,7 +16,7 @@
  * profile list and loaders added.
  *
  * Fills: the `logoFillAttribute` takes the name of a fill, e.g.
- * `[data-dd-logo-fill=white]`. The rule for it in `fills.css` sets a private
+ * `[data-dd-logo=white]`. The rule for it in `fills.css` sets a private
  * variable, and in the SVG strings every colour is
  * `var(<that variable>, <drawn hex>)`. So the logos can only get the colours
  * the CSS has. The files have plain colours.
@@ -55,7 +55,7 @@ const GENERATED_HEADER =
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 /** Private variable that the rules in `fills.css` set. */
-const FILL_VARIABLE = '--_dd-logo-fill';
+const FILL_VARIABLE = '--_data-dd-logo-fill';
 
 type Logo = LogoMeta & { svg: string };
 

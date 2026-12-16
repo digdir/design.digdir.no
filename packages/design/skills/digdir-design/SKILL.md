@@ -108,7 +108,7 @@ element.innerHTML = someIllustration;
 ```
 
 ```html
-<span data-dd-ill="some-illustration" data-some-part="red" aria-hidden="true"></span>
+<span data-dd-illu="some-illustration" data-some-part="red" aria-hidden="true"></span>
 ```
 
 - Pick an illustration that exists. `illustrations/meta` lists them with
@@ -119,7 +119,7 @@ element.innerHTML = someIllustration;
 - Some have parts that can change colour. `slots` and `groups` in
   `illustrations/meta` give the `attribute` and the `colors` it takes. Set
   them on the SVG or the element around it, together with
-  `data-dd-ill="<name>"`.
+  `data-dd-illu="<name>"`.
 - Illustrations are decorative by default. Add `aria-hidden="true"`, or
   `role="img"` and `aria-label` when the illustration carries information.
 
@@ -133,11 +133,11 @@ element.innerHTML = someLogo;
 ```
 
 ```html
-<span data-dd-logo-fill="white" role="img" aria-label="Some logo"></span>
+<span data-dd-logo="white" role="img" aria-label="Some logo"></span>
 ```
 
 - Pick a logo that exists. `logos/meta` lists them.
 - Do not redraw, recolour or stretch a logo. The only change allowed is
-  `data-dd-logo-fill`, set to the name of one of the `fills` in `logos/meta`.
+  `data-dd-logo`, set to the name of one of the `fills` in `logos/meta`.
   The `logos/css` import makes it work.
 - Use the white fill on dark backgrounds.

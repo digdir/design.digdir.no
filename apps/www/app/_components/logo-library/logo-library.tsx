@@ -63,7 +63,7 @@ export const LogoLibrary = ({
 };
 
 /** Chip label for the logos' own colours. */
-const ORIGINAL_LABEL = 'Original';
+const ORIGINAL_LABEL = 'Standard';
 
 const Gallery = ({ profile }: { profile: LogoProfile }) => {
   const library: LogoLibraryData = use(getLogoLibrary(profile));

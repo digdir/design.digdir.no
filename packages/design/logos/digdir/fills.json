@@ -1,4 +1,4 @@
 {
-  "white": { "label": "Hvit", "value": "#FFFFFF" },
-  "blue-black": { "label": "Blåsvart", "value": "#1E2B3C" }
+  "negative": { "label": "Negativ", "value": "#FFFFFF" },
+  "positive": { "label": "Positiv", "value": "#1E2B3C" }
 }
