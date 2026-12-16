@@ -26,7 +26,7 @@ const contactLinks: FooterLink[] = [
   },
   {
     text: 'Kontaktskjema',
-    url: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=D1aOAK8I7EygVrNUR1A5kV6NT7-Kiu1NlAcA0rTQlOlUNE9FQ0FESlRDWVY1QU5UOEFWSVZEQlhCSy4u',
+    url: '/kontakt',
     icon: <PencilLineIcon aria-hidden='true' />,
   },
 ];
