@@ -16,6 +16,7 @@ import {
   getOffice,
   type LanguageCode,
   LOGO_PATH,
+  LOGO_URL,
   languages,
   type OfficeId,
   offices,
@@ -93,7 +94,8 @@ export const EmailSignatureGenerator = () => {
   );
 
   const previewHtml = useMemo(
-    () => buildSignatureHtml({ ...input, logoSrc: LOGO_PATH }),
+    () =>
+      buildSignatureHtml({ ...input, logoSrc: LOGO_PATH, placeholders: true }),
     [input],
   );
 
@@ -106,10 +108,7 @@ export const EmailSignatureGenerator = () => {
   };
 
   const onCopy = async () => {
-    const html = buildSignatureHtml({
-      ...input,
-      logoSrc: new URL(LOGO_PATH, window.location.origin).href,
-    });
+    const html = buildSignatureHtml({ ...input, logoSrc: LOGO_URL });
 
     try {
       await copySignature(html, buildSignatureText(input));
@@ -204,7 +203,8 @@ export const EmailSignatureGenerator = () => {
         <div
           className={classes.signature}
           // The markup is built by `signature-template.ts` from escaped input –
-          // rendering it here is what keeps preview and clipboard identical.
+          // rendering it here keeps preview and clipboard identical, apart from
+          // the example text shown for empty fields.
           // biome-ignore lint/security/noDangerouslySetInnerHtml: see above
           dangerouslySetInnerHTML={{ __html: previewHtml }}
         />

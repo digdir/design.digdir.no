@@ -19,7 +19,6 @@ export type Language = {
   phoneLabel: string;
 };
 
-// TODO: bekreft besøksadressene før siden publiseres.
 export const offices: Office[] = [
   {
     id: 'leikanger',
@@ -74,7 +73,14 @@ export const POSTAL_ADDRESS = 'Postboks 1382 Vika, 0114 Oslo, NO';
 
 export const WEBSITE = { label: 'digdir.no', href: 'https://www.digdir.no' };
 
-/** Path to the logo used in the signature, relative to the site root. */
+/** Path to the logo used in the preview, relative to the site root. */
 export const LOGO_PATH = '/images/digdir-epost.png';
+/**
+ * The logo as copied signatures link to it. Never move or delete this image –
+ * every signature already in use loads it from here.
+ */
+export const LOGO_URL = `https://design.digdir.no${LOGO_PATH}`;
 export const LOGO_ALT = 'Digdir';
+/** Display size. Both are set on the image, so Outlook does not use the file's own size. */
 export const LOGO_WIDTH = 130;
+export const LOGO_HEIGHT = 40;
