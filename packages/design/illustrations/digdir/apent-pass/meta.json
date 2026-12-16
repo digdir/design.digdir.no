@@ -1,0 +1,17 @@
+{
+  "$schema": "../../meta.schema.json",
+  "title": "Åpent norsk pass",
+  "description": "Et åpent norsk pass som kan brukes i innhold om identitet og dokumentasjon.",
+  "tags": [
+    "åpent norsk pass",
+    "identitet",
+    "dokumentasjon",
+    "legitimasjon",
+    "pass",
+    "reise",
+    "norsk pass",
+    "norsk",
+    "identifikasjon"
+  ],
+  "project": ["eIDAS"]
+}
