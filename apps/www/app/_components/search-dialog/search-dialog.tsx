@@ -18,6 +18,7 @@ import { getProfile, type Profile } from '~/_config/profiles';
 import { highlightText } from '~/_utils/highlight';
 import { SITE_NAME } from '~/_utils/metadata';
 import classes from './search-dialog.module.css';
+import { findSecret } from './search-secrets';
 
 type SearchResult = {
   id: string;
@@ -49,6 +50,7 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
   // The input isn't controlled, as Suggestion manages its value
   const inputRef = useRef<HTMLInputElement>(null);
   const hasQuery = Boolean(query.trim());
+  const secret = findSecret(query);
 
   useEffect(() => {
     if (resultsRef.current && query.trim().length > 1 && results.length) {
@@ -86,7 +88,9 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
       const { results = [] } = await response.json();
       if (controller.signal.aborted) return;
       setResults(results);
-      announce(`fant ${results.length} resultater for ${value}`);
+      const found = `fant ${results.length} resultater for ${value}`;
+      const secret = findSecret(value);
+      announce(secret ? `${found}. ${secret.announce}` : found);
     } catch (error) {
       if (controller.signal.aborted) return;
       console.error('Search error:', error);
@@ -158,7 +162,13 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
       </div>
 
       <div className={classes.resultsContainer}>
-        {isLoading && results.length === 0 && (
+        {secret && (
+          <div className={classes.resultsBlock}>
+            <secret.Content />
+          </div>
+        )}
+
+        {isLoading && results.length === 0 && !secret && (
           <section className={classes.resultsBlock}>
             <div className={classes.result}>
               <Skeleton variant='text' width={30} />
@@ -237,7 +247,7 @@ export const SearchDialog = ({ open, onClose, profile }: SearchDialogProps) => {
           </div>
         )}
 
-        {hasQuery && !isLoading && results.length === 0 && (
+        {hasQuery && !isLoading && results.length === 0 && !secret && (
           <div className={classes.noResults}>
             Ingen resultater funnet for «{query}»
           </div>
