@@ -94,6 +94,7 @@ async function generateImage(
           height: '100%',
           display: 'flex',
           alignItems: 'center',
+          boxSizing: 'border-box',
           padding: 64,
           gap: 40,
           backgroundColor: profile.card.color,
