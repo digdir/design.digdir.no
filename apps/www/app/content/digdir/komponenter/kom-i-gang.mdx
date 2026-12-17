@@ -57,6 +57,17 @@ Setter du din egen rekkefølge på lagene, må `dd` være med, etter `ds`:
 
 Uten `dd` i lista havner layeren sist.
 
+### Tailwind
+
+Temaet har en egen fil for Tailwind 4.
+
+```css
+@import '@digdir/digdir-design/{{profile}}/theme/index.tailwind.css';
+@import '@digdir/digdir-design/{{profile}}/css';
+@import '@digdir/digdir-design/{{profile}}/theme';
+@import 'tailwindcss';
+```
+
 ### Font og tekstskalering
 Legg i `<head>`:
 ```html

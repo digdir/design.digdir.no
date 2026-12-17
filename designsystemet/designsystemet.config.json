@@ -9,7 +9,8 @@
     {
       "type": "css",
       "dir": "./css",
-      "tokensDir": "./design-tokens"
+      "tokensDir": "./design-tokens",
+      "tailwind": "v4"
     },
     {
       "type": "types",

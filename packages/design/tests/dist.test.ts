@@ -264,6 +264,13 @@ describe('package', () => {
     }
   });
 
+  it('has a Tailwind theme next to the theme', () => {
+    assert.match(
+      read('dist', 'digdir', 'theme', 'index.tailwind.css'),
+      /@theme inline/,
+    );
+  });
+
   it('has nothing to do with React', () => {
     const names = [
       ...Object.keys(packageJson.exports),

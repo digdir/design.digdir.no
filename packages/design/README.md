@@ -28,22 +28,23 @@ import '@digdir/digdir-design/digdir/web';
 The package is HTML, CSS and web components, and works in every framework.
 There are no React components.
 
-| Scope                    | Contents                                          |
-| ------------------------ | ------------------------------------------------- |
-| `theme`                  | The profile's Designsystemet theme                |
-| `css`                    | Designsystemet's CSS and the profile's components |
-| `css/designsystemet.css` | Designsystemet's CSS alone                        |
-| `css/components.css`     | The profile's components alone                    |
-| `web`                    | Designsystemet's web components and the profile's |
-| `illustrations/svg`      | Illustrations as SVG strings                      |
-| `illustrations/*.svg`    | Illustrations as SVG files                        |
-| `illustrations/meta`     | Titles, tags, colours and attributes              |
-| `illustrations/images`   | URLs of raster illustrations                      |
-| `illustrations/css`      | Dark mode and colour choices                      |
-| `logos/svg`              | Logos as SVG strings                              |
-| `logos/*.svg`            | Logos as SVG files                                |
-| `logos/meta`             | Names, titles and fill colours                    |
-| `logos/css`              | The fill colours                                  |
+| Scope                      | Contents                                          |
+| -------------------------- | ------------------------------------------------- |
+| `theme`                    | The profile's Designsystemet theme                |
+| `theme/index.tailwind.css` | The theme for Tailwind                            |
+| `css`                      | Designsystemet's CSS and the profile's components |
+| `css/designsystemet.css`   | Designsystemet's CSS alone                        |
+| `css/components.css`       | The profile's components alone                    |
+| `web`                      | Designsystemet's web components and the profile's |
+| `illustrations/svg`        | Illustrations as SVG strings                      |
+| `illustrations/*.svg`      | Illustrations as SVG files                        |
+| `illustrations/meta`       | Titles, tags, colours and attributes              |
+| `illustrations/images`     | URLs of raster illustrations                      |
+| `illustrations/css`        | Dark mode and colour choices                      |
+| `logos/svg`                | Logos as SVG strings                              |
+| `logos/*.svg`              | Logos as SVG files                                |
+| `logos/meta`               | Names, titles and fill colours                    |
+| `logos/css`                | The fill colours                                  |
 
 ### Illustrations
 
@@ -102,6 +103,18 @@ Designsystemet's CSS is in the `ds` layer, and the profile's components are in
 @layer ds, dd, my-styles;
 ```
 
+### Tailwind
+
+The theme has a file for Tailwind 4. It gives Tailwind the theme's colours,
+sizes and fonts. Import it first:
+
+```css
+@import '@digdir/digdir-design/digdir/theme/index.tailwind.css';
+@import '@digdir/digdir-design/digdir/css';
+@import '@digdir/digdir-design/digdir/theme';
+@import 'tailwindcss';
+```
+
 ### Designsystemet version
 
 The first lines of `css` say which version of Designsystemet it contains, and
@@ -137,8 +150,9 @@ The tests are in `tests/`. They check the built package, so build first.
 - **Logos** live in `logos/<profile>/`, one SVG each. The file name is the
   logo's name. `fills.json` lists the colours a whole logo may be filled with,
   and `fills.css` has a rule for each.
-- **Themes** are built with `pnpm tokens` in the repository root. A profile
-  with more than one lists them in `profiles/<profile>/themes.json`.
+- **Themes** are built with `pnpm tokens` in the repository root, each with a
+  file for Tailwind. A profile with more than one lists them in
+  `profiles/<profile>/themes.json`.
 - **Exports** in `package.json` are written by `pnpm run exports`. To publish
   more than the theme of a profile, add it to `PUBLISHED_PROFILES` in
   `scripts/exports.ts` first.

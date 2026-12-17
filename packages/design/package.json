@@ -1,6 +1,6 @@
 {
   "name": "@digdir/digdir-design",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Components, styles and illustrations for Digdir's visual profiles, built on Designsystemet.",
   "type": "module",
   "license": "ISC",

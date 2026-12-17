@@ -51,6 +51,9 @@ import '@digdir/digdir-design/<profile>/web';
   project's own layers.
 - `web` contains Designsystemet's web components. Do not also import
   `@digdir/designsystemet-web`.
+- In a project with Tailwind, import the profile's
+  `theme/index.tailwind.css` first, before `css`, `theme` and `tailwindcss`.
+  Its first lines show the order.
 - There is no `react` scope. Do not import React components from this package.
 - If the profile lacks a scope in `exports`, say so. Do not guess a path.
 

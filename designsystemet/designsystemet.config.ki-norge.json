@@ -9,7 +9,8 @@
     {
       "type": "css",
       "dir": "./css",
-      "tokensDir": "./design-tokens-ki-norge"
+      "tokensDir": "./design-tokens-ki-norge",
+      "tailwind": "v4"
     },
     {
       "type": "types",

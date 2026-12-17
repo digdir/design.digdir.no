@@ -258,16 +258,17 @@ const buildThemes = (profile: string, designsystemet: Designsystemet) => {
   const outDir = path.join(distDir, profile, 'theme');
   fs.mkdirSync(outDir, { recursive: true });
 
-  for (const theme of themes) {
-    fs.copyFileSync(
-      path.join(themesDir, `${theme}.css`),
-      path.join(outDir, `${theme}.css`),
-    );
-  }
-  fs.copyFileSync(
-    path.join(themesDir, `${themes[0]}.css`),
-    path.join(outDir, 'index.css'),
-  );
+  // `<theme>.tailwind.css` is the theme for Tailwind, where one is built.
+  const copy = (theme: string, name: string) => {
+    for (const extension of ['.css', '.tailwind.css']) {
+      const file = path.join(themesDir, `${theme}${extension}`);
+      if (fs.existsSync(file)) {
+        fs.copyFileSync(file, path.join(outDir, `${name}${extension}`));
+      }
+    }
+  };
+  for (const theme of themes) copy(theme, theme);
+  copy(themes[0], 'index');
 
   return themes;
 };
