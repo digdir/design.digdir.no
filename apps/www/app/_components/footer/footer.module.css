@@ -72,6 +72,10 @@
 }
 
 .bottom {
-  padding-block: var(--ds-size-4);
+  padding-block: calc(var(--ds-size-4) + 2px);
   background: var(--ds-color-neutral-background-default);
+}
+
+.copyright {
+  color: var(--ds-color-neutral-text-subtle);
 }

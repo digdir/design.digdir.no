@@ -41,7 +41,7 @@ export function ThemeToggle() {
     }
   };
 
-  // Until mounted, render the light-mode label so SSR and first client render
+  // Until mounted, render as if in light mode so SSR and first client render
   // match (the no-flash script may already have set a different scheme).
   const isDark = mounted && scheme === 'dark';
 
@@ -49,12 +49,13 @@ export function ThemeToggle() {
     <Tooltip content='Bytt fargemodus'>
       <Button type='button' variant='tertiary' onClick={toggle}>
         {isDark ? (
-          <MoonIcon aria-hidden='true' />
-        ) : (
           <SunIcon aria-hidden='true' />
+        ) : (
+          <MoonIcon aria-hidden='true' />
         )}
-        {/* The current mode. The header hides the text on small screens. */}
-        <span>{isDark ? 'Mørk' : 'Lys'}</span>
+        {/* The mode a click switches to, not the current one. The header
+            hides the text on small screens. */}
+        <span>{isDark ? 'Lys' : 'Mørk'}</span>
       </Button>
     </Tooltip>
   );

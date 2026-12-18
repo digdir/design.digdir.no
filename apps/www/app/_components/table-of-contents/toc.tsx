@@ -7,6 +7,10 @@ import { useRouteLoaderData } from 'react-router';
 import type { TableOfContentsItem } from '~/_utils/extract-toc';
 import classes from './toc.module.css';
 
+// Off for now: several items get marked at once. Set to true to bring the
+// active state back once that is sorted out.
+const HIGHLIGHT_VISIBLE_SECTIONS = false;
+
 export type TableOfContentsProps = {
   items: TableOfContentsItem[];
   level?: number;
@@ -29,6 +33,8 @@ export const TableOfContents = ({
   // Like MDN: highlight every section that is on screen. A section runs from
   // its heading to the next heading in the list, or to the end of the page.
   useEffect(() => {
+    if (!HIGHLIGHT_VISIBLE_SECTIONS) return;
+
     const headings = items
       .filter((item) => item.level <= level)
       .map((item) => document.getElementById(item.id))

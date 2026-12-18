@@ -52,10 +52,6 @@ export default function Home() {
           );
         })}
       </ul>
-
-      <Paragraph className={classes.help}>
-        Usikker på hvilken profil du skal velge? Vi også ¯\_(ツ)_/¯
-      </Paragraph>
     </div>
   );
 }

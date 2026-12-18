@@ -1,6 +1,6 @@
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--sidebar-right-width, 280px);
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-right-width, 300px);
   grid-template-rows: auto 1fr;
   grid-template-areas:
     'header aside'

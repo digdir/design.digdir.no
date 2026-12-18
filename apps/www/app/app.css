@@ -17,7 +17,7 @@
   --page-spacing-top: clamp(2rem, -4.25rem + 6.667vi, 3.75rem);
   --page-spacing-bottom: clamp(3rem, 2rem + 2vw, 3.5rem);
   --sidebar-left-width: clamp(260px, 117.143px + 9.524vi, 300px);
-  --sidebar-right-width: clamp(240px, 97.143px + 9.524vi, 280px);
+  --sidebar-right-width: clamp(260px, 117.143px + 9.524vi, 300px);
   --sidebar-left-gap: clamp(48px, -102px + 10vi, 90px);
   --sidebar-right-gap: clamp(48px, -66.286px + 7.619vi, 80px);
   /* Widest the header and the sidebar layout get. */
