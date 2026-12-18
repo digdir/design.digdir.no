@@ -206,7 +206,7 @@ importers:
         version: 1.24.1
       '@digdir/digdir-design':
         specifier: workspace:*
-        version: link:../../packages/design
+        version: file:packages/design(@digdir/designsystemet-react@1.24.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@navikt/aksel-icons':
         specifier: ^8.24.0
         version: 8.24.0
@@ -289,6 +289,9 @@ importers:
 
   packages/design:
     dependencies:
+      '@digdir/designsystemet-react':
+        specifier: 1.25.0
+        version: 1.25.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@digdir/designsystemet-web':
         specifier: 1.25.0
         version: 1.25.0
@@ -508,6 +511,12 @@ packages:
       react: '>=18.3.1 || ^19.0.0'
       react-dom: '>=18.3.1 || ^19.0.0'
 
+  '@digdir/designsystemet-react@1.25.0':
+    resolution: {integrity: sha512-wBc9jwLyrZlWjZ0KmQy9X69O5ngOehPn4zt0M/2NQWMIU8A5H9IVp+BU8FWVZuWzsMLUXeaLLFtVbxYyGSqTqA==}
+    peerDependencies:
+      react: '>=18.3.1 || ^19.0.0'
+      react-dom: '>=18.3.1 || ^19.0.0'
+
   '@digdir/designsystemet-types@1.24.1':
     resolution: {integrity: sha512-DFeldU20YXuI5mlksw39yk+sbTqeVuVdnl1qxg3q17Y/rPxMcVfK+aYr6H8dnpBlsa1ikSweEWOtUe1O51bzKA==}
 
@@ -524,6 +533,14 @@ packages:
     resolution: {integrity: sha512-TJVOdqsdKwnfvpTeDtrp9Up1ASSBc3HEHs2J3D9lBfUlqZv+oPwGXet3nP9M8NK2FdapubqytumffSvvpVvbJQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
+
+  '@digdir/digdir-design@file:packages/design':
+    resolution: {directory: packages/design, type: directory}
+    peerDependencies:
+      '@digdir/designsystemet-react': 1.25.0
+    peerDependenciesMeta:
+      '@digdir/designsystemet-react':
+        optional: true
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1254,8 +1271,17 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  '@tanstack/react-virtual@3.15.0':
+    resolution: {integrity: sha512-qGApCW2pcrz50lU5V4UR8PdtS6mNCH9vZq0POW64WFRn2SL/3YmqQEWuuHs1ejSUmuppi45oksqnuoygekHf6w==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
   '@tanstack/virtual-core@3.19.13':
     resolution: {integrity: sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==}
+
+  '@tanstack/virtual-core@3.21.0':
+    resolution: {integrity: sha512-O0MrvjOIoDo3tyRhYiMlIb0h1eOlHvpf6olbS61ZsXUOJXNrujJ+1/1psQa53nDPubfohlpvZ3disn4KyR7Wjg==}
 
   '@tokens-studio/sd-transforms@2.0.3':
     resolution: {integrity: sha512-PyrmRb7FuJBHzsbuWNk/O06hJbaZ+RL7chmK7PRbEptaSruhANai7Kxja5CiYnTcxOj373uRMDPxoFwCHaVpvA==}
@@ -3202,6 +3228,20 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
+  '@digdir/designsystemet-react@1.25.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@digdir/designsystemet-types': 1.25.0
+      '@digdir/designsystemet-web': 1.25.0
+      '@floating-ui/dom': 1.8.0
+      '@floating-ui/react': 0.26.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.0(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      clsx: 2.1.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+
   '@digdir/designsystemet-types@1.24.1': {}
 
   '@digdir/designsystemet-types@1.25.0': {}
@@ -3244,6 +3284,12 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
       - tslib
+
+  '@digdir/digdir-design@file:packages/design(@digdir/designsystemet-react@1.24.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+    dependencies:
+      '@digdir/designsystemet-web': 1.25.0
+    optionalDependencies:
+      '@digdir/designsystemet-react': 1.24.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -3836,7 +3882,15 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
+  '@tanstack/react-virtual@3.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@tanstack/virtual-core': 3.21.0
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
   '@tanstack/virtual-core@3.19.13': {}
+
+  '@tanstack/virtual-core@3.21.0': {}
 
   '@tokens-studio/sd-transforms@2.0.3(style-dictionary@5.8.0(tslib@2.8.1))':
     dependencies:
