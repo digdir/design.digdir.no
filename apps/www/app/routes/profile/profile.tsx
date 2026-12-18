@@ -111,7 +111,7 @@ const EmptyProfile = ({ profile }: { profile: Profile }) => (
   >
     <div className={classes.emptyText}>
       <Heading level={2} data-size='xs'>
-        Denne profilen er under arbeid
+        Denne siden er under arbeid
       </Heading>
       <Paragraph>
         Vi har ikke lagt ut retningslinjer for {profile.name} ennå. I
