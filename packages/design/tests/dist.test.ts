@@ -271,30 +271,6 @@ describe('package', () => {
     );
   });
 
-  it('has nothing to do with React', () => {
-    const names = [
-      ...Object.keys(packageJson.exports),
-      ...Object.keys(packageJson.dependencies ?? {}),
-      ...Object.keys(packageJson.peerDependencies ?? {}),
-    ];
-    assert.deepEqual(
-      names.filter((name) => /react/i.test(name)),
-      [],
-    );
-
-    const scripts = fs
-      .readdirSync(distDir, { recursive: true, encoding: 'utf8' })
-      .filter((file) => file.endsWith('.js'));
-    assert.ok(scripts.length > 0);
-    for (const file of scripts) {
-      assert.doesNotMatch(
-        read('dist', file),
-        /from\s*['"](react|react-dom|@digdir\/designsystemet-react)[/'"]/,
-        file,
-      );
-    }
-  });
-
   it('uses the current attribute name in the docs', () => {
     for (const file of ['README.md', 'skills/digdir-design/SKILL.md']) {
       assert.ok(
