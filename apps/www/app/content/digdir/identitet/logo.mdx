@@ -34,6 +34,46 @@ Den standardfargede varianten har blåsvart navnetrekk og rødt emblem og brukes
 På bakgrunner i profilfargene våre bruker du den positive eller negative logoen, avhengig av hvilken som gir tilstrekkelig kontrast. 
 Logoen skal alltid stå mot en rolig bakgrunn med god kontrast.
 
+## Finn og last ned godkjente logoer her
+
+### Logoer til skjerm
+
+I logobiblioteket under finner du godkjente logoer til bruk på digitale flater.
+
+Klikk på en logo for å kopiere eller laste den ned.
+
+<LogoLibrary />
+
+### Logoer til trykk
+
+Last ned logoarkivet med godkjente logofiler til bruk på trykte flater.
+
+<DownloadLink
+  href="/downloads/logo/Logoarkiv for trykk.zip"
+  title="Logoarkiv for trykk (CMYK)"
+  description="ZIP, 4,9 MB"
+/>
+
+### Bruk i kode
+
+Logoene ligger i pakken `@digdir/digdir-design`, som SVG-tekst og som SVG-filer.
+
+```js
+import '@digdir/digdir-design/digdir/logos/css';
+import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
+
+element.innerHTML = digdir;
+```
+
+Logoen har originalfargene sine.
+Sett `data-dd-logo` til `negative` eller `positive` på SVG-en eller elementet rundt for å gi hele logoen én farge:
+
+```html
+<span data-dd-logo="negative"></span>
+```
+
+Hver logo finnes også som fil, for eksempel `@digdir/digdir-design/digdir/logos/digdir.svg`.
+
 ## Emblem
 
 ### Når kan du bruke emblemet alene?
@@ -109,43 +149,3 @@ KI-genererte logoer kan avvike fra retningslinjene våre, ha varierende teknisk 
 
 Bruk derfor alltid godkjente logofiler. 
 Har du behov for en ny logo eller logovariant, ta kontakt via [Microsoft Forms](/kontakt). 
-
-## Finn og last ned godkjente logoer her
-
-### Logoer til skjerm
-
-I logobiblioteket under finner du godkjente logoer til bruk på digitale flater.
-
-Klikk på en logo for å kopiere eller laste den ned.
-
-<LogoLibrary />
-
-### Logoer til trykk
-
-Last ned logoarkivet med godkjente logofiler til bruk på trykte flater.
-
-<DownloadLink
-  href="/downloads/logo/Logoarkiv for trykk.zip"
-  title="Logoarkiv for trykk (CMYK)"
-  description="ZIP, 4,9 MB"
-/>
-
-### Bruk i kode
-
-Logoene ligger i pakken `@digdir/digdir-design`, som SVG-tekst og som SVG-filer.
-
-```js
-import '@digdir/digdir-design/digdir/logos/css';
-import { digdir } from '@digdir/digdir-design/digdir/logos/svg';
-
-element.innerHTML = digdir;
-```
-
-Logoen har originalfargene sine.
-Sett `data-dd-logo` til `negative` eller `positive` på SVG-en eller elementet rundt for å gi hele logoen én farge:
-
-```html
-<span data-dd-logo="negative"></span>
-```
-
-Hver logo finnes også som fil, for eksempel `@digdir/digdir-design/digdir/logos/digdir.svg`.
