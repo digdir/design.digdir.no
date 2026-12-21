@@ -79,6 +79,10 @@ Make sure to deploy the output of `npm run build`
 │   └── server/    # Server-side code
 ```
 
+## Markdown and llms.txt
+
+Every page is also served as Markdown: add `.md` to the URL, or send `Accept: text/markdown`. The Markdown is made from the page's HTML in `server/markdown-negotiation.js`. `/llms.txt` lists every page, and is built from the content in `app/routes/llms.ts`.
+
 ## Styling
 
 Styling uses [Designsystemet](https://designsystemet.no/) (`@digdir/designsystemet-css` + `@digdir/designsystemet-react`) with a theme from `designsystemet/css/`, plus plain CSS Modules (`*.module.css`) for layout. Global styles live in `app/app.css`.

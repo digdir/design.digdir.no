@@ -61,6 +61,7 @@ function processMdxFiles(
  *   `/`                          – the profile chooser
  *   `/<profile>`                 – each profile's docs index
  *   `/<profile>/<...path>`       – each MDX page, plus every shared page
+ *   `/llms.txt`                  – the list of pages for language models
  */
 export function generatePrerenderPaths(): string[] {
   try {
@@ -74,7 +75,7 @@ export function generatePrerenderPaths(): string[] {
       ...processMdxFiles(join(CONTENT_BASE_PATH, SHARED_CONTENT_DIR), profile),
     ]);
 
-    return ['/', ...profileIndexRoutes, ...new Set(fileRoutes)];
+    return ['/', ...profileIndexRoutes, ...new Set(fileRoutes), '/llms.txt'];
   } catch (error) {
     console.warn(`Error determining prerender paths: ${error}`);
     return ['/'];

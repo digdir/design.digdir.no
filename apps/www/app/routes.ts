@@ -9,6 +9,7 @@ import {
 export default [
   route('/api/search', 'routes/search.ts', { id: 'api-search' }),
   route('/kontakt', 'routes/kontakt.ts', { id: 'kontakt' }),
+  route('/llms.txt', 'routes/llms.ts', { id: 'llms' }),
   layout('layouts/root/layout.tsx', [
     // "/" – choose a profile
     index('routes/home/home.tsx'),
