@@ -1,4 +1,5 @@
 import postcss from 'postcss';
+import selectorParser from 'postcss-selector-parser';
 
 export type CssRule = {
   /** The `@media` query around the rule, if any. */
@@ -37,3 +38,20 @@ export const findRule = (rules: CssRule[], selector: string, media?: string) =>
       rule.selector === normalize(selector) &&
       rule.media === (media && normalize(media)),
   )?.declarations;
+
+/** Every class name used in a stylesheet's selectors. */
+export const readClasses = (css: string) => {
+  const classes = new Set<string>();
+  const collect = selectorParser((selectors) => {
+    selectors.walkClasses((node) => {
+      classes.add(node.value);
+    });
+  });
+  postcss.parse(css).walkRules((rule) => {
+    // The steps of `@keyframes` (`50%`, `to`) are not selectors.
+    const parent = rule.parent;
+    if (parent?.type === 'atrule' && parent.name.endsWith('keyframes')) return;
+    collect.processSync(rule.selector);
+  });
+  return classes;
+};

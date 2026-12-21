@@ -35,6 +35,8 @@ There are no React components.
 | `css`                      | Designsystemet's CSS and the profile's components |
 | `css/designsystemet.css`   | Designsystemet's CSS alone                        |
 | `css/components.css`       | The profile's components alone                    |
+| `css/modules.css`          | `css` with hashed class names                     |
+| `css/modules`              | The hashed class names, as a `styles` object      |
 | `web`                      | Designsystemet's web components and the profile's |
 | `illustrations/svg`        | Illustrations as SVG strings                      |
 | `illustrations/*.svg`      | Illustrations as SVG files                        |
@@ -103,6 +105,27 @@ Designsystemet's CSS is in the `ds` layer, and the profile's components are in
 @layer ds, dd, my-styles;
 ```
 
+### CSS modules
+
+The class names can be hashed, so they do not collide with other CSS on the
+page. This is optional. Import `css/modules.css` instead of `css`, and get the
+class names from `styles`:
+
+```ts
+import '@digdir/digdir-design/digdir/theme';
+import '@digdir/digdir-design/digdir/css/modules.css';
+import { styles } from '@digdir/digdir-design/digdir/css/modules';
+
+button.className = styles['ds-button'];
+```
+
+The names are hashed when the package is built, so your project needs no
+setup for CSS modules. Only class names are hashed. Variables, data attributes
+and layers are the same as in `css`.
+
+Designsystemet's React components use the plain class names, and do not work
+with `css/modules.css`.
+
 ### Tailwind
 
 The theme has a file for Tailwind 4. It gives Tailwind the theme's colours,
@@ -158,4 +181,6 @@ The tests are in `tests/`. They check the built package, so build first.
   `scripts/exports.ts` first.
 - **Designsystemet** is pinned: `@digdir/designsystemet-web` and `-css` must
   have the same version. Run `pnpm tokens` in the repository root after a new
-  version, so the themes are built with it too.
+  version, so the themes are built with it too. Classes that the web
+  components set themselves are not hashed in `css/modules.css`. They are
+  listed in `UNHASHED_CLASSES` in `scripts/build-profiles.ts`.

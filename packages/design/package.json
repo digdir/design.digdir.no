@@ -29,6 +29,10 @@
     },
     "./digdir/css": "./dist/digdir/css/index.css",
     "./digdir/css/*.css": "./dist/digdir/css/*.css",
+    "./digdir/css/modules": {
+      "types": "./dist/digdir/css/modules.d.ts",
+      "default": "./dist/digdir/css/modules.js"
+    },
     "./digdir/theme": "./dist/digdir/theme/index.css",
     "./digdir/theme/*.css": "./dist/digdir/theme/*.css",
     "./digdir/illustrations/svg": {
@@ -103,6 +107,7 @@
     "cssnano": "^9.9.0",
     "postcss": "^8.5.35",
     "postcss-nesting": "^14.0.3",
+    "postcss-selector-parser": "^7.2.1",
     "svgo": "^4.1.0",
     "typescript": "^5.9.3"
   },

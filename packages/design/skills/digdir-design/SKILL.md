@@ -25,6 +25,7 @@ in `package.json`: it lists every import path and the file behind it.
 | Colour names and `--ds-*` variables      | The file behind `<profile>/theme`                                |
 | Web components                           | The `types` file behind `<profile>/web`, and what it re-exports  |
 | Classes of the profile's own components  | The files behind `<profile>/css/*.css`                           |
+| Hashed class names                       | The `types` file behind `<profile>/css/modules`                  |
 | Illustrations, their tags and attributes | The file behind `<profile>/illustrations/meta`                   |
 | Logos and their fill colours             | The file behind `<profile>/logos/meta`                           |
 | Designsystemet's components and patterns | https://designsystemet.no/llms.txt                               |
@@ -49,6 +50,10 @@ import '@digdir/digdir-design/<profile>/web';
   in `dd`. If the project sets its own layer order, `dd` must be in it, after
   `ds`: `@layer ds, dd, app;`. Left out, `dd` comes last and beats the
   project's own layers.
+- If the project imports `css/modules.css` instead of `css`, the class names
+  are hashed. Take every class from `styles` in `<profile>/css/modules`, such
+  as `styles['ds-button']`. Do not write the class names as strings, and do
+  not import both stylesheets.
 - `web` contains Designsystemet's web components. Do not also import
   `@digdir/designsystemet-web`.
 - In a project with Tailwind, import the profile's

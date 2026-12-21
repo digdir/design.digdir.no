@@ -45,6 +45,7 @@ const profileExports = (profile: string) => ({
   [`./${profile}/web`]: code(`${profile}/index.web`),
   [`./${profile}/css`]: `./dist/${profile}/css/index.css`,
   [`./${profile}/css/*.css`]: `./dist/${profile}/css/*.css`,
+  [`./${profile}/css/modules`]: code(`${profile}/css/modules`),
   ...themeExports(profile),
   [`./${profile}/illustrations/svg`]: code(`illustrations/${profile}/svg`),
   [`./${profile}/illustrations/meta`]: code(`illustrations/${profile}/meta`),

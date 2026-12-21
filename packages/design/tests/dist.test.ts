@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { buildExports, packageRoot } from '../scripts/exports.ts';
 import {
   type IllustrationProfileMeta,
@@ -18,7 +19,7 @@ import {
   logoFillAttribute,
   resolveLogoFill,
 } from '../src/logos/index.ts';
-import { findRule, readRules } from './css.ts';
+import { findRule, readClasses, readRules } from './css.ts';
 
 const distDir = path.join(packageRoot, 'dist');
 const illustrationsDir = path.join(distDir, 'illustrations');
@@ -224,6 +225,51 @@ describe('logos for digdir', async () => {
         /var\(/,
         logo.name,
       );
+    }
+  });
+});
+
+describe('css modules for digdir', async () => {
+  const { styles }: { styles: Record<string, string> } = await import(
+    path.join(distDir, 'digdir', 'css', 'modules.js')
+  );
+  /** A stylesheet without the two comments at the top. */
+  const body = (file: string) =>
+    read('dist', 'digdir', 'css', file).split('\n').slice(2).join('\n');
+  const hash = styles['ds-button'].split('_').pop();
+
+  it('has a hashed name for every class', () => {
+    assert.match(String(hash), /^[0-9a-f]{6}$/);
+    assert.ok(styles['dd-search'], 'dd-search');
+    for (const [name, hashed] of Object.entries(styles)) {
+      assert.equal(hashed, `${name}_${hash}`);
+    }
+  });
+
+  it('is index.css with the hashed names', () => {
+    assert.equal(
+      body('modules.css').replaceAll(`_${hash}`, ''),
+      body('index.css'),
+    );
+  });
+
+  it('only keeps the names that the web components set', () => {
+    // The entry is `<package>/dist/esm/index.js`; the UMD build is one file.
+    const web = fs.readFileSync(
+      path.resolve(
+        fileURLToPath(import.meta.resolve('@digdir/designsystemet-web')),
+        '../../umd/index.js',
+      ),
+      'utf8',
+    );
+    const hashed = new Set(Object.values(styles));
+    const kept = [...readClasses(body('modules.css'))].filter(
+      (name) => !hashed.has(name),
+    );
+    assert.ok(kept.length < hashed.size / 10, kept.join(', '));
+    for (const name of kept) {
+      assert.ok(web.includes(name), `${name} has no hash`);
+      assert.equal(styles[name], undefined, name);
     }
   });
 });
