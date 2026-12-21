@@ -198,6 +198,10 @@ export function markdownNegotiation(req, res, next) {
     return res.status(400).end();
   }
   const url = new URL(req.url, 'http://localhost');
+  // Skills for AI assistants are Markdown files already (`/skills/<name>/SKILL.md`): serve them as they are.
+  if (url.pathname.startsWith('/skills/')) {
+    return next();
+  }
   const markdownUrl = /\.md\/?$/.test(url.pathname);
   if (markdownUrl) {
     url.pathname = url.pathname.replace(/\.md\/?$/, '') || '/';

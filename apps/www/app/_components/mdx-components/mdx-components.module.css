@@ -1,3 +1,22 @@
+.card {
+  --dsc-card-border-width: 0;
+  --dsc-card-padding: var(--ds-size-7);
+  --dsc-card-border-radius: 0.75rem;
+  --dsc-card-color: var(--ds-color-neutral-text-default);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-5);
+
+  & > * {
+    margin: 0;
+  }
+
+  & a {
+    color: inherit;
+  }
+}
+
 .heading {
   position: relative;
   padding-inline-end: 24px;

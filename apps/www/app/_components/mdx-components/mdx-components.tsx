@@ -3,6 +3,7 @@ import {
   Badge,
   Card,
   CardBlock,
+  type CardProps,
   Details,
   DetailsContent,
   DetailsSummary,
@@ -30,6 +31,7 @@ import {
   TabsPanel,
   TabsTab,
 } from '@digdir/designsystemet-react';
+import cl from 'clsx/lite';
 import { getMDXComponent } from 'mdx-bundler/dist/client';
 import { type ComponentType, type JSX, useMemo } from 'react';
 import { Link as RRLink } from 'react-router';
@@ -58,7 +60,9 @@ const SmartLink = ({ href = '', children, ...props }: LinkProps) => {
     /^(https?:)?\/\//.test(href) ||
     href.startsWith('#') ||
     href.startsWith('mailto:') ||
-    href.startsWith('tel:');
+    href.startsWith('tel:') ||
+    // A file on the site, like `/skills/digdir-tekst/SKILL.md`, is not a route.
+    /\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
 
   return (
     <Link {...props} asChild>
@@ -75,10 +79,15 @@ const SmartLink = ({ href = '', children, ...props }: LinkProps) => {
   );
 };
 
+// Cards in content look like the boxes on the profile front page.
+const ContentCard = ({ className, ...props }: CardProps) => (
+  <Card className={cl(classes.card, className)} {...props} />
+);
+
 const defaultComponents = {
   Alert,
   Badge,
-  Card,
+  Card: ContentCard,
   CardBlock,
   ColorCard,
   ColorCards,
@@ -93,6 +102,7 @@ const defaultComponents = {
   DoDontRow,
   DownloadLink,
   EmailSignatureGenerator,
+  Heading,
   IllustrationLibrary,
   ImageGenerator,
   Kitchensink,
