@@ -11,7 +11,7 @@ Denne skillen har reglene for tekst som gjelder for alle tjenester og løsninger
 
 Les klarspråkskillen hver gang, før du skriver eller redigerer: https://designsystemet.no/skills/klarsprak/SKILL.md. Denne skillen tar bare med det som kommer i tillegg eller er annerledes for Digdir. Er de to uenige, går denne skillen foran.
 
-Reglene her bygger på Digdirs språkprofil. Står ikke svaret her, finner du mer på https://design.digdir.no/digdir/sprakprofil/om-sprakprofilen.
+Reglene her bygger på Digdirs språkprofil. Står ikke svaret her, finner du mer på https://design.digdir.no/digdir/sprakprofil.
 
 ## Navn
 
