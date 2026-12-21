@@ -6,8 +6,9 @@ import {
 } from '@navikt/aksel-icons';
 import cl from 'clsx/lite';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { Link as RRLink, useLocation } from 'react-router';
 import type { Profile } from '~/_config/profiles';
+import { getTrail, type PageTree } from '~/_utils/page-trail';
 import classes from './sidebar.module.css';
 
 export type SidebarLink = { title: string; url: string };
@@ -17,6 +18,8 @@ export type SidebarProps = {
   /** The currently active profile. */
   profile: Profile;
   groups: SidebarGroups;
+  /** Every page, so a page that is not in the menu can mark its parent. */
+  pages: PageTree;
   /** Hide category headings when content isn't grouped into named categories. */
   hideGroupTitle?: boolean;
   /** Categories that start closed, unless they hold the current page. */
@@ -28,9 +31,25 @@ const MENU_ID = 'sidebar-nav';
 export const Sidebar = ({
   profile,
   groups,
+  pages,
   hideGroupTitle,
   collapsed,
 }: SidebarProps) => {
+  const { pathname } = useLocation();
+  // Prerendered pages are requested with a trailing slash.
+  const currentPath = pathname.replace(/\/+$/, '');
+  // The current page, or the nearest page above it that is in the menu.
+  const menuUrls = Object.values(groups).flatMap((links) =>
+    links.map((link) => link.url),
+  );
+  const markedUrl = getTrail(currentPath, pages)
+    .map((page) => page.url)
+    .reverse()
+    .find((url) => menuUrls.includes(url));
+  const marked: Marked = markedUrl
+    ? { url: markedUrl, current: markedUrl === currentPath }
+    : undefined;
+
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   // On small screens the navigation is a popover, opened with a button.
   const closeMenu = useCallback(() => closeButtonRef.current?.click(), []);
@@ -79,12 +98,13 @@ export const Sidebar = ({
               key={category}
               title={category}
               links={links}
+              marked={marked}
               defaultOpen={!collapsed?.includes(category)}
               onNavigate={closeMenu}
             />
           ) : (
             <div key={category} className={classes.group}>
-              <LinkList links={links} onNavigate={closeMenu} />
+              <LinkList links={links} marked={marked} onNavigate={closeMenu} />
             </div>
           ),
         )}
@@ -93,22 +113,24 @@ export const Sidebar = ({
   );
 };
 
+/** The menu link to mark: the current page, or a page above it. */
+type Marked = { url: string; current: boolean } | undefined;
+
 const CollapsibleGroup = ({
   title,
   links,
+  marked,
   defaultOpen,
   onNavigate,
 }: {
   title: string;
   links: SidebarLink[];
+  marked: Marked;
   defaultOpen: boolean;
   onNavigate: () => void;
 }) => {
-  const { pathname } = useLocation();
   const listId = useId();
-  // Prerendered pages are requested with a trailing slash.
-  const currentPath = pathname.replace(/\/+$/, '');
-  const containsActive = links.some((link) => link.url === currentPath);
+  const containsActive = links.some((link) => link.url === marked?.url);
   const [open, setOpen] = useState(defaultOpen || containsActive);
 
   // Make sure the group with the current page is visible after navigating.
@@ -134,6 +156,7 @@ const CollapsibleGroup = ({
       <LinkList
         id={listId}
         links={links}
+        marked={marked}
         hidden={!open}
         onNavigate={onNavigate}
       />
@@ -143,11 +166,13 @@ const CollapsibleGroup = ({
 
 const LinkList = ({
   links,
+  marked,
   id,
   hidden,
   onNavigate,
 }: {
   links: SidebarLink[];
+  marked: Marked;
   id?: string;
   hidden?: boolean;
   onNavigate: () => void;
@@ -156,14 +181,21 @@ const LinkList = ({
     {links.map((link) => (
       <li key={link.url}>
         <Link asChild>
-          <NavLink
+          <RRLink
             to={link.url}
-            end
+            // `page` on the current page, `true` on a page above it.
+            aria-current={
+              link.url === marked?.url
+                ? marked.current
+                  ? 'page'
+                  : 'true'
+                : undefined
+            }
             className={classes.link}
             onClick={onNavigate}
           >
             {link.title}
-          </NavLink>
+          </RRLink>
         </Link>
       </li>
     ))}

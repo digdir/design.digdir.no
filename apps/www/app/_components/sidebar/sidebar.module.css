@@ -180,7 +180,7 @@
     outline-offset: calc(-1 * var(--ds-border-width-focus));
   }
 
-  &[aria-current='page'] {
+  &[aria-current] {
     font-weight: 500;
     /* The profile's main colour, from `data-color` on the nav. */
     background-color: var(--ds-color-surface-tinted);
