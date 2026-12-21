@@ -22,6 +22,10 @@
   --sidebar-right-gap: clamp(48px, -66.286px + 7.619vi, 80px);
   /* Widest the header and the sidebar layout get. */
   --layout-max-width: 1920px;
+  /* The same space on all four sides of the footer's content: 24px on a phone,
+     up to 56px from about 1400px wide. The message about cookies above the
+     footer lines up with it. */
+  --footer-padding: clamp(1.5rem, 0.75rem + 3.2vw, 3.5rem);
   --max-content-width: 1300px;
   --long-content-width: 950px;
   --short-content-width: 700px;

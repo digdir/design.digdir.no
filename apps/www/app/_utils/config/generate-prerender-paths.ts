@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { cwd } from 'node:process';
-import { SHARED_CONTENT_DIR } from '../files.server';
+import {
+  getSitePagePaths,
+  SHARED_CONTENT_DIR,
+  SITE_CONTENT_DIR,
+} from '../files.server';
 
 const APP_ROOT = cwd();
 const CONTENT_BASE_PATH = join(APP_ROOT, './app/content');
@@ -59,6 +63,7 @@ function processMdxFiles(
 /**
  * Generates every static path for the app:
  *   `/`                          – the profile chooser
+ *   `/<...path>`                 – each of the site's own MDX pages
  *   `/<profile>`                 – each profile's docs index
  *   `/<profile>/<...path>`       – each MDX page, plus every shared page
  *   `/llms.txt`                  – the list of pages for language models
@@ -66,7 +71,7 @@ function processMdxFiles(
 export function generatePrerenderPaths(): string[] {
   try {
     const profiles = getDirectories(CONTENT_BASE_PATH).filter(
-      (dir) => dir !== SHARED_CONTENT_DIR,
+      (dir) => dir !== SHARED_CONTENT_DIR && dir !== SITE_CONTENT_DIR,
     );
     const profileIndexRoutes = profiles.map((profile) => `/${profile}`);
     const fileRoutes = profiles.flatMap((profile) => [
@@ -75,7 +80,13 @@ export function generatePrerenderPaths(): string[] {
       ...processMdxFiles(join(CONTENT_BASE_PATH, SHARED_CONTENT_DIR), profile),
     ]);
 
-    return ['/', ...profileIndexRoutes, ...new Set(fileRoutes), '/llms.txt'];
+    return [
+      '/',
+      ...getSitePagePaths(),
+      ...profileIndexRoutes,
+      ...new Set(fileRoutes),
+      '/llms.txt',
+    ];
   } catch (error) {
     console.warn(`Error determining prerender paths: ${error}`);
     return ['/'];

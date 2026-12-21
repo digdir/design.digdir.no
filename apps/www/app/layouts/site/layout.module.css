@@ -1,0 +1,12 @@
+/* A column as wide as the text gets, in the middle of the page. */
+.content {
+  width: 100%;
+  max-width: calc(
+    var(--short-content-width, 700px) +
+    (var(--content-inline-padding, 1rem) * 2)
+  );
+  margin: 0 auto;
+  /* The same space above as the front page (see `home.module.css`). */
+  padding: 5rem var(--content-inline-padding, 1rem)
+    var(--page-spacing-bottom, 3rem);
+}
