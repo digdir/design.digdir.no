@@ -38,7 +38,9 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router'],
-    exclude: ['microlighter'],
+    // Our own package is rebuilt often. Pre-bundled, the browser keeps the
+    // old logos and illustrations while the server renders the new ones.
+    exclude: ['microlighter', '@digdir/digdir-design'],
   },
   build: {
     dynamicImportVarsOptions: {
