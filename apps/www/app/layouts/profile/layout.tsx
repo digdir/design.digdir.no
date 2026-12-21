@@ -3,6 +3,7 @@ import cl from 'clsx/lite';
 import { isRouteErrorResponse, Outlet } from 'react-router';
 import { Sidebar, type SidebarGroups } from '~/_components/sidebar/sidebar';
 import { getProfile } from '~/_config/profiles';
+import type { PageTree } from '~/_utils/page-trail';
 import { getProfilePages } from '~/_utils/profile-pages.server';
 import type { Route } from './+types/layout';
 import classes from './layout.module.css';
@@ -21,12 +22,15 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
 
   type NavItem = { title: string; url: string; order: number };
   const grouped: Record<string, NavItem[]> = {};
+  const pages: PageTree = {};
 
   // Build the sidebar navigation from each page's frontmatter.
   for (const { url, frontmatter } of await getProfilePages(profile.slug)) {
+    const title = frontmatter.sidebar_title || frontmatter.title || url;
+    pages[url] = { title, parent: frontmatter.parent };
+
     if (frontmatter.sidebar === false) continue;
 
-    const title = frontmatter.sidebar_title || frontmatter.title || url;
     const category = frontmatter.category || '';
 
     if (!grouped[category]) {
@@ -52,11 +56,11 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
     groups[category] = grouped[category];
   }
 
-  return { profile, groups };
+  return { profile, groups, pages };
 };
 
 export default function ProfileLayout({
-  loaderData: { profile, groups },
+  loaderData: { profile, groups, pages },
 }: Route.ComponentProps) {
   const hasCategories = Object.keys(groups).some((category) => category !== '');
   const hasPages = Object.keys(groups).length > 0;
@@ -68,6 +72,7 @@ export default function ProfileLayout({
         <Sidebar
           profile={profile}
           groups={groups}
+          pages={pages}
           hideGroupTitle={!hasCategories}
           collapsed={COLLAPSED_CATEGORIES}
         />
