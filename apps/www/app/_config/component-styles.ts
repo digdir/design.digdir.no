@@ -1,6 +1,6 @@
 /**
  * Component styles per profile, from
- * `@digdir/digdir-design/<profile>/css/components.css`.
+ * `@digdir/digdir-design/<profile>/css/global/components.css`.
  *
  * Each profile ships its own stylesheet, so the URL is resolved by Vite
  * (`?url`) and loaded with a `<link>` on that profile's pages – the same way
@@ -11,8 +11,11 @@
  * `@digdir/digdir-design/<profile>/css`, which also has Designsystemet's CSS;
  * the site loads that once in `root.tsx` instead, so it stays in place when
  * the profile changes.
+ *
+ * The site uses Designsystemet's React components, which have plain class
+ * names, so it loads the stylesheet from `css/global`.
  */
-import digdir from '@digdir/digdir-design/digdir/css/components.css?url';
+import digdir from '@digdir/digdir-design/digdir/css/global/components.css?url';
 
 /**
  * Keyed by profile slug (see `_config/profiles`). Only profiles the package

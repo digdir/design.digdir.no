@@ -43,9 +43,11 @@ const themeExports = (profile: string) => ({
 
 const profileExports = (profile: string) => ({
   [`./${profile}/web`]: code(`${profile}/index.web`),
+  [`./${profile}/styles`]: code(`${profile}/styles`),
   [`./${profile}/css`]: `./dist/${profile}/css/index.css`,
+  [`./${profile}/css/global`]: `./dist/${profile}/css/global/index.css`,
+  [`./${profile}/css/global/*.css`]: `./dist/${profile}/css/global/*.css`,
   [`./${profile}/css/*.css`]: `./dist/${profile}/css/*.css`,
-  [`./${profile}/css/modules`]: code(`${profile}/css/modules`),
   ...themeExports(profile),
   [`./${profile}/illustrations/svg`]: code(`illustrations/${profile}/svg`),
   [`./${profile}/illustrations/meta`]: code(`illustrations/${profile}/meta`),

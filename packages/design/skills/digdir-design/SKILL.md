@@ -24,8 +24,8 @@ in `package.json`: it lists every import path and the file behind it.
 | Import paths, profiles and scopes        | `exports` in `package.json`                                      |
 | Colour names and `--ds-*` variables      | The file behind `<profile>/theme`                                |
 | Web components                           | The `types` file behind `<profile>/web`, and what it re-exports  |
-| Classes of the profile's own components  | The files behind `<profile>/css/*.css`                           |
-| Hashed class names                       | The `types` file behind `<profile>/css/modules`                  |
+| Class names                              | The `types` file behind `<profile>/styles`                       |
+| Classes of the profile's own components  | The files behind `<profile>/css/global/*.css`                    |
 | Illustrations, their tags and attributes | The file behind `<profile>/illustrations/meta`                   |
 | Logos and their fill colours             | The file behind `<profile>/logos/meta`                           |
 | Designsystemet's components and patterns | https://designsystemet.no/llms.txt                               |
@@ -42,6 +42,8 @@ import '@digdir/digdir-design/<profile>/theme';
 import '@digdir/digdir-design/<profile>/css';
 // Registers the web components, such as <ds-tabs>.
 import '@digdir/digdir-design/<profile>/web';
+// Wherever a class name is needed.
+import { styles } from '@digdir/digdir-design/<profile>/styles';
 ```
 
 - `css` contains Designsystemet's CSS. Do not also import
@@ -50,10 +52,11 @@ import '@digdir/digdir-design/<profile>/web';
   in `dd`. If the project sets its own layer order, `dd` must be in it, after
   `ds`: `@layer ds, dd, app;`. Left out, `dd` comes last and beats the
   project's own layers.
-- If the project imports `css/modules.css` instead of `css`, the class names
-  are hashed. Take every class from `styles` in `<profile>/css/modules`, such
-  as `styles['ds-button']`. Do not write the class names as strings, and do
-  not import both stylesheets.
+- The class names in `css` are hashed. Take every class from `styles`, such
+  as `styles['ds-button']`. Do not write the class names as strings.
+- If the project imports `css/global` instead of `css`, the class names are
+  plain. Write them as strings, such as `class="ds-button"`. Do not import
+  both stylesheets.
 - `web` contains Designsystemet's web components. Do not also import
   `@digdir/designsystemet-web`.
 - In a project with Tailwind, import the profile's
@@ -100,12 +103,13 @@ https://designsystemet.no/en/fundamentals/code/css.md
 
 Components are HTML with classes and data attributes:
 
-```html
-<button class="ds-button" data-variant="secondary">Lagre</button>
+```tsx
+<button className={styles['ds-button']} data-variant="secondary">Lagre</button>
 ```
 
 - Components from Designsystemet are documented by Designsystemet. Use the
-  HTML examples, not the React ones. Append `.md` to a documentation URL to
+  HTML examples, not the React ones. They show the plain class names, which
+  are the keys in `styles`. Append `.md` to a documentation URL to
   get it as Markdown.
 - A profile can add components. Their classes are in the profile's `css`
   files, and https://design.digdir.no has the markup.

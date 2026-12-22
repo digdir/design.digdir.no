@@ -27,12 +27,14 @@
       "types": "./dist/digdir/index.web.d.ts",
       "default": "./dist/digdir/index.web.js"
     },
-    "./digdir/css": "./dist/digdir/css/index.css",
-    "./digdir/css/*.css": "./dist/digdir/css/*.css",
-    "./digdir/css/modules": {
-      "types": "./dist/digdir/css/modules.d.ts",
-      "default": "./dist/digdir/css/modules.js"
+    "./digdir/styles": {
+      "types": "./dist/digdir/styles.d.ts",
+      "default": "./dist/digdir/styles.js"
     },
+    "./digdir/css": "./dist/digdir/css/index.css",
+    "./digdir/css/global": "./dist/digdir/css/global/index.css",
+    "./digdir/css/global/*.css": "./dist/digdir/css/global/*.css",
+    "./digdir/css/*.css": "./dist/digdir/css/*.css",
     "./digdir/theme": "./dist/digdir/theme/index.css",
     "./digdir/theme/*.css": "./dist/digdir/theme/*.css",
     "./digdir/illustrations/svg": {
