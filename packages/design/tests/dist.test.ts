@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { buildExports, packageRoot } from '../scripts/exports.ts';
 import {
   type IllustrationProfileMeta,
@@ -18,7 +19,7 @@ import {
   logoFillAttribute,
   resolveLogoFill,
 } from '../src/logos/index.ts';
-import { findRule, readRules } from './css.ts';
+import { findRule, readClasses, readRules } from './css.ts';
 
 const distDir = path.join(packageRoot, 'dist');
 const illustrationsDir = path.join(distDir, 'illustrations');
@@ -225,6 +226,69 @@ describe('logos for digdir', async () => {
         logo.name,
       );
     }
+  });
+});
+
+describe('class names for digdir', async () => {
+  const { styles }: { styles: Record<string, string> } = await import(
+    path.join(distDir, 'digdir', 'styles.js')
+  );
+  const cssDir = path.join(distDir, 'digdir', 'css');
+  /** A stylesheet without the two comments at the top. */
+  const body = (...segments: string[]) =>
+    read('dist', 'digdir', 'css', ...segments)
+      .split('\n')
+      .slice(2)
+      .join('\n');
+  const stylesheets = (dir: string) =>
+    fs.readdirSync(dir).filter((file) => file.endsWith('.css'));
+  const hash = styles['ds-button'].split('_').pop();
+
+  it('has a hashed name for every class', () => {
+    assert.match(String(hash), /^[0-9a-f]{6}$/);
+    for (const name of ['dd-search', 'ds-tooltip']) {
+      assert.ok(styles[name], name);
+    }
+    for (const [name, hashed] of Object.entries(styles)) {
+      assert.equal(hashed, `${name}_${hash}`);
+    }
+  });
+
+  it('has every stylesheet with hashed and with plain names', () => {
+    const files = stylesheets(cssDir);
+    assert.deepEqual(files, stylesheets(path.join(cssDir, 'global')));
+    for (const file of files) {
+      assert.equal(
+        body(file).replaceAll(`_${hash}`, ''),
+        body('global', file),
+        file,
+      );
+    }
+  });
+
+  it('only keeps the names that the web components set', () => {
+    // The entry is `<package>/dist/esm/index.js`; the UMD build is one file.
+    const web = fs.readFileSync(
+      path.resolve(
+        fileURLToPath(import.meta.resolve('@digdir/designsystemet-web')),
+        '../../umd/index.js',
+      ),
+      'utf8',
+    );
+    const hashed = new Set(Object.values(styles));
+    const plain = readClasses(body('global', 'index.css'));
+    for (const name of readClasses(body('index.css'))) {
+      if (hashed.has(name)) continue;
+      assert.ok(plain.has(name) && web.includes(name), `${name} has no hash`);
+      assert.equal(styles[name], undefined, name);
+    }
+  });
+
+  it('gives the tooltip its hashed name', () => {
+    assert.match(
+      read('dist', 'digdir', 'index.web.js'),
+      /setTooltipClass\(styles\[['"]ds-tooltip['"]\]\)/,
+    );
   });
 });
 

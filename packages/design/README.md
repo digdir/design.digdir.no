@@ -19,11 +19,13 @@ Everything is imported per profile: `@digdir/digdir-design/<profile>/<scope>`.
 import '@digdir/digdir-design/digdir/theme';
 import '@digdir/digdir-design/digdir/css';
 import '@digdir/digdir-design/digdir/web';
+import { styles } from '@digdir/digdir-design/digdir/styles';
+
+button.className = styles['ds-button'];
 ```
 
-```html
-<button class="ds-button" data-variant="secondary">Lagre</button>
-```
+The class names are hashed, so get them from `styles`. See
+[Class names](#class-names).
 
 The package is HTML, CSS and web components, and works in every framework.
 There are no React components.
@@ -35,6 +37,8 @@ There are no React components.
 | `css`                      | Designsystemet's CSS and the profile's components |
 | `css/designsystemet.css`   | Designsystemet's CSS alone                        |
 | `css/components.css`       | The profile's components alone                    |
+| `css/global`               | `css` with plain class names                      |
+| `styles`                   | The class names in `css`, as an object            |
 | `web`                      | Designsystemet's web components and the profile's |
 | `illustrations/svg`        | Illustrations as SVG strings                      |
 | `illustrations/*.svg`      | Illustrations as SVG files                        |
@@ -103,6 +107,30 @@ Designsystemet's CSS is in the `ds` layer, and the profile's components are in
 @layer ds, dd, my-styles;
 ```
 
+### Class names
+
+The class names in `css` are hashed, like in a CSS module, so they do not
+collide with other CSS on the page. `styles` has the names. The keys are the
+class names from Designsystemet's documentation, such as `styles['ds-button']`.
+
+The names are hashed when the package is built, so your project needs no
+setup for CSS modules. Only class names are hashed. Variables, data attributes
+and layers have their usual names.
+
+To write the plain class names yourself, import `css/global` instead of
+`css`. Every file in `css` is also in `css/global`.
+
+```ts
+import '@digdir/digdir-design/digdir/css/global';
+```
+
+```html
+<button class="ds-button" data-variant="secondary">Lagre</button>
+```
+
+Designsystemet's React components use the plain class names, so they need
+`css/global`.
+
 ### Tailwind
 
 The theme has a file for Tailwind 4. It gives Tailwind the theme's colours,
@@ -139,7 +167,8 @@ pnpm typecheck
 pnpm test
 ```
 
-The tests are in `tests/`. They check the built package, so build first.
+The tests are in `tests/`. They check the built package, and the type check
+reads `styles` from it, so build first.
 
 - **Components** live in `profiles/<profile>/<component>/`. CSS files in the
   folder become part of the profile's `css`, and web components are exported
@@ -158,4 +187,6 @@ The tests are in `tests/`. They check the built package, so build first.
   `scripts/exports.ts` first.
 - **Designsystemet** is pinned: `@digdir/designsystemet-web` and `-css` must
   have the same version. Run `pnpm tokens` in the repository root after a new
-  version, so the themes are built with it too.
+  version, so the themes are built with it too. Classes that the web
+  components set themselves are not hashed. They are listed in
+  `UNHASHED_CLASSES` in `scripts/build-profiles.ts`.

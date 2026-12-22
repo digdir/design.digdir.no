@@ -90,10 +90,13 @@ Dette gir oppførsel til web-komponentene fra `@digdir/designsystemet-web`, for 
 
 ## 4. Bruk komponentene
 
-Komponentene er HTML med klasser og `data`-attributter:
+Komponentene er HTML med klasser og `data`-attributter.
+Klassenavnene henter du fra `styles`:
 
-```html
-<button class="ds-button" data-variant="secondary">Lagre</button>
+```jsx
+import { styles } from '@digdir/digdir-design/{{profile}}/styles';
+
+<button className={styles['ds-button']} data-variant="secondary">Lagre</button>
 ```
 
 - `data-color` setter fargen på elementet og alt inni.
@@ -101,6 +104,26 @@ Komponentene er HTML med klasser og `data`-attributter:
 - `data-color-scheme` er `light`, `dark` eller `auto`.
 
 Bruker du et rammeverk, skriver du den samme HTML-en der.
+
+### Hvorfor ikke bare skrive `class="ds-button"`?
+
+Klassenavnene i pakken er hashet, slik CSS-moduler gjør det.
+Da krasjer de ikke med annen CSS på siden, og du kan ta pakken i bruk i en løsning som allerede har Designsystemet.
+Nøklene i `styles` er klassenavnene du kjenner fra dokumentasjonen, og eksemplene her på siden viser dem.
+
+Navnene er hashet når pakken bygges, så du trenger ikke noe oppsett for CSS-moduler.
+
+### Vanlige klassenavn
+
+Vil du skrive klassenavnene selv, importerer du `css/global` i stedet for `css`:
+
+```js
+import '@digdir/digdir-design/{{profile}}/css/global';
+```
+
+```html
+<button class="ds-button" data-variant="secondary">Lagre</button>
+```
 
 ## 5. Bruk illustrasjoner
 
@@ -111,6 +134,7 @@ Se [illustrasjoner](/{{profile}}/identitet/illustrasjoner) for hvordan du bruker
 
 Pakken har ingen React-komponenter. Klassene og web-komponentene virker i React også.
 Vil du ha React-komponentene fra Designsystemet, installerer du `@digdir/designsystemet-react` selv, i samme versjon som `@digdir/designsystemet-web` har i pakken.
+De bruker de vanlige klassenavnene, så da importerer du `css/global` i stedet for `css`.
 Versjonen står også øverst i CSS-filen.
 
 ## Dokumentasjon
