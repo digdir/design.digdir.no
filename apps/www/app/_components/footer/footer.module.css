@@ -3,9 +3,6 @@
   background: var(--ds-color-neutral-background-tinted);
   color: var(--ds-color-neutral-text-default);
   border-block-start: 1px solid var(--ds-color-neutral-border-subtle);
-  /* The same space on all four sides of the content: 24px on a phone, up to
-     56px from about 1400px wide. */
-  --footer-padding: clamp(1.5rem, 0.75rem + 3.2vw, 3.5rem);
 }
 
 .container {

@@ -1,5 +1,5 @@
 import { Heading, Link, Paragraph } from '@digdir/designsystemet-react';
-import { PencilLineIcon } from '@navikt/aksel-icons';
+import { InformationSquareIcon, PencilLineIcon } from '@navikt/aksel-icons';
 import type { ReactNode } from 'react';
 import { Logo } from '../logo/logo';
 import classes from './footer.module.css';
@@ -18,7 +18,7 @@ const GithubIcon = () => (
   </svg>
 );
 
-const contactLinks: FooterLink[] = [
+const links: FooterLink[] = [
   {
     text: 'GitHub',
     url: 'https://github.com/digdir/design.digdir.no',
@@ -28,6 +28,11 @@ const contactLinks: FooterLink[] = [
     text: 'Kontaktskjema',
     url: '/kontakt',
     icon: <PencilLineIcon aria-hidden='true' />,
+  },
+  {
+    text: 'Informasjonskapsler',
+    url: '/informasjonskapsler',
+    icon: <InformationSquareIcon aria-hidden='true' />,
   },
 ];
 
@@ -47,7 +52,7 @@ export const Footer = () => (
             veiledning.
           </Paragraph>
         </div>
-        <LinkColumn title='Kom i kontakt med oss' links={contactLinks} />
+        <LinkColumn title='Nyttige lenker' links={links} />
       </div>
     </div>
     <div className={classes.bottom}>

@@ -12,20 +12,39 @@ import type { Route as LayoutRoute } from '../../layouts/profile/+types/layout';
 import type { Route } from './+types/profile';
 import classes from './profile.module.css';
 
+type FeaturedLink = {
+  title: string;
+  url: string;
+  order: number;
+  /** The icon's SVG markup, if any. */
+  icon?: string;
+};
+
 /**
  * Pages with `landing_page: true` in their frontmatter are featured on the
- * profile's front page, with the Aksel icon named in `icon`.
+ * profile's front page, with the Aksel icon named in `icon`: one box per
+ * category. A page can be featured here without being in the sidebar.
  */
 export const loader = async ({ params }: Route.LoaderArgs) => {
   const profile = getProfile(params.profile);
-  /** The icon's SVG markup (or nothing) for each featured page, by URL. */
-  const featured: Record<string, string | undefined> = {};
+  const featured: Record<string, FeaturedLink[]> = {};
 
   if (profile) {
     for (const { url, frontmatter } of await getProfilePages(profile.slug)) {
       if (frontmatter.landing_page !== true) continue;
-      featured[url] = renderIcon(frontmatter.icon);
+      const category = frontmatter.category || '';
+      featured[category] ??= [];
+      featured[category].push({
+        title: frontmatter.sidebar_title || frontmatter.title || url,
+        url,
+        order: frontmatter.order ?? 0,
+        icon: renderIcon(frontmatter.icon),
+      });
     }
+  }
+
+  for (const links of Object.values(featured)) {
+    links.sort((a, b) => a.order - b.order);
   }
 
   return { featured };
@@ -49,6 +68,13 @@ export default function ProfileIndex({
 
   const { profile, groups } = data;
   const hasFeatured = Object.keys(featured).length > 0;
+  // The boxes come in the same order as the categories in the sidebar.
+  const order = Object.keys(groups);
+  const position = (category: string) =>
+    order.includes(category) ? order.indexOf(category) : order.length;
+  const boxes = Object.entries(featured)
+    .map(([category, links]) => ({ category, links }))
+    .sort((a, b) => position(a.category) - position(b.category));
   const hasPages = Object.keys(groups).length > 0;
 
   return (
@@ -62,8 +88,7 @@ export default function ProfileIndex({
       {!hasPages && <EmptyProfile profile={profile} />}
       {hasFeatured ? (
         <FeaturedBoxes
-          groups={groups}
-          featured={featured}
+          boxes={boxes}
           colors={getBoxColors(profile.theme, profile.mainColor)}
         />
       ) : (
@@ -143,21 +168,12 @@ const getBoxColors = (theme: string, mainColor: string) => {
 
 /** One box per category, listing that category's featured pages. */
 const FeaturedBoxes = ({
-  groups,
-  featured,
+  boxes,
   colors,
 }: {
-  groups: LayoutRoute.ComponentProps['loaderData']['groups'];
-  featured: Record<string, string | undefined>;
+  boxes: { category: string; links: FeaturedLink[] }[];
   colors: string[];
 }) => {
-  const boxes = Object.entries(groups)
-    .map(([category, links]) => ({
-      category,
-      links: links.filter((link) => link.url in featured),
-    }))
-    .filter((box) => box.links.length > 0);
-
   return (
     <ul className={classes.boxes}>
       {boxes.map(({ category, links }, index) => (
@@ -180,7 +196,7 @@ const FeaturedBoxes = ({
                       className={classes.boxIcon}
                       // biome-ignore lint/security/noDangerouslySetInnerHtml: icon markup rendered by us in the loader
                       dangerouslySetInnerHTML={{
-                        __html: featured[link.url] ?? '',
+                        __html: link.icon ?? '',
                       }}
                     />
                     {link.title}

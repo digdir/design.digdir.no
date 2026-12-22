@@ -12,6 +12,12 @@ const CONTENT_BASE_PATH = join(dirname, './app/content');
  */
 export const SHARED_CONTENT_DIR = '_shared';
 
+/**
+ * Folder under `app/content/` with the site's own pages, which belong to no
+ * profile: `_site/informasjonskapsler.mdx` is served at `/informasjonskapsler`.
+ */
+export const SITE_CONTENT_DIR = '_site';
+
 export const safeReadDir = (path: string): string[] => {
   try {
     return readdirSync(path);
@@ -86,6 +92,12 @@ export const getFileFromContentDir = (path: string): string => {
     return '';
   }
 };
+
+/** The URL of each of the site's own pages, e.g. `/informasjonskapsler`. */
+export const getSitePagePaths = (): string[] =>
+  getFilesFromContentDir(SITE_CONTENT_DIR).map(
+    (file) => `/${file.relativePath.replace(/\\/g, '/').replace(/\.mdx$/, '')}`,
+  );
 
 /** List the immediate sub-directories of `app/content/<path>`. */
 export const getFoldersInContentDir = (path = ''): string[] => {

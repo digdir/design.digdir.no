@@ -16,6 +16,12 @@ const PORT = Number.parseInt(
   10,
 );
 const HOST = process.env.HOST;
+/**
+ * Prerendered pages and their loader data change with each deploy, and must
+ * match the scripts of that deploy. The browser asks for them every time
+ * (a 304 when unchanged), so it never uses data from an older deploy.
+ */
+const REVALIDATE = 'no-cache';
 
 const app = express();
 
@@ -54,7 +60,7 @@ if (DEVELOPMENT) {
 
     res.sendFile(
       `build/client${req.path}/index.html`,
-      { root: '.', maxAge: '1h' },
+      { root: '.', headers: { 'Cache-Control': REVALIDATE } },
       (err) => {
         if (err && !res.headersSent) {
           next();
@@ -63,7 +69,18 @@ if (DEVELOPMENT) {
     );
   });
 
-  app.use(express.static('build/client', { redirect: false, maxAge: '1h' }));
+  app.use(
+    express.static('build/client', {
+      redirect: false,
+      maxAge: '1h',
+      setHeaders: (res, path) => {
+        /* The loader data of the prerendered pages (e.g. /digdir.data) */
+        if (path.endsWith('.data') || path.endsWith('.html')) {
+          res.setHeader('Cache-Control', REVALIDATE);
+        }
+      },
+    }),
+  );
 
   app.use(
     createRequestHandler({

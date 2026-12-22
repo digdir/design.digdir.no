@@ -1,0 +1,43 @@
+/* A coloured line right above the footer, as in the pattern. */
+.banner {
+  background: var(--ds-color-base-default);
+  color: var(--ds-color-base-contrast-default);
+  padding-block: var(--ds-size-3);
+}
+
+/* Lines up with the content of the footer. */
+.container {
+  width: 100%;
+  max-width: var(--layout-max-width, 1920px);
+  margin: 0 auto;
+  padding-inline: var(--footer-padding);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-3);
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+}
+
+.text {
+  flex: 1;
+  text-wrap: pretty;
+
+  & a {
+    --dsc-link-color: currentColor;
+    --dsc-link-color--hover: currentColor;
+    --dsc-link-color--active: currentColor;
+    --dsc-link-color--visited: currentColor;
+  }
+}
+
+/* The close button, in the colours of the line it sits on. */
+.container button {
+  --dsc-button-color: var(--ds-color-base-contrast-default);
+  --dsc-button-color--hover: var(--ds-color-base-contrast-default);
+  --dsc-button-color--active: var(--ds-color-base-contrast-default);
+  --dsc-button-background--hover: var(--ds-color-base-hover);
+  --dsc-button-background--active: var(--ds-color-base-active);
+}

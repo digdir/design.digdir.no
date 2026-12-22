@@ -56,7 +56,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
         <link rel='stylesheet' href={themeHref} />
         {componentsHref && <link rel='stylesheet' href={componentsHref} />}
-        {/* Apply the saved colour scheme before paint to avoid a flash. */}
       </head>
       <body lang='no' data-size='sm' data-syntax-theme='github'>
         {children}

@@ -34,15 +34,10 @@ export function ThemeToggle() {
         root.removeAttribute('data-switching-scheme'),
       ),
     );
-    try {
-      localStorage.setItem('color-scheme', next);
-    } catch {
-      // ignore – persistence is best-effort
-    }
   };
 
   // Until mounted, render as if in light mode so SSR and first client render
-  // match (the no-flash script may already have set a different scheme).
+  // match (the operating system may ask for dark mode).
   const isDark = mounted && scheme === 'dark';
 
   return (

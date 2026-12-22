@@ -1,9 +1,13 @@
 import { Heading, Paragraph } from '@digdir/designsystemet-react';
 import cl from 'clsx/lite';
 import { isRouteErrorResponse, Outlet } from 'react-router';
+import { NotFound } from '~/_components/not-found/not-found';
 import { Sidebar, type SidebarGroups } from '~/_components/sidebar/sidebar';
 import { getProfile } from '~/_config/profiles';
+import { generateMetadata } from '~/_utils/metadata';
+import type { PageTree } from '~/_utils/page-trail';
 import { getProfilePages } from '~/_utils/profile-pages.server';
+import siteClasses from '../site/layout.module.css';
 import type { Route } from './+types/layout';
 import classes from './layout.module.css';
 
@@ -21,12 +25,15 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
 
   type NavItem = { title: string; url: string; order: number };
   const grouped: Record<string, NavItem[]> = {};
+  const pages: PageTree = {};
 
   // Build the sidebar navigation from each page's frontmatter.
   for (const { url, frontmatter } of await getProfilePages(profile.slug)) {
+    const title = frontmatter.sidebar_title || frontmatter.title || url;
+    pages[url] = { title, parent: frontmatter.parent };
+
     if (frontmatter.sidebar === false) continue;
 
-    const title = frontmatter.sidebar_title || frontmatter.title || url;
     const category = frontmatter.category || '';
 
     if (!grouped[category]) {
@@ -52,11 +59,22 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
     groups[category] = grouped[category];
   }
 
-  return { profile, groups };
+  return { profile, groups, pages };
 };
 
+/** The title when the profile is not found. The pages set their own. */
+export const meta = ({ error }: Route.MetaArgs) =>
+  error
+    ? generateMetadata({
+        title:
+          isRouteErrorResponse(error) && error.status === 404
+            ? 'Fant ikke siden'
+            : 'Noe gikk galt',
+      })
+    : [];
+
 export default function ProfileLayout({
-  loaderData: { profile, groups },
+  loaderData: { profile, groups, pages },
 }: Route.ComponentProps) {
   const hasCategories = Object.keys(groups).some((category) => category !== '');
   const hasPages = Object.keys(groups).length > 0;
@@ -68,6 +86,7 @@ export default function ProfileLayout({
         <Sidebar
           profile={profile}
           groups={groups}
+          pages={pages}
           hideGroupTitle={!hasCategories}
           collapsed={COLLAPSED_CATEGORIES}
         />
@@ -84,14 +103,11 @@ export default function ProfileLayout({
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error) && error.status === 404) {
+    // Any address that is not a page ends up here, as `/:profile` matches it.
+    // There is no profile, so the page is centred like the site's own pages.
     return (
-      <div className='l-content-container'>
-        <div className={classes.content}>
-          <Heading level={1} data-size='lg'>
-            Fant ikke siden
-          </Heading>
-          <Paragraph>Denne profilen finnes ikke.</Paragraph>
-        </div>
+      <div className={siteClasses.content}>
+        <NotFound />
       </div>
     );
   }
